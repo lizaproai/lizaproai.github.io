@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Money Honey — финансовый помощник в Telegram</title>
+<meta name="description" content="Пишешь траты обычными словами — бот сам считает, отвечает на вопросы и присылает разбор твоих финансов. Все банки и валюты в одном месте.">
+<meta property="og:title" content="Сколько денег у тебя утекает каждый месяц?">
+<meta property="og:description" content="Тест за минуту — и финансовый помощник в Telegram, который закрывает эти дыры.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --white: #FFFFFF;
+    --ink: #3a2c1f;
+    --ink-2: #5a4a3a;
+    --muted: #85766a;
+    --line: #efe5d6;
+    --honey: #d8b26a;
+    --honey-2: #c99a45;
+    --honey-soft: #f7e0d8;
+    --champ: #f1e4cc;
+    --champ2: #e9d8b9;
+    --goldt: #a87a2e;
+    --red: #c0614f;
+    --green: #2fa36b;
+    --tg-blue: #d8b26a;
+    --tg-out: #E1FFC7;
+    --radius: 26px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 20px; padding-right: 20px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3, .brand, .num, .amount, .q-title { font-family: Unbounded, Manrope, sans-serif; }
+  h1, h2 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  h1 { font-size: clamp(30px, 7.5vw, 54px); }
+  h2 { font-size: clamp(26px, 6vw, 44px); }
+  .hl { color: var(--goldt); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--goldt); }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--honey); }
+  .sub { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); margin-top: 18px; max-width: 520px; }
+  section { padding: 72px 0; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 26px; border-radius: 999px; border: 0; font: 700 17px/1 Manrope, sans-serif; text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .2s, background .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn-dark { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-dark:hover { background: var(--champ); }
+  .btn-honey { background: var(--honey); color: var(--ink); box-shadow: 0 12px 30px rgba(168,122,46,.25); }
+  .btn-honey:hover { background: #e2bf7a; }
+  .btn-tg { background: var(--honey); color: var(--ink); box-shadow: 0 12px 30px rgba(168,122,46,.25); }
+  .btn-block { width: 100%; }
+  .btn-ghost { background: transparent; color: var(--muted); padding: 14px; }
+
+  /* ---------- nav ---------- */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 50%; background: var(--champ); box-shadow: 0 0 0 4px var(--honey-soft); display: grid; place-items: center; font-size: 20px; }
+  nav .btn { padding: 12px 18px; font-size: 15px; }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; gap: 44px; padding: 28px 0 64px; align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; padding-top: 56px; align-items: start; } }
+  .quiz-tag { font-weight: 700; font-size: 14px; color: var(--goldt); margin: 0 0 10px 6px; }
+  .hero .quiz { max-width: none; }
+  .hero-text .sub { margin-top: 16px; }
+  @media (max-width: 899px) { .hero { gap: 22px; padding-bottom: 40px; } .hero-text h1 { font-size: clamp(26px, 7vw, 40px); } }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .chip { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+
+  /* ---------- phone + telegram ---------- */
+  .phone { width: 100%; max-width: 370px; margin: 0 auto; background: #3a2c1f; border-radius: 52px; padding: 12px; box-shadow: 0 40px 80px rgba(90,60,20,.22), 0 0 0 2px #5a4a3a inset; position: relative; }
+  .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; border-radius: 20px; background: #3a2c1f; z-index: 3; }
+  .screen { color: var(--ink); border-radius: 41px; overflow: hidden; background: #fff; display: flex; flex-direction: column; height: 700px; position: relative; }
+  .phone.short .screen { height: 600px; }
+  .tg-status { height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0; font-weight: 700; font-size: 15px; background: #F7F7F7; }
+  .tg-status span:last-child { letter-spacing: 2px; font-size: 12px; }
+  .tg-head { display: flex; align-items: center; gap: 10px; padding: 6px 14px 10px; background: #F7F7F7; border-bottom: 1px solid #E3E3E3; }
+  .tg-back { color: #2481CC; font-size: 26px; line-height: 1; width: 22px; }
+  .tg-title { flex: 1; text-align: center; line-height: 1.2; }
+  .tg-title b { display: block; font-size: 16px; }
+  .tg-title small { color: #8E8E93; font-size: 13px; }
+  .tg-ava { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #f1e4cc, #d8b26a); display: grid; place-items: center; font-size: 19px; }
+  .tg-chat { flex: 1; overflow: hidden; padding: 12px 10px 14px; display: flex; flex-direction: column; gap: 6px; justify-content: flex-end;
+    background-color: #B5CE8E;
+    background-image: radial-gradient(rgba(255,255,255,.22) 1.4px, transparent 1.5px), radial-gradient(rgba(70,110,40,.13) 1.1px, transparent 1.2px), linear-gradient(170deg, #9EC38E 0%, #B4CF8C 50%, #CCDA86 100%);
+    background-size: 22px 22px, 31px 31px, 100% 100%; background-position: 0 0, 11px 7px, 0 0; }
+  .tg-chat.top { justify-content: flex-start; }
+  .bubble { max-width: 86%; padding: 7px 11px 6px; border-radius: 17px; font-size: 14.5px; line-height: 1.36; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.1); white-space: pre-line; word-wrap: break-word; }
+  .bubble.out { align-self: flex-end; background: var(--tg-out); border-bottom-right-radius: 5px; }
+  .bubble.in { align-self: flex-start; background: #fff; border-bottom-left-radius: 5px; }
+  .bubble .meta { float: right; margin: 6px 0 -2px 10px; font-size: 11.5px; color: #5DB65F; white-space: nowrap; }
+  .bubble.in .meta { color: #A0A4AA; }
+  .bubble i { color: var(--muted); }
+  .bubble.long { font-size: 13.5px; }
+  .kb { align-self: flex-start; display: flex; gap: 4px; max-width: 86%; width: 86%; }
+  .kb span { flex: 1; text-align: center; background: rgba(80,120,50,.45); color: #fff; font-weight: 600; font-size: 13px; padding: 8px 4px; border-radius: 10px; backdrop-filter: blur(4px); }
+  .tg-input { display: flex; align-items: center; gap: 10px; padding: 8px 12px 26px; background: #F7F7F7; border-top: 1px solid #E3E3E3; }
+  .tg-input div { flex: 1; background: #fff; border: 1px solid #E0E0E0; border-radius: 18px; padding: 7px 14px; color: #A0A4AA; font-size: 15px; }
+  .tg-input span { font-size: 22px; color: #8E8E93; }
+  .fade-bottom::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(rgba(204,218,134,0), #CCDA86 85%); z-index: 2; pointer-events: none; }
+  .fade-top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: linear-gradient(#9EC38E, rgba(158,195,142,0)); z-index: 2; pointer-events: none; }
+  .anim .bubble, .anim .kb { opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .35s ease, transform .35s ease; }
+  .anim .bubble.on, .anim .kb.on { opacity: 1; transform: none; }
+  .typing { align-self: flex-start; background: #fff; border-radius: 17px; padding: 10px 14px; display: none; gap: 4px; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+  .typing.on { display: flex; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #A0A4AA; animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+
+  /* ---------- showcase ---------- */
+  .show { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .show { grid-template-columns: 1fr 1fr; gap: 72px; } .show.rev > :first-child { order: 2; } }
+  .show-text .num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--honey); color: var(--ink); font-weight: 700; font-size: 18px; margin-bottom: 18px; }
+  .show-text p { color: var(--muted); font-size: 18px; margin-top: 14px; }
+  .points { list-style: none; display: grid; gap: 12px; margin-top: 22px; }
+  .points li { display: flex; gap: 12px; font-size: 17px; font-weight: 500; }
+  .points li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--honey-soft); color: var(--goldt); display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 1px; }
+
+  .dark { background: var(--champ); color: var(--ink); border-radius: 40px; margin: 24px 12px; }
+  .dark .show-text p { color: var(--muted); }
+  .dark .points li::before { background: #fff; color: var(--goldt); }
+  
+
+  /* ---------- quiz ---------- */
+  .quiz-head { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+  .quiz-head .sub { margin-left: auto; margin-right: auto; }
+  .quiz { max-width: 620px; margin: 0 auto; }
+  .quiz-card { background: var(--white); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(90,60,20,.10); border-radius: var(--radius); padding: 28px 22px; }
+  .progress { display: flex; gap: 5px; margin-bottom: 24px; }
+  .progress i { flex: 1; height: 5px; border-radius: 99px; background: var(--line); transition: background .3s; }
+  .progress i.done { background: var(--honey); }
+  .q-count { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .q-title { font-size: clamp(19px, 4.6vw, 24px); font-weight: 700; line-height: 1.15; margin: 10px 0 22px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; width: 100%; padding: 17px 18px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); font: 600 16px/1.35 Manrope, sans-serif; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, transform .1s; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .opt::after { content: "→"; color: var(--muted); }
+  .opt:hover { border-color: var(--honey); background: #fff; }
+  .opt.picked { border-color: var(--honey); background: var(--champ); }
+
+  .result { display: none; }
+  .result.show { display: block; animation: rise .5s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .loss { background: var(--white); color: var(--ink); border-radius: var(--radius); padding: 30px 24px; text-align: center; position: relative; overflow: hidden; }
+  .loss::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(247,224,216,.9), transparent 70%); top: -120px; right: -80px; }
+  .loss .label { color: var(--muted); font-weight: 600; position: relative; z-index: 1; }
+  .loss .num { font-family: Unbounded, sans-serif; font-size: clamp(38px, 11vw, 58px); font-weight: 700; color: var(--goldt); margin: 6px 0; position: relative; z-index: 1; }
+  .loss .year { margin-top: 10px; color: var(--muted); position: relative; z-index: 1; }
+  .loss .year b { color: var(--ink); }
+  .verdict { margin: 22px 0 6px; font-size: 18px; font-weight: 600; }
+  .leaks { display: grid; gap: 10px; margin-top: 16px; }
+  .leak { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .leak-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+  .leak-top b { color: var(--red); white-space: nowrap; }
+  .bar { height: 6px; background: var(--honey-soft); border-radius: 99px; margin: 10px 0 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--red); border-radius: 99px; transition: width .8s ease .2s; }
+  .leak p { font-size: 15px; color: var(--muted); }
+  .leak p b { color: var(--ink); }
+  .compare { margin-top: 14px; background: var(--honey-soft); border-radius: 18px; padding: 18px; font-size: 16px; }
+  .disclaimer { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .result .btn { margin-top: 18px; }
+
+  /* ---------- features ---------- */
+  .grid { display: grid; gap: 14px; margin-top: 36px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+  .card:nth-child(3n+1) { background: var(--honey-soft); border-color: var(--honey-soft); }
+  .card .ico { font-size: 28px; }
+  .card h3 { font-size: 19px; margin: 12px 0 6px; letter-spacing: -0.01em; }
+  .card p { color: var(--muted); font-size: 15.5px; }
+
+  /* ---------- price ---------- */
+  .price-box { max-width: 560px; margin: 0 auto; background: var(--white); border: 2px solid var(--honey); border-radius: 28px; padding: 34px 26px; text-align: center; }
+  .price-box .amount { font-size: 56px; font-weight: 700; margin-top: 10px; }
+  .price-box .amount small { display: block; margin-top: 6px; font-family: Manrope, sans-serif; font-size: 18px; color: var(--muted); font-weight: 600; }
+  .price-box ul { list-style: none; text-align: left; display: grid; gap: 10px; margin: 22px 0 26px; }
+  .price-box li { display: flex; gap: 12px; font-weight: 500; }
+  .price-box li::before { content: "✓"; color: var(--green); font-weight: 800; }
+  .price-box .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 720px; margin: 30px auto 0; }
+  details { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 10px; }
+  summary { font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: Unbounded, sans-serif; color: var(--goldt); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  footer { padding: 40px 0 90px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 65%, rgba(251,247,240,0)); transform: translateY(110%); transition: transform .3s; z-index: 20; }
+  .sticky.on { transform: none; }
+  .sticky .btn { width: 100%; max-width: 480px; margin: 0 auto; display: flex; }
+  @media (min-width: 900px) { .sticky { display: none; } }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="brand"><div class="brand-mark">🍯</div>Money Honey</div>
+    <a class="btn btn-dark" href="https://t.me/Money_hhoney_bot?start=site">Открыть бота</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Финансовый помощник в Telegram</div>
+      <h1 style="margin-top:18px">Зарплата пришла — и через две недели <span class="hl">непонятно, куда всё делось?</span></h1>
+      <p class="sub">Проверь за минуту, сколько денег утекает у тебя каждый месяц мимо внимания. 8 вопросов — и ты увидишь сумму в рублях.</p>
+      <p class="hero-note">Ответы никуда не отправляются — считается прямо на этой странице.</p>
+    </div>
+
+    <div id="quiz">
+      <div class="quiz-tag">🍯 Тест · 1 минута · «Сколько у меня утекает»</div>
+    <div class="quiz">
+      <div class="quiz-card" id="quizCard">
+        <div class="progress" id="prog"></div>
+        <div class="q-count" id="qCount"></div>
+        <div class="q-title" id="qTitle"></div>
+        <div class="opts" id="opts"></div>
+        <button class="btn btn-ghost" id="back" type="button" hidden>← Назад</button>
+      </div>
+      <div class="result" id="result">
+        <div class="loss">
+          <div class="label">Примерно утекает мимо внимания</div>
+          <div class="num" id="rMonth">0 ₽</div>
+          <div class="label">каждый месяц</div>
+          <div class="year">Это <b id="rYear">0 ₽</b> в год</div>
+        </div>
+        <p class="verdict" id="rVerdict"></p>
+        <div class="leaks" id="rLeaks"></div>
+        <div class="compare" id="rCompare"></div>
+        <p class="disclaimer">Это примерная оценка по типичным привычкам, а не точный расчёт. Точную картину покажет учёт — уже за первую неделю.</p>
+        <a class="btn btn-tg btn-block" href="https://t.me/Money_hhoney_bot?start=quiz">Закрыть утечки с Money Honey</a>
+        <a class="btn btn-dark btn-block" href="#how" style="margin-top:10px">Посмотреть, как работает бот ↓</a>
+        <button class="btn btn-ghost btn-block" id="restart" type="button">Пройти заново</button>
+      </div>
+    </div>
+    </div>
+  </header>
+</div>
+
+<!-- 1. запись -->
+<section class="wrap" id="how">
+  <div class="show">
+    <div class="show-text">
+      <div class="num">1</div>
+      <h2>Записать трату — 3 секунды</h2>
+      <p>Не нужно открывать приложение, выбирать категорию, счёт и валюту. Пишешь как есть — бот понимает сам.</p>
+      <ul class="points">
+        <li>Магазины и сервисы узнаёт по названию: Пятёрочка, Самокат, WB, Яндекс Такси</li>
+        <li>Банки — в любом падеже: «со Сбера», «на Т-Банк», «с тинька»</li>
+        <li>Переводы между картами не считаются тратами</li>
+        <li>Обмен валют и USDT — с курсом</li>
+      </ul>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="tg-status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="tg-head"><span class="tg-back">‹</span><div class="tg-title"><b>Money Honey</b><small>бот</small></div><div class="tg-ava">🍯</div></div>
+        <div class="tg-chat anim">
+          <div class="bubble out">Пятёрочка 1450<span class="meta">9:41 ✓✓</span></div>
+          <div class="bubble in">⚡ Сохранено автоматически
+💸 1 450,00 RUB · Продукты · Пятёрочка
+💳 Сбер: <b>392 330,00 RUB</b><span class="meta">9:41</span></div>
+          <div class="bubble out">перевела 5000 со Сбера на Т-Банк<span class="meta">9:42 ✓✓</span></div>
+          <div class="bubble in">⚡ Сохранено автоматически
+🔄 Перевод 5 000,00 RUB
+💳 Сбер: <b>387 330,00 RUB</b>
+💳 Т-Банк: <b>38 221,00 RUB</b><span class="meta">9:42</span></div>
+          <div class="bubble out">купила 100 USDT за 9500 рублей<span class="meta">9:42 ✓✓</span></div>
+          <div class="bubble in">⚡ Сохранено автоматически
+💱 Обмен 9 500,00 RUB → 100,00 USDT
+💳 Сбер: <b>377 830,00 RUB</b>
+📱 Bybit: <b>900,00 USDT</b><span class="meta">9:42</span></div>
+          <div class="typing"><i></i><i></i><i></i></div>
+        </div>
+        <div class="tg-input"><span>📎</span><div>Сообщение</div><span>🎤</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. вопросы -->
+<section class="dark">
+  <div class="wrap" style="padding:72px 20px">
+    <div class="show rev">
+      <div class="show-text">
+        <div class="num">2</div>
+        <h2>Спрашиваешь — отвечает цифрами</h2>
+        <p>Не нужно строить таблицы и графики. Просто спроси — ответ по твоим реальным операциям.</p>
+        <ul class="points">
+          <li>«На что я больше всего потратила в этом месяце?»</li>
+          <li>«Сколько ушло на доставку в декабре?»</li>
+          <li>«Сравни расходы с прошлым месяцем»</li>
+          <li>«Сколько я могу откладывать?»</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="tg-status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="tg-head"><span class="tg-back">‹</span><div class="tg-title"><b>Money Honey</b><small>бот</small></div><div class="tg-ava">🍯</div></div>
+          <div class="tg-chat top anim">
+            <div class="bubble out">на что я больше всего потратила в этом месяце?<span class="meta">20:14 ✓✓</span></div>
+            <div class="bubble in long">🏆 <b>Куда уходят деньги</b> — Этот месяц
+Всего расходов: <b>52 530,00 RUB</b>
+
+1. Продукты — <b>15 650,00 RUB</b> · 29,8%
+2. Рестораны — <b>15 050,00 RUB</b> · 28,7% <i>(в основном Доставка)</i>
+3. Маркетплейсы — <b>10 200,00 RUB</b> · 19,4%
+4. Одежда — <b>8 900,00 RUB</b> · 16,9%
+5. Транспорт — <b>1 440,00 RUB</b> · 2,7% <i>(в основном Такси)</i>
+
+Три главные категории — 77,9% всех расходов.
+Чаще всего платите в: Самокат (5), Пятёрочка (3), Яндекс Такси (2).<span class="meta">20:14</span></div>
+            <div class="bubble out">сколько ушло на доставку в декабре?<span class="meta">20:15 ✓✓</span></div>
+            <div class="bubble in long">💸 <b>Расходы — Доставка</b>
+Декабрь 2026
+
+Итого: <b>8 250,00 RUB</b>
+
+13.12 −1 650,00 RUB — Доставка · Самокат
+11.12 −1 650,00 RUB — Доставка · Самокат
+08.12 −1 650,00 RUB — Доставка · Самокат
+06.12 −1 650,00 RUB — Доставка · Самокат
+03.12 −1 650,00 RUB — Доставка · Самокат<span class="meta">20:15</span></div>
+          </div>
+          <div class="tg-input"><span>📎</span><div>Сообщение</div><span>🎤</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. отчёт -->
+<section class="wrap">
+  <div class="show">
+    <div class="show-text">
+      <div class="num">3</div>
+      <h2>Полный разбор твоих финансов</h2>
+      <p>Раз в месяц — или когда попросишь: «проанализируй мои финансы». Всё, что обычно делает финансовый консультант, только за секунду.</p>
+      <ul class="points">
+        <li>Сколько заработала, потратила и сохранила</li>
+        <li>Весь капитал: рубли, доллары, крипта — в одной сумме</li>
+        <li>Что выросло по сравнению с обычным месяцем</li>
+        <li>На сколько хватит подушки</li>
+        <li>Сколько можно тратить в день, чтобы откладывать</li>
+      </ul>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="tg-status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="tg-head"><span class="tg-back">‹</span><div class="tg-title"><b>Money Honey</b><small>бот</small></div><div class="tg-ava">🍯</div></div>
+        <div class="tg-chat top anim fade-bottom" style="position:relative">
+          <div class="bubble out">/analysis<span class="meta">21:00 ✓✓</span></div>
+          <div class="bubble in long">📊 <b>Финансовый анализ — Декабрь 2026</b>
+<i>16 из 31 дней месяца</i>
+
+💰 <b>Итоги</b>
+Доходы: <b>120 000,00 RUB</b>
+Расходы: <b>52 530,00 RUB</b>
+Остаток: <b>+67 470,00 RUB</b> — сохранено 56,2% дохода
+
+🏦 <b>Капитал сейчас</b>
+Всего: <b>494 551,00 RUB</b>
+По валютам: RUB 77% · USDT 17% (900,00 USDT) · USD 6% (300,00 USD)
+Где лежат: Карты и счета 77% · Крипта 17% · Наличные 6%
+
+🧾 <b>Куда уходят деньги</b>
+30% · Продукты — 15 650,00 RUB
+29% · Рестораны — 15 050,00 RUB ⚠️ уже больше обычного месяца (9 135,00 RUB)
+19% · Маркетплейсы — 10 200,00 RUB ⚠️ уже больше обычного месяца (5 460,00 RUB)
+
+🛟 <b>Финансовая подушка</b>
+Свободных денег хватит на <b>10,4 мес.</b> обычных расходов — хороший запас.
+
+💡 <b>Выводы</b>
+• «Рестораны» растут: 15 050,00 RUB против обычных 9 135,00 RUB. Можно поставить бюджет: «бюджет на рестораны …».
+• Чтобы сохранить 10% дохода, до конца месяца можно тратить ≈ <b>3 698,00 RUB в день</b>.<span class="meta">21:00</span></div>
+          <div class="kb"><span>• Этот месяц</span><span>Прошлый месяц</span><span>12 месяцев</span></div>
+        </div>
+        <div class="tg-input"><span>📎</span><div>Сообщение</div><span>🎤</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- возможности -->
+<section class="wrap">
+  <div class="center">
+    <div class="eyebrow">Что ещё умеет</div>
+    <h2 style="margin-top:14px">Всё про деньги — в одном чате</h2>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="ico">🌍</div><h3>Любые банки и валюты</h3><p>Рубли, доллары, евро, USDT, наличные. Курсы ЦБ обновляются сами — капитал всегда в одной сумме.</p></div>
+    <div class="card"><div class="ico">🎯</div><h3>Бюджеты и цели</h3><p>Лимит на рестораны или маркетплейсы, копилка на отпуск — и предупреждение, когда приближаешься к лимиту.</p></div>
+    <div class="card"><div class="ico">🔁</div><h3>Регулярные платежи</h3><p>Подписки, аренда, связь — бот напомнит заранее и найдёт повторяющиеся траты сам.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3>Без доступа к банку</h3><p>Не нужно привязывать карты, давать пароли и номера. Твои записи видишь только ты.</p></div>
+    <div class="card"><div class="ico">📤</div><h3>Выгрузка в Excel</h3><p>Все операции — в таблицу одной командой. Удалить всё — тоже одной.</p></div>
+    <div class="card"><div class="ico">📅</div><h3>Сам напоминает</h3><p>Разбор прошлого месяца приходит в начале нового. Ничего не нужно помнить.</p></div>
+  </div>
+</section>
+
+<!-- цена -->
+<section class="wrap" id="price">
+  <div class="price-box">
+    <div class="eyebrow">Без подписки</div>
+    <div class="amount">1290 ₽ <small>один раз</small></div>
+    <p class="note" style="margin-top:6px">Платишь один раз — пользуешься навсегда</p>
+    <ul>
+      <li>Учёт обычными словами в Telegram</li>
+      <li>Все карты, валюты и крипта в одном месте</li>
+      <li>Ответы на вопросы и разбор финансов</li>
+      <li>Бюджеты, цели, напоминания</li>
+      <li>Никаких подписок и автосписаний</li>
+    </ul>
+    <a class="btn btn-tg btn-block" href="https://t.me/Money_hhoney_bot?start=site">Начать в Telegram</a>
+    <p class="note">Оплата российской картой или Telegram Stars.</p>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="wrap" style="padding-top:20px">
+  <h2 class="center">Вопросы</h2>
+  <div class="faq">
+    <details><summary>Нужно привязывать банковскую карту?</summary><p>Нет. Ты просто пишешь траты в Telegram. Никаких паролей, номеров карт и доступа к банку.</p></details>
+    <details><summary>Какие банки поддерживаются?</summary><p>Любые: Сбер, Т-Банк, Альфа, Озон, зарубежные карты, наличные, криптокошельки. Ты сама называешь счета, когда начинаешь.</p></details>
+    <details><summary>У меня деньги в разных валютах</summary><p>Это как раз то, для чего Money Honey создавался: рубли, доллары, евро, USDT — в одном капитале. Пересчёт по курсу ЦБ, справочно.</p></details>
+    <details><summary>Я уже бросала таблицы. Чем это отличается?</summary><p>Записать трату — 3 секунды в мессенджере, который и так открыт. Не нужно ничего выбирать — бот понимает обычные слова.</p></details>
+    <details><summary>Это подписка?</summary><p>Нет. Платишь один раз 1290 ₽ — и пользуешься ботом без ограничений по времени. Никаких автосписаний.</p></details>
+    <details><summary>Можно выгрузить свои данные?</summary><p>Да, в любой момент — все операции в Excel одной командой.</p></details>
+  </div>
+</section>
+
+<footer class="wrap">
+  Money Honey · финансовый помощник в Telegram<br>
+  Бот — инструмент учёта, а не финансовый советник. Экраны собраны из ответов бота на тестовых данных (отчёт сокращён).
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-honey" href="#quiz" id="stickyBtn">Пройти тест: сколько утекает</a></div>
+
+<script>
+(() => {
+  /* ---------- анимация чатов: сообщения появляются, когда телефон в зоне видимости ---------- */
+  const chats = document.querySelectorAll(".tg-chat.anim");
+  const play = (chat) => {
+    const items = [...chat.querySelectorAll(".bubble, .kb")];
+    const typing = chat.querySelector(".typing");
+    let t = 150;
+    items.forEach((el) => {
+      const isBot = el.classList.contains("in");
+      if (isBot && typing) { setTimeout(() => typing.classList.add("on"), t); t += 650; setTimeout(() => typing.classList.remove("on"), t); }
+      setTimeout(() => el.classList.add("on"), t);
+      t += el.classList.contains("out") ? 550 : 350;
+    });
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), { threshold: 0.3 });
+    chats.forEach((c) => io.observe(c));
+  } else chats.forEach(play);
+
+  /* ---------- тест ---------- */
+  const PRICE = 1290;
+  const Q = [
+    { t: "Сколько примерно приходит денег в месяц?", income: true, o: [
+      { a: "До 50 000 ₽", v: 40000 }, { a: "50–100 тысяч", v: 75000 }, { a: "100–200 тысяч", v: 150000 }, { a: "Больше 200 тысяч", v: 250000 } ] },
+    { t: "Знаешь, сколько ты потратила в прошлом месяце?", leak: "blind", o: [
+      { a: "Да, до рубля", pct: 0 }, { a: "Примерно, плюс-минус", pct: .03 }, { a: "Понятия не имею 🙈", pct: .07 } ] },
+    { t: "Доставка, кофе, такси — «просто потому что хочется»?", leak: "small", o: [
+      { a: "Редко", pct: .01 }, { a: "Пару раз в неделю", pct: .04 }, { a: "Почти каждый день", pct: .08 } ] },
+    { t: "Сколько у тебя платных подписок?", leak: "subs", o: [
+      { a: "Знаю все и каждой пользуюсь", fix: 0 }, { a: "Штук 5, какие-то уже не нужны", fix: 1200 }, { a: "Без понятия, что-то списывается", fix: 2500 } ] },
+    { t: "Маркетплейсы: зашла за одним — вышла с корзиной?", leak: "impulse", o: [
+      { a: "Нет, беру только нужное", pct: 0 }, { a: "Бывает", pct: .03 }, { a: "Это про меня", pct: .07 } ] },
+    { t: "Где лежат твои деньги?", leak: "fx", o: [
+      { a: "Одна карта, только рубли", pct: 0 }, { a: "Несколько банков", pct: .01 }, { a: "Разные валюты, крипта, переводы между странами", pct: .025 } ] },
+    { t: "Если завтра пропадёт доход — на сколько хватит запаса?", leak: "debt", o: [
+      { a: "На 3 месяца и больше", pct: 0 }, { a: "Месяц-два", pct: .01 }, { a: "Запаса нет, бывает кредитка или в долг", pct: .05 } ] },
+    { t: "Откладываешь деньги?", leak: "goal", o: [
+      { a: "Да, регулярно, на конкретную цель", pct: 0 }, { a: "Что останется в конце месяца", pct: .02 }, { a: "Не получается, всё уходит", pct: .04 } ] },
+  ];
+  const LEAKS = {
+    blind:   { n: "Слепая зона", fix: "каждая трата записывается за 3 секунды — в конце месяца видишь всё до рубля." },
+    small:   { n: "Мелочи по настроению", fix: "покажет, сколько на самом деле уходит на доставку и кофе — цифра обычно отрезвляет." },
+    subs:    { n: "Забытые подписки", fix: "найдёт регулярные списания и напомнит о каждом заранее." },
+    impulse: { n: "Импульсивные покупки", fix: "лимит на маркетплейсы и предупреждение, когда подходишь к нему." },
+    fx:      { n: "Деньги в разных местах", fix: "все карты, валюты и крипта — в одном капитале, видно, где сколько." },
+    debt:    { n: "Жизнь без подушки", fix: "посчитает, на сколько хватит запаса и сколько откладывать, чтобы не брать в долг." },
+    goal:    { n: "Деньги без цели", fix: "цели с копилкой и подсказка, сколько можно тратить в день, чтобы откладывать." },
+  };
+  const ans = new Array(Q.length).fill(null);
+  let i = 0;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.round(n).toLocaleString("ru-RU").replace(/[,\u202f]/g, " ") + " ₽";
+  const round = (n) => n >= 10000 ? Math.round(n / 500) * 500 : Math.round(n / 100) * 100;
+
+  $("prog").innerHTML = Q.map(() => "<i></i>").join("");
+  function render() {
+    const q = Q[i];
+    [...$("prog").children].forEach((el, k) => el.classList.toggle("done", k <= i));
+    $("qCount").textContent = `Вопрос ${i + 1} из ${Q.length}`;
+    $("qTitle").textContent = q.t;
+    const box = $("opts");
+    box.innerHTML = "";
+    q.o.forEach((o, k) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (ans[i] === k ? " picked" : "");
+      b.textContent = o.a;
+      b.onclick = () => {
+        ans[i] = k; b.classList.add("picked");
+        setTimeout(() => { if (i < Q.length - 1) { i++; render(); } else finish(); }, 180);
+      };
+      box.appendChild(b);
+    });
+    $("back").hidden = i === 0;
+  }
+  function finish() {
+    const income = Q[0].o[ans[0]].v;
+    const parts = [];
+    Q.forEach((q, k) => {
+      if (q.income) return;
+      const o = q.o[ans[k]];
+      const sum = (o.pct || 0) * income + (o.fix || 0);
+      if (sum > 0) parts.push({ key: q.leak, sum: round(sum) });
+    });
+    parts.sort((a, b) => b.sum - a.sum);
+    const month = parts.reduce((s, p) => s + p.sum, 0);
+    $("quizCard").style.display = "none";
+    $("result").classList.add("show");
+    $("rMonth").textContent = fmt(month);
+    $("rYear").textContent = fmt(month * 12);
+    const share = month / income;
+    $("rVerdict").textContent = month === 0 ? "Ничего себе — ты держишь деньги под контролем 👏 Money Honey поможет видеть всё в одном месте и не терять этот контроль."
+      : share < .06 ? "Неплохо! Утечки небольшие, но они есть — и за год складываются в ощутимую сумму."
+      : share < .15 ? "Каждый месяц заметная часть денег уходит туда, где ты её не планировала."
+      : "Похоже, деньги заметно утекают сквозь пальцы. Хорошая новость: это лечится простым учётом.";
+    const max = parts.length ? parts[0].sum : 1;
+    const box = $("rLeaks");
+    box.innerHTML = "";
+    parts.forEach((p) => {
+      const el = document.createElement("div");
+      el.className = "leak";
+      el.innerHTML = `<div class="leak-top"><span></span><b>−${fmt(p.sum)}/мес</b></div><div class="bar"><i></i></div><p><b>Money Honey:</b> <span></span></p>`;
+      el.querySelector(".leak-top span").textContent = LEAKS[p.key].n;
+      el.querySelector("p span").textContent = LEAKS[p.key].fix;
+      box.appendChild(el);
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.querySelector(".bar i").style.width = Math.max(8, p.sum / max * 100) + "%"; }));
+    });
+    if (month >= PRICE) {
+      $("rCompare").innerHTML = `Money Honey стоит <b>${PRICE} ₽</b> — меньше, чем у тебя утекает за месяц.`;
+    } else if (month > 0) {
+      $("rCompare").innerHTML = `Money Honey стоит <b>${PRICE} ₽</b> — меньше, чем у тебя утекает за год.`;
+    } else {
+      $("rCompare").innerHTML = `Money Honey стоит <b>${PRICE} ₽</b> — и все твои деньги видно в одном чате.`;
+    }
+    $("stickyBtn").textContent = "Закрыть утечки";
+    $("stickyBtn").href = "https://t.me/Money_hhoney_bot?start=quiz";
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("back").onclick = () => { if (i > 0) { i--; render(); } };
+  $("restart").onclick = () => {
+    ans.fill(null); i = 0;
+    $("result").classList.remove("show");
+    $("quizCard").style.display = "";
+    $("stickyBtn").textContent = "Пройти тест: сколько утекает";
+    $("stickyBtn").href = "#quiz";
+    render();
+    $("quiz").scrollIntoView({ behavior: "smooth" });
+  };
+  render();
+
+  /* ---------- плавающая кнопка (мобильные) ---------- */
+  const sticky = $("sticky"), quiz = $("quiz");
+  addEventListener("scroll", () => {
+    const r = quiz.getBoundingClientRect();
+    sticky.classList.toggle("on", scrollY > 600 && !(r.top < innerHeight && r.bottom > 0));
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
