@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок: свой мини-продукт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#24090f;--wine:#5a1424;--card:#3a121c;--card2:#451824;--line:#6a2a37;--olive:#7c8a45;--olive2:#2f3318;--gold:#d9ae55;--ink:#f6ece0;--mute:#d6c2b4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:24px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--gold)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#7a2234 0,var(--wine) 45%,#3e0c18 100%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.start{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:8px 14px 8px 8px;font-weight:600}
+.nav{position:sticky;top:0;z-index:5;background:#24090fee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--card2)}
+.alt{background:#2d0c14}
+.olive{background:linear-gradient(160deg,#3a3f1d,#262a12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.olive .card{background:#ffffff0d;border-color:#ffffff22}
+.top{display:flex;gap:12px;align-items:center}
+.top b{font-size:18px;display:block;line-height:1.2}
+.top small{color:var(--mute);font-size:14px}
+.logo{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 17px Manrope,sans-serif;color:#fff;box-shadow:inset 0 -3px 0 #0003,0 4px 10px #0004;letter-spacing:-.5px}
+.pill .logo{width:30px;height:30px;border-radius:50%;font-size:12px;box-shadow:none}
+.does{color:var(--ink);font-size:15px;margin:0}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.t1{background:var(--gold);color:#2a0f00}.t2{background:var(--olive);color:#fff}.t3{background:#ffffff1a;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:0}
+.done{margin-top:auto;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;color:var(--mute)}
+.done input{width:22px;height:22px;accent-color:var(--gold)}
+.card.on{border-color:var(--gold);background:var(--card2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+button{font:inherit;cursor:pointer}
+.f{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.f[aria-pressed=true]{background:var(--gold);color:#2a0f00;border-color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.progress{display:flex;align-items:center;gap:14px;margin:6px 0 0;font-weight:600}
+.bar{flex:1;max-width:340px;height:10px;border-radius:9px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--gold));width:0;transition:width .4s}
+.code{position:relative;background:#140508;border:1px solid var(--line);border-radius:18px;margin:14px 0}
+.code pre{margin:0;padding:18px 18px 18px;padding-top:54px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#f3e3cf}
+.code .cap{position:absolute;top:14px;left:18px;font-size:14px;font-weight:700;color:var(--gold)}
+.copy{position:absolute;top:8px;right:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--gold);color:#2a0f00;font-weight:700}
+.copy.ok{background:var(--olive);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#140508;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font:14px ui-monospace,Menlo,monospace;margin:4px 6px 4px 0}
+.chip button{min-height:32px;border:0;border-radius:8px;background:var(--card2);color:var(--gold);font:600 13px Manrope,sans-serif;padding:0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.gives{display:grid;gap:12px;margin:18px 0}
+.give{display:flex;gap:14px;align-items:flex-start;background:#ffffff0d;border-radius:18px;padding:14px 16px}
+.give .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#2a0f00;display:grid;place-items:center;font-weight:800}
+.tabs{display:flex;gap:6px;background:#00000033;padding:5px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto}
+.tab{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-weight:700;flex:none}
+.tab[aria-selected=true]{background:var(--gold);color:#2a0f00}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:#ffffff0d;border-radius:16px;padding:12px 14px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.path{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.path span{background:#ffffff1f;border-radius:8px;padding:1px 8px;font-weight:600}
+details{background:#ffffff0d;border-radius:16px;margin:8px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding:0 16px 14px;color:var(--mute)}
+.no{display:grid;gap:10px}
+.no div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;background:var(--card);border-radius:16px;padding:14px 16px;border-left:4px solid #b2443c}
+@media(max-width:600px){.no div{grid-template-columns:minmax(0,1fr)}}
+.no b{text-decoration:line-through;text-decoration-color:#b2443c}
+svg{max-width:100%;height:auto;display:block}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;margin:0 0 18px}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}}
+.st .big{font:700 56px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.st h3{margin:.1em 0 .3em}
+.shot{aspect-ratio:16/10;border:2px dashed var(--gold);border-radius:18px;background:#140508;display:grid;place-items:center;text-align:center;padding:18px;color:var(--mute);font-size:15px}
+.shot b{display:block;color:var(--gold);font-size:13px;margin-bottom:6px}
+.shot img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.foot{background:var(--wine);text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.pulse{animation:p 2.4s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:.35}50%{opacity:1}}
+</style>
+<style id="light">
+/* Светлая тема — как в Рилсоварке: бежевый фон, бордовый текст */
+:root{color-scheme:light;--bg:#F7F0E6;--wine:#6E1F30;--card:#FFFBF4;--card2:#F8EEDD;--line:#E8D9C4;--olive:#6f7d3c;--olive2:#EEEBDB;--gold:#B0803A;--ink:#2B1016;--mute:#7A5C58}
+h1,h2{color:#6E1F30}h3{color:#4A1220}
+a{color:#8A2A3E}
+.hero,.nav,.foot{--ink:#f6ece0;--mute:#d6c2b4;--gold:#d9ae55;--line:#6a2a37;color:var(--ink)}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#7a2234 0,#5a1424 45%,#3e0c18 100%)}
+.hero h1,.hero h2,.foot h2{color:#f6ece0}.hero h3{color:#f6ece0}
+.hero .pill{background:#ffffff14;border-color:#ffffff26;color:#f6ece0}
+.hero [style*="background:#ffffff14"]{background:#ffffff14!important;border:1px solid #ffffff26}
+.hero [style*="color:#f3dfb0"]{color:#f3dfb0!important}
+.hero [style*="background:#d9ae5526"]{background:#d9ae5526!important}
+.alt{background:#F1E6D6}
+.olive{background:linear-gradient(160deg,#EFEEDD,#E6E4CC)}
+.foot{background:radial-gradient(120% 120% at 50% 0,#6a1a2b 0,#4a1020 60%,#2e0a14 100%)}
+.foot a{color:#EFDFC4}
+.foot .copy,.foot a.copy{background:#d9ae55!important;color:#2a0f00!important}
+.nav{background:#24090fee}
+.nav a:hover,.nav a:focus-visible{background:#451824}
+.pill{background:#FFFBF4;border-color:var(--line);color:var(--ink)}
+.card,.olive .card{background:#FFFBF4;border-color:var(--line);box-shadow:0 6px 18px #6e1f3012}
+.card.on{background:#F8EEDD}
+.st{background:#FFFBF4;border-color:var(--line);box-shadow:0 8px 24px #6e1f3014}
+.give,.steps li,details,.rl-pain,.rl-facts div,.tabs,.path span,.no div{background:#FFFBF4!important;border:1px solid var(--line)}
+.rl-pain{border-color:#E8D0C8}
+.rl-chain span{background:#FFFBF4!important;border:1px solid var(--line)}
+.rl-offer{background:#FFFBF4!important;border-color:#C9A46A!important;box-shadow:0 18px 40px #6e1f3020}
+.rl-formula{color:#6E1F30!important}
+.rl-shot{border-color:var(--line)!important;box-shadow:0 14px 34px #6e1f3026}
+.rl-reels img{border-color:#6E1F30!important}
+.bar{background:#E8D9C4}
+.f{border-color:var(--line)}
+.t3{background:#EFDFC4;color:var(--mute)}
+.shot{background:#FFFBF4}
+.copy,.f[aria-pressed=true],.tab[aria-selected=true],.t1,.give .n,.rl-step .n{background:#6E1F30!important;color:#FFFBF4!important}
+.copy.ok{background:var(--olive)!important}
+a.copy{color:#FFFBF4!important}
+.st .big{color:#6E1F30}
+.steps li::before{border-color:#6E1F30;color:#6E1F30}
+summary::after{color:#6E1F30}
+.chip{background:#2E0A14;color:#F3E3CF}
+[style*="background:#ffffff14"],[style*="background:#ffffff0d"],[style*="background:#00000033"],[style*="background:#00000040"]{background:#FFFBF4!important;border:1px solid var(--line)}
+[style*="color:#f3dfb0"]{color:#6E1F30!important}
+[style*="background:#d9ae5526"]{background:#EFDFC4!important}
+.nav-rs{background:#d9ae55!important;color:#2a0f00!important}
+</style>
+<style>
+.u{max-width:860px;margin:0 auto}.u>p{font-size:17px;line-height:1.65}
+.u .card{margin:14px 0}.u .grid .card{margin:0}
+.un{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#6E1F30;color:#FFFBF4;font-weight:800;margin-bottom:10px}
+.ul{margin:6px 0 0;padding-left:22px;line-height:1.6}.ul li{margin:4px 0}
+.hl{border-left:4px solid var(--gold)!important}.hl p{margin:4px 0 0}
+.tw{overflow-x:auto;margin:14px 0}.tw table{width:100%;border-collapse:collapse;background:#FFFBF4;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+.tw th{background:#6E1F30;color:#FFFBF4;text-align:left;padding:12px}.tw td{padding:12px;border-top:1px solid var(--line);vertical-align:top}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:17px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:#6E1F30;margin-top:3px}
+.pr{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:#6E1F30;margin:0}
+.hero .start{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+</style></head>
+<body>
+<header class="band hero"><div class="in" style="grid-template-columns:minmax(0,1fr)">
+ <div>
+  <p style="text-transform:uppercase;letter-spacing:.2em;font-size:13px;color:#d9ae55;font-weight:700;margin:0 0 12px">Бесплатный урок</p>
+  <h1>Свой мини-продукт</h1>
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.15;color:#f3dfb0;margin:0 0 16px">от идеи до первых продаж за неделю</p>
+  <p class="lead">Охваты сами по себе денег не приносят. Деньги приносит продукт. Здесь 7 шагов: что продавать, в каком формате, за сколько, как упаковать, собрать за выходные и запустить.</p>
+  <div class="start"><a class="pill" href="#shag-1" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">1</span>Что продавать</a><a class="pill" href="#shag-2" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">2</span>Формат</a><a class="pill" href="#shag-3" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">3</span>Цена</a><a class="pill" href="#shag-4" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">4</span>Упаковка</a><a class="pill" href="#shag-5" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">5</span>Собираем за выходные</a><a class="pill" href="#shag-6" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">6</span>Где продавать</a><a class="pill" href="#shag-7" style="color:inherit;text-decoration:none"><span class="logo" style="background:var(--gold);color:#2a0f00">7</span>Запуск за 7 дней</a></div>
+ </div>
+</div></header>
+<section class="band" id="zachem"><div class="in u"><h2>Зачем блогу мини-продукт</h2>
+<p>Начинать с большого курса тяжело и страшно: месяцы работы, а купят ли — неизвестно.</p>
+<p><b>Мини-продукт</b> — небольшой платный продукт, который решает одну конкретную задачу подписчика за короткое время. Его можно собрать за выходные, продать за неделю и сразу понять, за что твоя аудитория готова платить.</p>
+<div class="card"><b>Что у тебя будет в конце урока</b><ul class="ul">
+<li>понятно, что именно продавать твоей аудитории;</li><li>выбран формат и цена;</li><li>готово описание продукта;</li>
+<li>сам продукт собран вместе с командой агентов;</li><li>есть план запуска на 7 дней с постами и рилсами.</li></ul></div>
+<p class="note">Везде, где написано «попроси команду», — это команда ИИ-агентов. Нет команды? Пиши те же промпты в обычный чат Claude, тоже получится (подробнее в конце).</p>
+</div></section>
+<section class="band" id="shag-1"><div class="in u"><span class="un">1</span><h2>Что продавать</h2>
+<p>Не придумывай продукт из головы. Ищи то, о чём тебя уже спрашивают.</p>
+<div class="card"><b>Где искать</b><ol class="ul">
+<li>Директ: какие вопросы тебе задают чаще всего?</li>
+<li>Комментарии: под какими постами больше всего вопросов «а как?».</li>
+<li>Сторис: что ты показываешь, а люди просят «расскажи подробнее».</li>
+<li>Самые сохраняемые посты и рилсы: сохраняют то, что хотят применить.</li></ol></div>
+<p>Выпиши 10–15 таких вопросов. Найди три, которые повторяются чаще всего. Это и есть темы для мини-продукта.</p>
+<div class="card"><b>Проверь тему тремя вопросами</b><ul class="ul">
+<li>Решает ли продукт одну конкретную задачу? «Научиться вести блог» — нет. «Сделать контент-план на месяц за вечер» — да.</li>
+<li>Можно ли получить результат быстро — за день, за неделю?</li>
+<li>Разбираешься ли ты в этом лучше своей аудитории? Быть экспертом мирового уровня не нужно — достаточно быть на шаг впереди.</li></ul></div>
+<div class="card hl"><b>Формула результата</b><p>«[кто] получит [что] за [сколько времени] без [чего боится]»</p>
+<p class="note">Например: «Начинающие фотографы соберут портфолио на телефон за выходные без дорогой техники».</p></div>
+<p><b>Попроси команду.</b> Идеи продуктов — работа 💰 Полины, она в команде отвечает за продажи:</p>
+<div class="code"><span class="cap">Промпт · 💰 Полина</span><button class="copy">Скопировать</button><pre>Полина, помоги найти тему для моего мини-продукта. Вот вопросы, которые мне чаще всего задают подписчики: [вставь вопросы]. Предложи 5 идей мини-продуктов: для каждой — результат для клиента, формат и почему это купят именно у меня.</pre></div></div></section>
+<section class="band alt" id="shag-2"><div class="in u"><span class="un">2</span><h2>Формат</h2><p>Выбирай формат, который сделаешь за выходные. Первый продукт — проверка спроса, а не шедевр.</p><div class="grid"><div class="card"><b>📄 Гайд или чек-лист</b><p class="does">PDF или страница с пошаговой инструкцией</p><p class="note">⏱ 1 день · если любишь писать</p></div><div class="card"><b>🗂 Шаблоны</b><p class="does">готовые таблицы, планы, тексты, меню</p><p class="note">⏱ 1–2 дня · если есть свои рабочие заготовки</p></div><div class="card"><b>🎥 Мини-курс</b><p class="does">3–5 коротких видео с заданиями</p><p class="note">⏱ 2–3 дня · если легко говоришь на камеру</p></div><div class="card"><b>🎙 Эфир или интенсив</b><p class="does">одна живая встреча на 1–2 часа с записью</p><p class="note">⏱ подготовка — 1 день · если хочешь продать до того, как всё сделала</p></div><div class="card"><b>🔍 Разбор</b><p class="does">разбираешь блог, меню, тренировку одного человека</p><p class="note">⏱ 30–60 минут на клиента · если нужны деньги быстро</p></div><div class="card"><b>🔥 Челлендж</b><p class="does">5–7 дней заданий в закрытом канале</p><p class="note">⏱ подготовка — 2 дня · если аудитория любит движ</p></div></div><div class="card hl" style="margin-top:16px"><b>Совет</b><p>Сомневаешься — начни с эфира. Продаёшь заранее, проводишь в назначенный день, а запись становится продуктом, который продаётся дальше.</p></div></div></section>
+<section class="band" id="shag-3"><div class="in u"><span class="un">3</span><h2>Цена</h2>
+<p>Цена мини-продукта — такая, чтобы человек купил, не советуясь с мужем и не откладывая до зарплаты.</p>
+<div class="card"><b>Как выбрать</b><ul class="ul">
+<li>посмотри, сколько стоят похожие продукты у блогеров твоей ниши;</li>
+<li>чем конкретнее и быстрее результат, тем выше можно ставить цену;</li>
+<li>первый запуск делай чуть дешевле, потом повышай — это честный повод для продажи: «первым — дешевле»;</li>
+<li>живое участие (эфир, разбор) стоит дороже записи.</li></ul></div>
+<p><b>Не бойся продавать.</b> Бесплатное ценят меньше. Человек, который заплатил, чаще доходит до результата — и потом приносит отзыв.</p>
+</div></section>
+<section class="band alt" id="shag-4"><div class="in u"><span class="un">4</span><h2>Упаковка</h2>
+<p>Один и тот же продукт можно продать, а можно нет — всё решает, как ты о нём рассказываешь.</p>
+<p><b>Название</b> — про результат, а не про процесс. Не «Курс по контенту», а «Контент на месяц за один вечер».</p>
+<div class="code"><span class="cap">Шаблон описания</span><button class="copy">Скопировать</button><pre>Название: [результат одной фразой]
+
+Для кого: [кто ты, какая у тебя ситуация]
+
+Какая боль: [что сейчас не получается, своими словами клиента]
+
+Что получишь: [конкретный результат и за какой срок]
+
+Что внутри:
+— [часть 1]
+— [часть 2]
+— [часть 3]
+
+Почему я: [твой опыт, история или результат — только правда]
+
+Цена: [цена] — [до какого числа, если цена запуска]
+
+Как получить: [куда нажать, что придёт после оплаты]</pre></div><div class="code"><span class="cap">Промпт · 💰 Полина</span><button class="copy">Скопировать</button><pre>Полина, упакуй мой мини-продукт. Тема: [тема]. Формат: [формат]. Цена: [цена]. Напиши название (5 вариантов), описание по шаблону и короткое описание до 120 знаков для страницы оплаты. Пиши моим голосом из анкеты.</pre></div></div></section>
+<section class="band" id="shag-5"><div class="in u"><span class="un">5</span><h2>Собираем продукт за выходные</h2>
+<p>Самое долгое в продукте — не знания, а оформление: структура, тексты, задания. Это отдай команде, а себе оставь то, что можешь только ты: опыт, примеры и голос.</p>
+<div class="card"><b>Как это сделать</b><ol class="ul">
+<li>Надиктуй голосом всё, что знаешь по теме, — как рассказывала бы подруге. Можно кусками, в любом порядке.</li>
+<li>Отправь текст 🎩 Павлу — он соберёт структуру.</li>
+<li>Проверь структуру и допиши свои примеры там, где команда оставила пометки [ВПИШИ].</li>
+<li>Попроси сделать из этого готовый продукт в выбранном формате.</li>
+<li>Если это видео — ✍️ Соня напишет сценарии уроков, ты снимаешь, 🎬 Макс монтирует.</li></ol></div>
+<div class="code"><span class="cap">Промпт · 🎩 Павел — структура</span><button class="copy">Скопировать</button><pre>Павел, вот всё, что я знаю про [тема] (надиктовано голосом): [текст]. Собери из этого структуру мини-продукта в формате [формат]: части, что в каждой, какие задания дать. Где не хватает моих примеров — поставь [ВПИШИ].</pre></div><div class="code"><span class="cap">Промпт · 🎩 Павел — гайд</span><button class="copy">Скопировать</button><pre>Павел, напиши полный текст гайда по этой структуре. Коротко, по шагам, моим голосом. В конце — чек-лист.</pre></div><div class="code"><span class="cap">Промпт · ✍️ Соня — видеоуроки</span><button class="copy">Скопировать</button><pre>Соня, напиши сценарии для [3–5] коротких видеоуроков по этой структуре. Каждое видео — до 10 минут, в конце задание.</pre></div></div></section>
+<section class="band alt" id="shag-6"><div class="in u"><span class="un">6</span><h2>Где продавать и как выдавать</h2>
+<p>Сайт и сложная платформа не нужны. Для мини-продукта хватит:</p>
+<div class="grid">
+<div class="card"><b>💳 Платёжный сервис</b><p class="does">Например, Tribute в Telegram: создаёшь товар, получаешь ссылку на оплату, после оплаты человек сразу получает файл или доступ.</p></div>
+<div class="card"><b>🔒 Закрытый Telegram-канал</b><p class="does">Для мини-курса, челленджа или записи эфира.</p></div>
+<div class="card"><b>📄 Файл или страница</b><p class="does">Для гайда и шаблонов. Страницу команда может сделать и выложить бесплатно на GitHub Pages.</p></div>
+</div>
+<div class="card hl" style="margin-top:16px"><b>Путь клиента — короткий</b><p>Увидел рилс → написал кодовое слово → получил ссылку → оплатил → сразу получил продукт. Каждый лишний шаг — минус покупки.</p></div>
+</div></section>
+<section class="band" id="shag-7"><div class="in u"><span class="un">7</span><h2>Запуск за 7 дней</h2><p>Не продавай в лоб в первый же день. Сначала подогрей интерес, потом открой продажи.</p><div class="tw"><table><thead><tr><th>День</th><th>Что делаем</th></tr></thead><tbody><tr><td>1</td><td>Рилс и пост про проблему: «узнаёшь себя?»</td></tr><tr><td>2</td><td>Твоя история: как ты сама с этим справилась</td></tr><tr><td>3</td><td>Польза: один совет из продукта бесплатно</td></tr><tr><td>4</td><td>Анонс: «скоро открываю…», сбор желающих по кодовому слову</td></tr><tr><td>5</td><td>Открытие продаж: пост, сторис, рилс, рассылка по кодовому слову</td></tr><tr><td>6</td><td>Ответы на вопросы и сомнения, первые отзывы</td></tr><tr><td>7</td><td>Последний день цены запуска</td></tr></tbody></table></div><p><b>Попроси команду сделать весь запуск:</b></p><div class="code"><span class="cap">Промпт · 🗓 Планёрка</span><button class="copy">Скопировать</button><pre>Планёрка: запуск моего мини-продукта [название, цена, ссылка]. Сделай план на 7 дней, сценарии рилсов, посты для Telegram и Threads, сторис на день открытия, кодовое слово и ответы на возражения.</pre></div></div></section>
+<section class="band alt" id="oshibki"><div class="in u"><h2>Частые ошибки</h2><div class="grid">
+<div class="card"><b>Делать идеально</b><p class="does">Пока ты месяц доводишь продукт, кто-то продал похожий за неделю. Первая версия может быть простой.</p></div>
+<div class="card"><b>Продукт «обо всём»</b><p class="does">Чем шире тема, тем хуже продаётся. Одна задача — один продукт.</p></div>
+<div class="card"><b>Молчать о продаже</b><p class="does">Скажешь о продукте один раз — увидит малая часть подписчиков. Говори 5–7 дней подряд, с разных сторон.</p></div>
+<div class="card"><b>Стесняться цены</b><p class="does">Сомневаешься — поставь цену запуска и честно скажи, что потом будет дороже.</p></div>
+<div class="card"><b>Не собирать отзывы</b><p class="does">Попроси каждого покупателя написать пару слов о результате — лучший материал для следующего запуска.</p></div>
+</div></div></section>
+<section class="band" id="cheklist"><div class="in u"><h2>Чек-лист урока</h2><div class="card" id="ck"><label class="ck"><input type="checkbox" data-k="0"> Выписала 10–15 вопросов подписчиков</label><label class="ck"><input type="checkbox" data-k="1"> Выбрала тему и сформулировала результат</label><label class="ck"><input type="checkbox" data-k="2"> Выбрала формат</label><label class="ck"><input type="checkbox" data-k="3"> Поставила цену</label><label class="ck"><input type="checkbox" data-k="4"> Написала название и описание</label><label class="ck"><input type="checkbox" data-k="5"> Собрала продукт вместе с командой</label><label class="ck"><input type="checkbox" data-k="6"> Завела товар и ссылку на оплату</label><label class="ck"><input type="checkbox" data-k="7"> Сделала планёрку запуска на 7 дней</label><label class="ck"><input type="checkbox" data-k="8"> Открыла продажи</label><label class="ck"><input type="checkbox" data-k="9"> Собрала первые отзывы</label><p class="note" id="ckn"></p></div></div></section>
+<section class="band alt" id="bez-komandy"><div class="in u"><h2>Нет команды агентов? Тоже получится</h2>
+<p>Везде, где написано «попроси команду», можно написать то же самое в обычный чат Claude. Выйдет медленнее, и про себя придётся рассказывать каждый раз заново, но продукт ты соберёшь.</p>
+<p>А дальше начинается самое долгое: продукт нужно продавать каждый день. Нужны рилсы, посты в Telegram и Threads, сторис, ответы на «дорого» и прогрев. Это делает команда ИИ-агентов: она знает тебя, твой продукт и твой голос и за 10 минут готовит неделю контента под продажу.</p>
+<div class="grid">
+<a class="card" href="https://lizaproai.github.io/komanda/" style="text-decoration:none;color:inherit"><b>🎩 Готовая команда</b><p class="does">7 агентов уже собраны: план недели, сценарии, посты, продажи, монтаж твоих рилсов.</p><p class="pr">1 590 ₽</p><span class="note">Подробнее →</span></a>
+<a class="card" href="https://lizaproai.github.io/komanda/" style="text-decoration:none;color:inherit"><b>🎩 Команда + 🎬 Рилсоварка</b><p class="does">Команда и программа, которая монтирует рилсы пачкой из твоих видео и фраз.</p><p class="pr">2 590 ₽</p><span class="note">Подробнее →</span></a>
+<a class="card" href="https://lizaproai.github.io/rilsovarka/" style="text-decoration:none;color:inherit"><b>🎬 Рилсоварка</b><p class="does">Нет времени сниматься на каждый рилс? Программа монтирует их пачкой за тебя.</p><span class="note">Подробнее →</span></a>
+</div>
+<p style="margin-top:22px"><a class="copy" style="position:static;display:inline-flex;align-items:center;text-decoration:none" href="https://lizaproai.github.io/komanda/">Посмотреть команду ↗</a></p>
+</div></section>
+<footer class="band foot"><div class="in" style="text-align:center">
+ <h2>Удачного запуска!</h2>
+ <p>🎁 Подарок: 100 хуков для рилсов и постов — <a href="https://lizaproai.github.io/100-hukov/" target="_blank" rel="noopener">забрать</a></p>
+</div></footer><script>
+const flash=(b,ok)=>{const o=b.textContent;b.textContent=ok?'Скопировано':'Выдели и скопируй';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)};
+document.addEventListener('click',e=>{const b=e.target.closest('button.copy');if(!b)return;const t=b.parentElement.querySelector('pre').textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>flash(b,1)).catch(()=>flash(b,0))});
+let s={};try{s=JSON.parse(localStorage.getItem('urok-ck')||'{}')}catch(e){}
+const bx=[...document.querySelectorAll('#ck input')];
+const up=()=>{bx.forEach(b=>b.checked=!!s[b.dataset.k]);document.getElementById('ckn').textContent=bx.filter(b=>b.checked).length+' из '+bx.length+' готово'};
+bx.forEach(b=>b.addEventListener('change',()=>{s[b.dataset.k]=b.checked;try{localStorage.setItem('urok-ck',JSON.stringify(s))}catch(_){}up()}));up();
+</script>
+</body>
+</html>
