@@ -118,7 +118,7 @@ svg.i{fill:none;stroke:var(--g2);stroke-width:1.8;stroke-linecap:round;stroke-li
 .all{background:var(--card);border-radius:28px;padding:20px 24px;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .all b{font:700 24px "Cormorant Garamond",serif;margin-right:6px}
 .all span{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
-.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;max-width:860px;margin-inline:auto}
 .card{background:var(--card);border-radius:32px;padding:30px;display:flex;flex-direction:column}
 .card.best{background:var(--bur);color:#f3e9dc;box-shadow:0 30px 60px -30px rgba(63,16,32,.7)}
 .card .how{font:italic 600 24px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin-bottom:12px}
@@ -219,7 +219,7 @@ footer{padding:26px max(4vw,16px);font-size:14px;color:var(--mute);display:flex;
 
 <section class="band" id="tarify"><div class="in">
  <h2>Выбери, как получить команду</h2>
- <p class="lead">Команда одна и та же. Можно взять её саму, вместе с Рилсоваркой — программой, которая монтирует рилсы пачкой, — или чтобы я настроила всё лично под тебя.</p>
+ <p class="lead">Команда одна и та же. Можно взять её саму, вместе с Рилсоваркой — программой, которая монтирует рилсы пачкой.</p>
  <div class="all"><b>В команде:</b><span>Продюсер</span><span>SMM-стратег</span><span>Сценарист</span><span>Монтажёр</span><span>Telegram</span><span>Threads</span><span>Продажи</span></div>
  <div class="pr" id="prices"></div>
 </div></section>
@@ -240,7 +240,7 @@ footer{padding:26px max(4vw,16px);font-size:14px;color:var(--mute);display:flex;
 <script>
 {
 // Ссылки на оплату (Tribute). Пусто — кнопка ведёт к кодовому слову.
-const LINKS={gotovaya:"https://web.tribute.tg/p/Oxq",klyuch:"https://web.tribute.tg/p/Oxr"};
+const LINKS={gotovaya:"https://web.tribute.tg/p/Oxq"};
 const I={
  prod:'<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/>',
  strat:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M22 12h-3"/>',
@@ -282,7 +282,7 @@ const res=document.getElementById("res");
 function upd(){
  const on=P.filter(p=>document.getElementById("q-"+p.id).checked);
  if(!on.length){res.innerHTML='<b>Отметь, что про тебя</b><p>Здесь появится, что сделает команда.</p>';return}
- const tar=on.length>=3?"«Готовая команда» или «Команда + Рилсоварка» — а если хочешь, чтобы я настроила всё под твою нишу, «Под ключ»":"«Готовая команда»";
+ const tar=on.length>=3?"«Готовая команда» — а если снимать некогда, «Команда + Рилсоварка»":"«Готовая команда»";
  res.innerHTML=`<b>Что изменится</b><ul>${on.map(p=>`<li>${p.fix}</li>`).join("")}</ul><p>Тебе подойдёт ${tar}. <a href="#tarify">Смотреть тарифы →</a></p>`;
 }
 document.getElementById("qs").addEventListener("change",upd);upd();
@@ -294,7 +294,6 @@ document.getElementById("plan").innerHTML=plan.map(([k,a,b])=>`<div class="sr"><
 const prices=[
  {k:"gotovaya",n:"Готовая команда",how:"Команда уже собрана — ты подключаешь",p:"1 590 ₽",best:1,y:["Павел-продюсер и 6 агентов: стратег, сценарист, монтажёр, Telegram, Threads, продажи","Монтажёр Макс сам собирает рилсы из твоих видео","Планёрка — неделя контента за 10 минут","Всё с телефона","Запуск за 20 минут по инструкции со скринами","Подарок: 100 хуков для рилсов и постов"]},
  {k:"bundle",n:"Команда + Рилсоварка",how:"Команда и программа, которая монтирует рилсы пачкой",p:"2 590 ₽",y:["Всё, что в «Готовой команде»","Рилсоварка: твои видео + твои фразы = пачка готовых рилсов без тебя в кадре","Для дней, когда снимать нет ни времени, ни желания","Рилсоварка работает на компьютере, в браузере","Подарок: 100 хуков для рилсов и постов"],sub:'<a href="../rilsovarka/" target="_blank" rel="noopener">Что такое Рилсоварка →</a>'},
- {k:"klyuch",n:"Под ключ",how:"Я собираю команду лично под тебя",p:"9 900 ₽",y:["Настраиваю команду под твою нишу и задачи","Сама заполняю всё «о тебе» — тебе остаётся ответить на вопросы","Стиль роликов: твои цвета, шрифт, ник","Консультация со мной один на один","Первая планёрка и первый рилс — вместе","Подарок: 100 хуков для рилсов и постов"]}
 ];
 document.getElementById("prices").innerHTML=prices.map(c=>`<div class="card${c.best?" best":""}">${c.best?'<span class="badge">советую этот</span>':""}<h3>${c.n}</h3><div class="how">${c.how}</div><div class="price">${c.p}</div><ul>${c.y.map(x=>`<li>${x}</li>`).join("")}</ul>${c.sub?`<div class="sub">${c.sub}</div>`:""}<a class="btn${c.best?"":" ghost"}" href="${LINKS[c.k]||"#kupit"}">Хочу «${c.n}»</a></div>`).join("");
 document.querySelectorAll('a[href="#kupit"]').forEach(a=>{const k=a.dataset.k;if(k&&LINKS[k])a.href=LINKS[k];else a.addEventListener("click",e=>{e.preventDefault();if(!a.nextElementSibling?.classList.contains("soon"))a.insertAdjacentHTML("afterend",'<div class="soon" style="font-size:14px;margin-top:8px;text-align:center">Оплата откроется совсем скоро</div>')})});
