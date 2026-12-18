@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>100 хуков</title>
+<meta name="description" content="100 готовых первых фраз для рилсов и постов: бери и вставляй свою тему.">
+<meta property="og:title" content="100 хуков для рилсов и постов">
+<meta property="og:description" content="Бери готовую фразу и вставляй свою тему.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Тёмное бургунди + золото, тонкая антиква в заголовках. Одна тема намеренно (премиальная, как стиль видеостудии). Плитки типов, карточки хуков, липкая полоса «Мои хуки». */
+:root{
+  /* светлая читаемая основа, бургунди как акцент, золото в мелких деталях */
+  --bg:#FAF7F7;--surface:#FFFFFF;--surface-2:#F5ECEF;--ink:#26161C;--muted:#6E5A61;
+  --gold:#8A2346;--gold-deep:#6E1A37;--gold-soft:rgba(138,35,70,.07);--line:#EADCE1;--rose:#C2452D;--on-gold:#FFFFFF;--metal:#B88A2E;
+  --f-display:"Oranienbaum",Georgia,"Times New Roman",serif;
+  --f-body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1B1316;--surface:#251B1F;--surface-2:#2F2328;--ink:#F4ECEE;--muted:#B9A7AD;
+  --gold:#E58AA8;--gold-deep:#F0A6BE;--gold-soft:rgba(229,138,168,.10);--line:#3A2C32;--rose:#F09A86;--on-gold:#1B1316;--metal:#D9B25E;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1316;--surface:#251B1F;--surface-2:#2F2328;--ink:#F4ECEE;--muted:#B9A7AD;
+  --gold:#E58AA8;--gold-deep:#F0A6BE;--gold-soft:rgba(229,138,168,.10);--line:#3A2C32;--rose:#F09A86;--on-gold:#1B1316;--metal:#D9B25E;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 130px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.05;letter-spacing:.005em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gold{color:var(--gold)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
+
+.hero{padding-top:40px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(46px,11vw,78px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:18px;max-width:60ch;color:var(--ink)}
+.two{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--gold-soft)}
+.two .sec{flex:none;width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--f-display);font-size:26px;color:var(--gold)}
+.two p{font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how div{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--muted)}
+.how b{display:block;font-family:var(--f-display);font-size:20px;color:var(--ink);font-weight:600;margin-bottom:2px}
+@media (max-width:560px){.how{grid-template-columns:1fr}}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .nm{font-family:var(--f-display);font-size:24px;font-weight:600;line-height:1.1}
+.tile .sub{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.tile .ct{font-size:12px;color:var(--gold);font-weight:700;margin-top:4px}
+.tile[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.tile[aria-pressed="true"] .sub,.tile[aria-pressed="true"] .ct{color:var(--on-gold)}
+
+.type{display:flex;flex-direction:column;gap:16px}
+.type-head{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.type-head h2{font-size:40px}
+.type-head h2 small{display:block;font-family:var(--f-body);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+@media (max-width:560px){.facts{grid-template-columns:1fr}}
+.facts div{min-width:0;font-size:15px}
+.facts b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.facts .bad b{color:var(--rose)}
+
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:start;border:1px solid var(--line)}
+.num{font-family:var(--f-display);font-size:18px;color:var(--metal);font-weight:700;padding-top:1px;font-variant-numeric:tabular-nums}
+.hook{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.2;letter-spacing:.01em}
+h1,h2,h3,.tile .nm,.num,.bar b,.how b,.two .sec,.qend b{font-weight:400!important}
+.hero h1 em{font-style:normal}
+.hook i{font-style:normal;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:0 4px}
+.ex{grid-column:2/3;font-size:15px;margin-top:2px}
+.ex small,.why small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:6px}
+.why{grid-column:2/3;font-size:14px;color:var(--muted)}
+.acts{grid-row:1/4;grid-column:3/4;display:flex;flex-direction:column;gap:6px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;font-size:18px;color:var(--gold)}
+.icon-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.icon-btn.done{background:var(--gold-soft);border-color:var(--gold)}
+
+.next{align-self:flex-start;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:12px 20px;font-weight:700}
+
+.block{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.block h2{font-size:36px}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.check li{display:flex;gap:10px;font-size:15px}
+.check li::before{content:"✓";color:var(--gold);font-weight:800;flex:none}
+label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:6px}
+label span{font-weight:500;color:var(--muted);font-size:13px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:76px;resize:vertical}
+.prompt{white-space:pre-wrap;background:var(--surface-2);border-left:3px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:15px}
+.btn{align-self:flex-start;background:var(--gold);color:var(--on-gold);border:0;border-radius:999px;padding:12px 22px;font-weight:800}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.soon,.btn.soon[disabled]{opacity:1;cursor:default;background:var(--gold);color:var(--on-gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dl .btn{font-size:16px}
+.dl span{font-size:14px;color:var(--muted)}
+h1,h2,h3,.num,.bar b{font-variant-numeric:lining-nums}
+h1,h2{text-transform:uppercase;letter-spacing:.02em}
+.warm{display:flex;flex-direction:column;gap:14px}
+.wstep{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.wstep h2{font-size:36px}
+.wnum{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--metal)}
+.pains{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.calc{display:flex;flex-direction:column;gap:14px}
+.calc label{font-weight:600}
+.calc output{color:var(--gold);font-weight:800;margin-left:6px}
+input[type=range]{width:100%;accent-color:#8A2346;padding:0;background:none;border:0}
+.total{background:#6E1A37;color:#FFFFFF;border-radius:16px;padding:16px 18px;font-size:16px}
+.total b{font-family:var(--f-display);font-weight:400;font-size:40px;display:block;line-height:1.1;font-variant-numeric:lining-nums}
+.total small{display:block;opacity:.85;margin-top:4px}
+.note{font-size:14px;color:var(--muted)}
+.daycols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.daycols{grid-template-columns:1fr}}
+.day{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px;min-width:0}
+.day b{font-family:var(--f-display);font-weight:400;font-size:26px;text-transform:uppercase}
+.day.before{background:var(--surface-2)}
+.day.after{background:#E3F5EC;color:#173B2A}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.team{grid-template-columns:1fr}}
+.team>div{border-radius:16px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.team b{font-weight:800}
+.team ul{margin:0;padding-left:18px}
+.team small{color:var(--muted)}
+.team .free{background:var(--surface-2)}
+.team .paid{background:var(--gold-soft);border:1px solid var(--gold)}
+.fit{display:flex;flex-direction:column;gap:8px}
+.fit label{flex-direction:row;align-items:center;gap:10px;font-weight:600;background:var(--surface-2);border-radius:12px;padding:10px 12px;cursor:pointer}
+.fit input{width:20px;height:20px;accent-color:#8A2346;flex:none}
+.fitres{font-weight:700;color:var(--gold)}
+.wstep.cta{background:#6E1A37;border-color:#6E1A37;color:#FFFFFF}
+.wstep.cta h2{color:#FFFFFF}
+.wstep.cta small{color:#F2CFDA}
+.wstep.cta .btn.soon{background:#E8C27A;color:#3A0E1E}
+
+.final{border:1px solid var(--gold);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--gold-soft)}
+.final h2{font-size:40px}
+.final ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.final small{color:var(--muted)}
+
+.crew{list-style:none;margin:0;padding:0}.crew li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.crew b{color:var(--gold)}
+.fitres ul{margin:0;padding-left:20px}a.btn{display:inline-block;text-decoration:none}.wstep.cta a.btn{background:#E8C27A;color:#3A0E1E}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips span{font-size:14px;color:var(--muted);font-weight:700}
+.chips button{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;min-height:40px}
+.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.made{background:#6E1A37;color:#FFF6F8;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.made small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E8C27A;font-weight:800}
+.made p{font-family:var(--f-display);font-size:24px;line-height:1.25}
+.hook i{letter-spacing:0;padding:0 6px;white-space:nowrap}
+.card .hook{font-size:24px}.card.long .hook{font-size:21px;line-height:1.3}
+.more{align-self:stretch;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:800;color:var(--gold)}
+@media (max-width:560px){.bar .sm{display:none}.bar .in{flex-wrap:nowrap}.tile .nm{font-size:21px}}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar b{font-family:var(--f-display);font-size:22px;font-weight:600}
+.bar .sm{font-size:13px;color:var(--muted)}
+.bar button{border:0;border-radius:999px;padding:10px 16px;font-weight:800;background:var(--gold);color:var(--on-gold)}
+.bar button[disabled]{opacity:.45;cursor:default}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--gold);color:var(--on-gold);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:800;z-index:6}
+@media (prefers-reduced-motion:no-preference){.tile,.icon-btn,.next,.btn{transition:transform .12s ease,background .15s ease}.tile:active,.icon-btn:active{transform:scale(.97)}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Лиза про ИИ · бесплатно</div>
+    <h1><em>100 хуков</em><br>для рилсов и постов</h1>
+    <p class="lead">Хук это фраза на экране в первые секунды ролика. По ней человек решает: смотреть дальше или листать. Можно снять шедевр, но со слабым хуком его увидят три человека и мама.</p>
+    <div class="two"><div class="sec">2 с</div><p>Столько у тебя есть. Поэтому не сочиняй с нуля: бери готовую фразу и вставляй свою тему туда, где пропуск. Саму фразу не меняй, она уже работает.</p></div>
+    <div class="how">
+      <div><b>1. Выбери раздел</b>Под то, о чём твой ролик.</div>
+      <div><b>2. Отмечай ♡</b>Понравившиеся собираются внизу экрана.</div>
+      <div><b>3. Вставь свою тему</b>Сама или промптом в конце.</div>
+    </div>
+  </header>
+
+  <div class="dl"><button class="btn" id="dlAll" type="button">Скачать все 100 хуков</button><button class="next" id="rnd" type="button" style="align-self:auto">Дай случайный хук</button></div>
+  <div id="rndBox" aria-live="polite"></div>
+  <div class="rule"></div>
+  <nav class="tiles" id="tiles" aria-label="Разделы"></nav>
+  <section id="typeBox" class="type" aria-live="polite"></section>
+
+  <section class="block" id="maker">
+    <h2>Собери <span class="gold">свою историю</span></h2>
+    <p>Формула простая: сначала результат, потом три боли подряд и только потом переход к решению. Впиши своё, и внизу сразу сложится начало ролика. Не знаешь, как писать? Нажми на пример и переделай под себя.</p>
+    <div class="chips" id="mkEx"><span>Пример:</span><button type="button" data-x="0">Деньги</button><button type="button" data-x="1">Сон</button></div>
+    <label for="k0">Твой результат<span>продолжи фразу «Я…»</span><input id="k0" autocomplete="off"></label>
+    <label for="k1">Боль первая<span>продолжи «А раньше…»</span><input id="k1" autocomplete="off"></label>
+    <label for="k2">Боль вторая<input id="k2" autocomplete="off"></label>
+    <label for="k3">Боль третья<input id="k3" autocomplete="off"></label>
+    <div class="chips" id="mkEnd"><span>Переход:</span><button type="button" data-e="0" aria-pressed="true">Вот что я поменяла</button><button type="button" data-e="1" aria-pressed="false">Расскажу, как я это развернула</button><button type="button" data-e="2" aria-pressed="false">Пойдём, покажу</button></div>
+    <div class="made"><small>Говоришь в камеру</small><p id="mkVoice"></p></div>
+    <button class="btn" id="mkCopy" type="button">Скопировать историю</button>
+  </section>
+
+  <section class="block" id="checklist">
+    <h2>Перед публикацией <span class="gold">проверь</span></h2>
+    <p>Хороший хук легко убить мелочью. Пробегись по списку, прежде чем выкладывать.</p>
+    <ul class="check">
+      <li>Хук стоит на экране с первой секунды, а не где-то в середине.</li>
+      <li>Надпись крупная и успевает прочитаться. Длинный хук говори голосом, а на экран вынеси его начало.</li>
+      <li>Без смайликов в самом хуке: они съедают внимание.</li>
+      <li>Понятен без контекста: человек ничего о тебе не знает, а ему уже интересно.</li>
+      <li>Ролик выполняет обещание хука. Иначе в следующий раз не поверят.</li>
+      <li>Хук и подпись это разные тексты. Подпись 600–900 знаков, абзацы по 1–2 строки, в конце кодовое слово КАПСОМ и конкретный подарок: «пришлю чек-лист из 12 пунктов», а не «пришлю пользу».</li>
+      <li>Пять хуков подряд не начинаются одинаково. Пять «Почему…» подряд убивают ленту.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="builder">
+    <h2>Хуки под <span class="gold">твою</span> тему</h2>
+    <p>Отметь ♡ хуки, которые понравились, и напиши, о чём твой блог. Промпт внизу соберётся сам: нейросеть вставит твою тему в пропуски, а сами фразы не тронет.</p>
+    <label for="topic">О чём ролики<span>чем конкретнее, тем лучше</span><input id="topic" placeholder="например: домашние тренировки для мам в декрете"></label>
+    <label for="aud">Для кого и что их бесит<input id="aud" placeholder="например: мамы с малышами, нет времени и сил на зал"></label>
+    <div class="prompt" id="promptOut"></div>
+    <button class="btn" id="copyPrompt" type="button">Скопировать промпт</button>
+    <div class="rule"></div>
+    <p><b>Выбрала хук?</b> Вот промпт для подписи к рилсу с кодовым словом:</p>
+    <div class="prompt" id="captionOut">Беру хук: «[твой хук]». Напиши подпись к рилсу: первая строка повторяет хук чуть подробнее, дальше 3–5 коротких абзацев по 1–2 строки, которые раскрывают пользу, но главное не выдают. В конце призыв написать в комментариях кодовое слово [СЛОВО], чтобы получить [конкретный подарок]. Длина 600–900 знаков, без хештегов, разговорным языком. Если не знаешь слово и подарок, предложи 3 варианта.</div>
+    <button class="btn" id="copyCaption" type="button">Скопировать промпт для подписи</button>
+  </section>
+
+  <section class="warm" id="final">
+    <div class="wstep">
+      <span class="wnum">Хуки у тебя есть</span>
+      <h2>А теперь представь</h2>
+      <p>Что хук тебе вообще не надо выбирать. Его уже написали под твою тему и твоим голосом. И сценарий к нему. И подпись.</p>
+      <p>Ты сняла видео как есть, с паузами и дублями, отправила в чат, написала «ок» и получила готовый рилс. А посты в Telegram и Threads на эту же тему уже лежат и ждут.</p>
+      <p>Это делает команда ИИ-агентов. У каждого своя работа, а ты пишешь только одному, Продюсеру, обычными словами.</p>
+    </div>
+
+    <div class="wstep">
+      <span class="wnum">Как сейчас</span>
+      <h2>Сколько блог съедает у тебя</h2>
+      <p>Двигай под себя, считаем на твоих цифрах.</p>
+      <div class="calc">
+        <label for="c1">Рилсов в неделю <output id="o1"></output><input type="range" id="c1" min="1" max="14" value="4"></label>
+        <label for="c2">Минут на один рилс: придумать, сценарий, хук, подпись <output id="o2"></output><input type="range" id="c2" min="10" max="120" step="5" value="45"></label>
+        <label for="c3">Минут на один рилс: съёмка и монтаж <output id="o3"></output><input type="range" id="c3" min="10" max="180" step="5" value="60"></label>
+        <label for="c4">Постов в неделю в Telegram, Threads и сторис <output id="o4"></output><input type="range" id="c4" min="0" max="30" value="7"></label>
+      </div>
+      <div class="total" id="calcTotal"></div>
+    </div>
+
+    <div class="wstep">
+      <span class="wnum">Как может быть</span>
+      <h2>Одна неделя блога</h2>
+      <div class="daycols">
+        <div class="day before"><b>Всё сама</b>
+          <p>Садишься записывать, и пустота.</p>
+          <p>Пишешь сценарий, стираешь, пишешь заново.</p>
+          <p>Целый вечер режешь паузы и расставляешь субтитры.</p>
+          <p>До Telegram и Threads руки не доходят. Опять.</p></div>
+        <div class="day after"><b>С командой</b>
+          <p>Пишешь «планёрка». Получаешь три темы, выбираешь одну.</p>
+          <p>Через 10 минут готовы сценарии с хуками, посты и чек-лист, что снять и когда выложить.</p>
+          <p>Снимаешь и отправляешь видео Монтажёру.</p>
+          <p>Выкладываешь готовое. Вечер твой.</p></div>
+      </div>
+    </div>
+
+    <div class="wstep">
+      <span class="wnum">Кто всё это делает</span>
+      <h2>Твоя команда</h2>
+      <ul class="crew">
+        <li><b>Продюсер</b>расспрашивает тебя, запоминает и раздаёт задачи остальным</li>
+        <li><b>SMM-стратег</b>приносит темы и план, смотрит, что зашло и почему</li>
+        <li><b>Сценарист</b>пишет хуки, сценарии по кадрам и подписи</li>
+        <li><b>Монтажёр</b>вырезает паузы и дубли, ставит субтитры</li>
+        <li><b>Telegram</b>ведёт канал твоим голосом</li>
+        <li><b>Threads</b>пишет пачку коротких постов за раз</li>
+        <li><b>Продажи</b>готовит продающие посты, сторис и ответы на возражения</li>
+      </ul>
+    </div>
+
+    <div class="wstep">
+      <span class="wnum">Проверь себя</span>
+      <h2>Что мешает твоему блогу?</h2>
+      <p>Отметь всё, что про тебя, и увидишь, кто из команды это заберёт.</p>
+      <div class="fit" id="fit">
+        <label><input type="checkbox" data-f="SMM-стратег принесёт темы и план на неделю"> Не знаю, о чём снимать</label>
+        <label><input type="checkbox" data-f="Сценарист напишет хуки и сценарии по кадрам"> Рилсы не набирают просмотры</label>
+        <label><input type="checkbox" data-f="Монтажёр соберёт рилс, а ты напишешь «ок»"> Монтаж съедает часы</label>
+        <label><input type="checkbox" data-f="Редактор Telegram подготовит посты на всю неделю"> Telegram-канал заброшен</label>
+        <label><input type="checkbox" data-f="Редактор Threads напишет пачку постов за раз"> Нет сил на тексты и Threads</label>
+        <label><input type="checkbox" data-f="Агент продаж подготовит посты, сторис и ответы на «дорого»"> Подписчики не становятся клиентами</label>
+      </div>
+      <div class="fitres" id="fitRes" aria-live="polite">Отметь, что про тебя.</div>
+    </div>
+
+    <div class="wstep cta">
+      <h2>Забери свою команду</h2>
+      <p>Можно собрать её самой по шагам, взять готовую или попросить меня настроить всё под тебя. Посмотри, как она работает, и выбери.</p>
+      <a class="btn" id="teamBtn" target="_blank" rel="noopener">Познакомиться с командой</a>
+    </div>
+  </section>
+</div>
+
+<div class="bar" role="region" aria-label="Мои хуки">
+  <div class="in">
+    <div><b>Мои хуки: <span id="favCount">0</span></b> <span class="sm" id="favHint">отмечай ♡ у понравившихся</span></div>
+    <button id="copyFav" type="button" disabled>Скопировать все</button>
+  </div>
+</div>
+
+<script>
+const TEAM_URL = "";
+
+const TYPES = [
+{"id":"instant","name":"Мгновенные","sub":"остановить за секунду","when":"Когда нужно, чтобы человек перестал листать: интрига, польза или «это же про меня».","items":[["Вот правда о ___, которую тебе никто не рассказывает.","Вот правда о нейросетях, которую тебе никто не рассказывает.",""],
+  ["Я попробовала 3 стратегии для ___. Вот что действительно сработало.","Я попробовала 3 стратегии для учёта трат. Вот что действительно сработало.",""],
+  ["Скорее всего, ты неправильно делаешь ___ и даже не замечаешь этого.","",""],
+  ["Совет, который я игнорировала годами и теперь об этом жалею.","",""],
+  ["Все говорили мне, что это не сработает… пока это не сработало.","",""],
+  ["Почему твой ___ не работает и как это исправить.","Почему твой промпт не работает и как это исправить.",""],
+  ["Вот что незаметно тормозило мой прогресс в ___.","Вот что незаметно тормозило мой прогресс в блоге.",""],
+  ["Никто не предупреждал меня, что ___ окажется настолько сложным.","Никто не предупреждал меня, что блог окажется настолько сложным.",""],
+  ["Я думала, что навсегда застряну в ___, пока не попробовала это.","Я думала, что навсегда застряну в ручной работе, пока не попробовала это.",""],
+  ["Почему я чуть не бросила ___, но всё-таки не сдалась.","Почему я чуть не бросила блог, но всё-таки не сдалась.",""],
+  ["Я совершала эту ошибку месяцами. Не повторяй её.","",""],
+  ["Миф о ___, из-за которого большинство людей топчутся на месте.","Миф о нейросетях, из-за которого большинство людей топчутся на месте.",""],
+  ["Жаль, что мне никто не рассказал об этом до того, как я начала ___.","Жаль, что мне никто не рассказал об этом до того, как я начала копить на мечту.",""]]},
+{"id":"tips","name":"Лайфхаки","sub":"инструменты и приёмы","when":"Инструкции, подборки, привычки и рабочие приёмы. Такие ролики сохраняют.","items":[["Это приложение полностью упростило мой процесс ___.","Это приложение полностью упростило мой процесс учёта трат.",""],
+  ["Как сократить время на ___ вдвое, не теряя качества.","Как сократить время на работу вдвое, не теряя качества.",""],
+  ["Как я автоматизировала часть своего процесса ___.","Как я автоматизировала часть своего процесса создания контента.",""],
+  ["10-минутная привычка, которая изменила мой подход к ___.","10-минутная привычка, которая изменила мой подход к деньгам.",""],
+  ["Как я планирую неделю контента на тему ___ всего за 1 час.","Как я планирую неделю контента на тему нейросетей всего за 1 час.",""],
+  ["Если ты постоянно забываешь ___, попробуй вот это.","Если ты постоянно забываешь свои новогодние желания, попробуй вот это.",""],
+  ["Ленивый способ организовать свой ___ (но он действительно работает).","Ленивый способ организовать свой бюджет (но он действительно работает).",""],
+  ["3 ошибки, из-за которых мой ___ стал сложнее, чем должен быть.","3 ошибки, из-за которых мой бюджет стал сложнее, чем должен быть.",""],
+  ["Хватит усложнять ___. Вот простой подход.","Хватит усложнять учёт трат. Вот простой подход.",""]]},
+{"id":"newbie","name":"Новичкам","sub":"обучение с нуля","when":"Объясняешь тему с нуля и помогаешь разобраться в сложном.","items":[["Ошибка, которую совершает каждый новичок в ___.","Ошибка, которую совершает каждый новичок в нейросетях.",""],
+  ["Руководство для новичков, которое я хотела бы получить, когда только начинала ___.","Руководство для новичков, которое я хотела бы получить, когда только начинала вести блог.",""],
+  ["Мой точный рабочий алгоритм для ___ (можешь повторить его).","Мой точный рабочий алгоритм для рилсов (можешь повторить его).",""],
+  ["Как регулярно заниматься ___ и не выгореть.","Как регулярно заниматься блогом и не выгореть.",""],
+  ["Главная ловушка для новичков в ___ и как её избежать.","Главная ловушка для новичков в ИИ-агентах и как её избежать.",""],
+  ["5 вещей, которые я хотела бы знать до того, как начала ___.","5 вещей, которые я хотела бы знать до того, как начала вести блог.",""],
+  ["Как начать ___ и не утонуть в информации.","Как начать работать с нейросетями и не утонуть в информации",""]]},
+{"id":"mind","name":"Истории","sub":"опыт и выводы","when":"Личные истории, ошибки, сомнения и то, как изменилось твоё отношение.","items":[["Почему я перестала стремиться к идеалу в ___.","Почему я перестала стремиться к идеалу в блоге.",""],
+  ["Раньше я думала, что ___ это эгоизм. Теперь я понимаю, что это забота о себе.","Раньше я думала, что тратить на себя это эгоизм. Теперь я понимаю, что это забота о себе.",""],
+  ["День, когда я чуть не бросила ___, но всё-таки продолжила.","День, когда я чуть не бросила блог, но всё-таки продолжила.",""],
+  ["Когда я начала заниматься ___, я вообще не понимала, что делаю.","Когда я начала заниматься нейросетями, я вообще не понимала, что делаю.",""],
+  ["Как я превратила свой худший момент в мотивацию для ___.","Как я превратила свой худший момент в мотивацию для блога.",""],
+  ["Что я говорю себе, когда хочется сдаться и бросить ___.","Что я говорю себе, когда хочется сдаться и бросить блог.",""],
+  ["Никто не говорит о том, насколько одиноким иногда может казаться ___.","Никто не говорит о том, насколько одиноким иногда может казаться блог.",""],
+  ["Эта неудача в ___ научила меня большему, чем любой успех.","Эта неудача в новогодних обещаниях научила меня большему, чем любой успех.",""],
+  ["Я думала, что ___ сделает меня счастливой. Я ошибалась.","Я думала, что идеальный план на год сделает меня счастливой. Я ошибалась.",""],
+  ["Самый сложный урок, который преподносит ___ на старте (и дело совсем не в том, о чём все думают).","Самый сложный урок, который преподносит блог на старте (и дело совсем не в том, о чём все думают).",""]]},
+{"id":"life","name":"Личный блог","sub":"про тебя и твою жизнь","when":"Когда хочется показать себя, а не только пользу.","items":[["Если бы я могла вернуться на 5 лет назад…","","расскажи, что бы ты изменила и какой совет дала себе"],
+  ["Вещи, которые я перестала делать, и моя жизнь стала лучше","","поделись привычками, от которых отказалась"],
+  ["Вот что обо мне никто не знает","","раскрой несколько неожиданных фактов о себе"],
+  ["Моя жизнь выглядит совсем не так, как я планировала","","сравни свои прошлые ожидания с реальностью"],
+  ["Что я больше никогда не буду делать","","расскажи о своём неудачном опыте и выводах"],
+  ["Всё началось с одного случайного решения","","расскажи о событии, которое изменило твою жизнь"],
+  ["Это был самый неловкий момент в моей жизни","","поделись забавной историей, которую интересно дослушать"],
+  ["Я была уверена, что у меня ничего не получится","","расскажи, как справилась с трудностями и какого результата достигла"],
+  ["Однажды мне сказали фразу, которую я запомнила навсегда","","объясни, как чужие слова повлияли на тебя"],
+  ["Я долго скрывала эту историю","","поделись личным опытом, о котором раньше не рассказывала"],
+  ["На что я реально трачу деньги за день","","покажи свои покупки и посчитай итоговую сумму"],
+  ["Проверяю, стоит ли эта популярная штука своих денег","","протестируй трендовый товар, услугу или заведение"]]},
+{"id":"opinion","name":"Провокация","sub":"непопулярное мнение","when":"Когда есть что сказать и не страшно, что с тобой поспорят в комментариях.","items":[["Меня сейчас захейтят, но…","","выскажи мнение, с которым многие могут не согласиться"],
+  ["Почему все делают вид, что это нормально?","","подними тему, которая тебя раздражает"],
+  ["Я не понимаю людей, которые…","","расскажи о поведении, которое тебе непонятно"],
+  ["Самый бесполезный совет, который мне давали","","объясни, почему популярная рекомендация не работает для тебя"],
+  ["Все хотят об этом сказать, но молчат","","озвучь неудобную мысль на знакомую многим тему"],
+  ["Все говорят тебе, что нужно ___, но никто не объясняет почему.","Все говорят тебе, что нужно вести бюджет, но никто не объясняет почему.",""],
+  ["Наверное, мне не стоило об этом рассказывать, но…","",""],
+  ["Никогда не пойму, почему люди ___.","Никогда не пойму, почему люди годами мечтают о машине и ноют, что не могут её купить.",""],
+  ["Возможно, это кого-то заденет, но ___.","",""],
+  ["Может, уже перестанем восхвалять ___?","",""],
+  ["Думаю, пора перестать поощрять людей, которые ___.","",""],
+  ["Возможно, после этих слов от меня отпишутся, но ___.","",""],
+  ["То, что все делают ___, не значит, что тебе тоже нужно.","",""]]},
+{"id":"critic","name":"Прямая критика","sub":"в лоб","when":"Когда аудитория топчется на месте и пора сказать честно.","items":[["Ты зря тратишь время на ___.","",""],
+  ["Проблема не в ___. Проблема в ___.","",""],
+  ["Перестань слушать советы людей, которые ___.","",""],
+  ["Мне неприятно тебе это говорить, но ___.","",""],
+  ["Тебе вряд ли понравится то, что я скажу, но ___.","",""],
+  ["Может, перестанем делать вид, что ___ работает?","",""],
+  ["Вот именно поэтому у тебя не получается ___.","Вот именно поэтому у тебя не получается накопить на путешествие мечты.",""],
+  ["Возможно, ты сам мешаешь себе достичь ___.","",""]]},
+{"id":"mistakes","name":"Ошибки","sub":"которые всё портят","when":"Разбор ошибок: свои, новичков или тех, кто смотрит.","items":[["Ошибка, которая стоила мне ___.","Ошибка, которая стоила мне путешествия мечты.",""],
+  ["Эти привычки незаметно разрушают твой ___.","Эти привычки незаметно разрушают твой доход.",""],
+  ["Возможно, именно поэтому у тебя никак не получается ___.","Возможно, именно поэтому у тебя никак не получается закрыть кредиты.",""],
+  ["Если я ещё раз увижу, как кто-то делает ___, я не выдержу.","",""],
+  ["Если хочешь ___, перестань искать эти оправдания.","",""]]},
+{"id":"reality","name":"Суровая реальность","sub":"как есть, без прикрас","when":"Когда в соцсетях показывают красивую картинку, а ты знаешь, как на самом деле.","items":[["Когда речь заходит о ___, тебе показывают только половину правды.","",""],
+  ["Вот о какой стороне ___ предпочитают молчать.","",""],
+  ["Ты гонишься за тем, что, возможно, даже не сделает тебя счастливее.","",""],
+  ["В реальности ___ выглядит совсем не так, как в соцсетях.","",""],
+  ["Правда об «идеальном» ___, который ты постоянно видишь в интернете.","",""]]},
+{"id":"expert","name":"Экспертные","sub":"польза и доверие","when":"Когда продаёшь знания или услуги и нужно, чтобы тебе поверили.","items":[["Не тратьте деньги на это, пока не посмотрите видео","","расскажи, на чём можно сэкономить"],
+  ["Мне понадобилось несколько лет, чтобы это понять","","поделись ценным профессиональным открытием"],
+  ["Три ошибки, из-за которых у вас ничего не получается","","разбери распространённые ошибки своей аудитории"],
+  ["Сейчас бесплатно расскажу то, за что обычно платят","","поделись полезным инструментом или рабочей методикой"],
+  ["3 ошибки, из-за которых вы ___","3 ошибки, из-за которых вы теряете деньги",""],
+  ["Я жалею, что не сделала этого раньше","",""],
+  ["Худший совет, который мне когда-либо давали о ___","Худший совет, который мне когда-либо давали о деньгах",""],
+  ["Мои результаты после 30 дней использования ___","Мои результаты после 30 дней использования финансового планера",""],
+  ["Жестокая правда о ___, которую никто не хочет слышать","Жестокая правда о нейросетях, которую никто не хочет слышать",""],
+  ["95% людей делают это неправильно","",""],
+  ["Почему все врут про ___","Почему все врут про силу воли",""],
+  ["5 причин, почему у тебя до сих пор не получается ___","5 причин, почему у тебя до сих пор не получается копить",""],
+  ["Это только мне кажется или ___?","Это только мне кажется или к февралю все забывают свои новогодние цели?",""],
+  ["Забудьте всё, что вы знали до этого о ___","Забудьте всё, что вы знали до этого о промптах",""],
+  ["Не делайте это, если не хотите ___","Не делайте это, если не хотите остаться без денег к концу месяца",""]]},
+{"id":"story","name":"Результат и боли","sub":"формула, которая залетает","when":"Говоришь в камеру. Сначала результат, потом три боли подряд, и только потом переход к решению.","items":[["Я наконец-то просыпаюсь бодрой без пяти будильников. А раньше вставала разбитой, к обеду клевала носом, а ночью не могла уснуть. Вот что я поменяла.","",""],
+  ["Я закрыла кредитку за полгода. Проценты съедали треть зарплаты, до получки вечно не хватало, а долг только рос. Расскажу, как я это развернула.","",""],
+  ["Мы сделали ванную и уложились в смету. А в прошлый раз плитка трескалась, швы чернели, а бюджет раздувался каждую неделю. Пойдём, покажу, что сделали по-другому.","",""]]}];
+
+const total = TYPES.reduce((s,t)=>s+t.items.length,0);
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs = new Set(store.get("hooks100c-favs",[]));
+let current = store.get("hooks100c-type","instant");
+if(!TYPES.find(t=>t.id===current)) current="instant";
+
+const $ = s=>document.querySelector(s);
+const esc = s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tplHtml = s=>esc(s).replace(/___/g,'<i>___</i>');
+
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text);toast("Скопировано");if(btn){btn.classList.add("done");setTimeout(()=>btn.classList.remove("done"),1200)}}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Скопировано")}catch(_){toast("Выдели текст и скопируй вручную")}ta.remove()}
+}
+
+const offset = {}; {let n=0;TYPES.forEach(t=>{offset[t.id]=n;n+=t.items.length})}
+function renderTiles(){
+  $("#tiles").innerHTML = TYPES.map(t=>`<button class="tile" type="button" data-id="${t.id}" aria-pressed="${t.id===current}"><span class="nm">${t.name}</span><span class="sub">${t.sub}</span><span class="ct">${t.items.length} ${plural(t.items.length,"хук","хука","хуков")}</span></button>`).join("");
+}
+const STEP=10;let shown=STEP;
+function card(t,i){const h=t.items[i],key=t.id+i,on=favs.has(key);return `
+      <article class="card${t.id==="story"?" long":""}">
+        <span class="num">${offset[t.id]+i+1}</span>
+        <p class="hook">${tplHtml(h[0])}</p>
+        <div class="acts">
+          <button class="icon-btn fav" type="button" data-key="${key}" aria-pressed="${on}" aria-label="В мои хуки">${on?"♥":"♡"}</button>
+          <button class="icon-btn cp" type="button" data-text="${esc(h[0])}" aria-label="Скопировать хук">⧉</button>
+        </div>
+        ${h[1]?`<p class="ex"><small>Например</small>${esc(h[1])}</p>`:""}${h[2]?`<p class="ex"><small>Что снять</small>${esc(h[2])}</p>`:""}
+      </article>`}
+function renderType(keep){if(!keep)shown=STEP;
+  const t=TYPES.find(x=>x.id===current),idx=TYPES.indexOf(t),nextT=TYPES[idx+1];
+  $("#typeBox").innerHTML=`
+    <div class="type-head">
+      <h2><small>Раздел ${idx+1} из ${TYPES.length} · ${t.sub}</small>${t.name}</h2>
+      <p>${t.when}</p>
+    </div>
+    <div class="cards">${t.items.slice(0,shown).map((_,i)=>card(t,i)).join("")}</div>
+    ${t.items.length>shown?`<button class="more" type="button" id="moreBtn">Показать ещё ${t.items.length-shown}</button>`:""}
+    <button class="next" type="button" id="nextBtn">${nextT?`Дальше: ${nextT.name} →`:"Дальше: собери свою историю →"}</button>`;
+}
+function renderFavs(){
+  $("#favCount").textContent = favs.size;
+  $("#favHint").textContent = favs.size?`из ${total}`:"отмечай ♡ у понравившихся";
+  $("#copyFav").disabled = !favs.size;
+  buildPrompt();
+}
+function favTexts(){const out=[];TYPES.forEach(t=>t.items.forEach((h,i)=>{if(favs.has(t.id+i))out.push(h[0])}));return out}
+
+document.addEventListener("click",e=>{
+  const tile=e.target.closest(".tile");
+  if(tile){current=tile.dataset.id;store.set("hooks100c-type",current);renderTiles();renderType();$("#typeBox").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const f=e.target.closest(".fav");
+  if(f){const k=f.dataset.key;favs.has(k)?favs.delete(k):favs.add(k);store.set("hooks100c-favs",[...favs]);document.querySelectorAll(`.fav[data-key="${k}"]`).forEach(b=>{b.setAttribute("aria-pressed",favs.has(k));b.textContent=favs.has(k)?"♥":"♡"});renderFavs();return}
+  const c=e.target.closest(".cp"); if(c){copy(c.dataset.text,c);return}
+  if(e.target.id==="nextBtn"){const i=TYPES.findIndex(t=>t.id===current);
+    if(TYPES[i+1]){current=TYPES[i+1].id;store.set("hooks100c-type",current);renderTiles();renderType();$("#tiles").scrollIntoView({behavior:"smooth",block:"start"})}
+    else $("#maker").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(e.target.id==="moreBtn"){shown=999;renderType(true);return}
+  if(e.target.id==="rnd"){const t=TYPES[Math.floor(Math.random()*TYPES.length)];$("#rndBox").innerHTML=card(t,Math.floor(Math.random()*t.items.length));$("#rnd").textContent="Ещё один";return}
+  if(e.target.id==="copyFav"){copy(favTexts().join("\n"));return}
+  if(e.target.id==="copyPrompt"){if(!favs.size){toast("Сначала отметь ♡ хотя бы один хук");return}copy($("#promptOut").textContent,e.target);return}
+  if(e.target.id==="copyCaption"){copy($("#captionOut").textContent,e.target);return}
+  if(e.target.id==="dlAll"){downloadAll(e.target)}
+});
+
+function allText(){
+  let s="100 ХУКОВ ДЛЯ РИЛСОВ И ПОСТОВ\nЛиза про ИИ · t.me/lizaproai\n\nКак пользоваться: бери фразу и вставляй свою тему вместо ___. Саму фразу не меняй.\n";
+  TYPES.forEach((t,ti)=>{
+    s+=`\n\n==============================\n${ti+1}. ${t.name.toUpperCase()}\n${t.when}\n==============================\n`;
+    t.items.forEach((h,i)=>{s+=`\n${offset[t.id]+i+1}. ${h[0]}${h[1]?"\n   Например: "+h[1]:""}${h[2]?"\n   Что снять: "+h[2]:""}\n`});
+  });
+  s+="\n\nПЕРЕД ПУБЛИКАЦИЕЙ\n"+[...document.querySelectorAll("#checklist li")].map(li=>"• "+li.textContent).join("\n");
+  s+="\n\nПРОМПТ: ВСТАВИТЬ ТВОЮ ТЕМУ\n"+$("#promptOut").textContent+"\n\nПРОМПТ: ПОДПИСЬ К РИЛСУ\n"+$("#captionOut").textContent+"\n";
+  return s;
+}
+let dlApi=null;
+(async()=>{try{dlApi=await window.claude?.use?.("downloads")}catch(e){dlApi=null}})();
+async function downloadAll(btn){
+  const text=allText();
+  if(dlApi){
+    try{await dlApi.save({filename:"100 хуков - Лиза про ИИ.txt",data:text});toast("Файл сохранён");return}
+    catch(e){if(e&&e.code==="declined")return; if(e&&e.code==="rate_limited"){toast("Подожди секунду и нажми ещё раз");return}}
+  }
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"}));a.download="100 хуков - Лиза про ИИ.txt";document.body.append(a);a.click();a.remove();toast("Файл скачивается");return}catch(e){}
+  copy(text,btn); toast("Скачать тут нельзя, поэтому все 100 скопированы: вставь в заметки");
+}
+
+function buildPrompt(){
+  const topic=$("#topic").value.trim()||"[о чём ролики]", aud=$("#aud").value.trim()||"[для кого и что их бесит]", list=favTexts();
+  $("#promptOut").textContent=`Моя тема: ${topic}. Моя аудитория: ${aud}.
+Вот хуки, которые я выбрала:
+${list.length?list.map((x,i)=>(i+1)+". "+x).join("\n"):"[здесь появятся хуки, которые ты отметишь ♡]"}
+
+Вставь мою тему в каждый хук, по 3 варианта на хук.
+Главное правило: фразу оставляй слово в слово, меняй только пропуск ___. Не сокращай, не переписывай, не «улучшай». Если пропуска нет, оставь хук как есть и предложи, о чём под него снять ролик.
+Если в хуке чужая история, подставь мою по той же схеме: результат, три боли подряд, переход к решению. Факты и цифры про меня не придумывай, спроси.
+Проверь, чтобы каждая фраза имела смысл и звучала по-русски, как в разговоре.`;
+}
+["topic","aud"].forEach(id=>$("#"+id).addEventListener("input",buildPrompt));
+const MK=[["закрыла кредитку за полгода","проценты съедали треть зарплаты","до получки вечно не хватало","долг только рос"],["наконец-то просыпаюсь бодрой без пяти будильников","вставала разбитой","к обеду клевала носом","ночью не могла уснуть"]];
+const ENDS=["Вот что я поменяла","Расскажу, как я это развернула","Пойдём, покажу, что сделала по-другому"];let mkEnd=0;
+const clean=x=>x.trim().replace(/[.!?…,;]+$/,"");
+function makeStory(){
+  const raw=[0,1,2,3].map(i=>clean($("#k"+i).value)),any=raw.some(Boolean),gap=["[твой результат]","[боль первая]","[боль вторая]","[боль третья]"];
+  const v=raw.map((x,i)=>x||(any?gap[i]:MK[0][i]));
+  v[0]=v[0].replace(/^я\s+/i,"");v[1]=v[1].replace(/^(а\s+)?раньше\s+/i,"");v[3]=v[3].replace(/^а\s+/i,"");
+  $("#mkVoice").textContent=`Я ${v[0]}. А раньше ${v[1]}, ${v[2]}, а ${v[3]}. ${ENDS[mkEnd]}.`;
+}
+[0,1,2,3].forEach(i=>{$("#k"+i).placeholder="например: "+MK[0][i];$("#k"+i).addEventListener("input",makeStory)});
+$("#mkEx").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;MK[+b.dataset.x].forEach((x,i)=>$("#k"+i).value=x);makeStory()});
+$("#mkEnd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mkEnd=+b.dataset.e;document.querySelectorAll("#mkEnd button").forEach(x=>x.setAttribute("aria-pressed",x===b));makeStory()});
+$("#mkCopy").addEventListener("click",e=>copy($("#mkVoice").textContent,e.target));
+makeStory();
+addEventListener("claude:export",e=>e.detail.setRows("#typeBox .cards",TYPES.flatMap(t=>t.items.map((h,i)=>({"№":offset[t.id]+i+1,"Раздел":t.name,"Хук":h[0],"Например":h[1],"Что снять":h[2],"Мои":favs.has(t.id+i)?"♥":""})))));
+
+if(TEAM_URL)$("#teamBtn").href=TEAM_URL;else{const x=$("#teamBtn");x.removeAttribute("target");x.setAttribute("aria-disabled","true");x.style.opacity=".75";x.textContent="Команда скоро откроется"}
+function plural(x,one,few,many){if(!Number.isInteger(x))return few;const n=x%100,d=n%10;return (n>10&&n<20)?many:d===1?one:(d>=2&&d<=4)?few:many}
+const dec=x=>String(x).replace(".",",");
+function hoursWord(h){const n=Math.floor(h)%100,d=n%10;return (n>10&&n<20)?"часов":d===1?"час":(d>=2&&d<=4)?"часа":"часов"}
+function calcTime(){
+  const r=+$("#c1").value,a=+$("#c2").value,b=+$("#c3").value,p=+$("#c4").value;
+  $("#o1").textContent=r;$("#o2").textContent=a+" мин";$("#o3").textContent=b+" мин";$("#o4").textContent=p;
+  const weekMin=r*(a+b)+p*20, month=weekMin*4.3/60, thinkMonth=(r*a+p*20)*4.3/60;
+  const days=Math.floor(month/8*10)/10;
+  $("#calcTotal").innerHTML=`<b>${Math.round(month)} ${hoursWord(Math.round(month))} в месяц</b>это ${dec(days)} ${plural(days,"рабочий день","рабочих дня","рабочих дней")} по 8 часов<small>Из них ${Math.round(thinkMonth)} ${hoursWord(Math.round(thinkMonth))} уходит на «придумать и написать». Это и забирает команда, плюс монтаж. На один пост в Telegram или Threads считаю 20 минут.</small>`;
+}
+["c1","c2","c3","c4"].forEach(id=>$("#"+id).addEventListener("input",calcTime));
+$("#fit").addEventListener("change",()=>{const on=[...document.querySelectorAll("#fit input:checked")];
+  $("#fitRes").innerHTML=on.length?"<ul>"+on.map(x=>"<li>"+esc(x.dataset.f)+"</li>").join("")+"</ul>":"Отметь, что про тебя."});
+calcTime();
+renderTiles();renderType();renderFavs();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
