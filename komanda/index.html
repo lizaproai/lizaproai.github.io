@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Команда ИИ-агентов для блога</title>
+<meta name="description" content="Семь ИИ-агентов ведут блог вместе с тобой: темы, сценарии, монтаж, посты и продажи.">
+<meta property="og:title" content="Команда ИИ-агентов для блога">
+<meta property="og:description" content="Темы, сценарии, монтаж, посты и продажи. Ты пишешь только одному, Продюсеру.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1e6dc,#1a0d12);--card:light-dark(#fbf6f0,#2a151b);--ink:light-dark(#2a1418,#f3e9dc);--mute:light-dark(#6d5a55,#c4b3a6);--bur:#5c1a2e;--bur2:#3f1020;--ol:#5f6236;--gold:#b8955a;--g2:#d8bf8a;--line:light-dark(#e2d2c1,#3a2229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.04;margin:0 0 .4em}
+h1{font-size:clamp(44px,6vw,72px)}
+h2{font-size:clamp(38px,4.8vw,60px)}
+h3{font-size:28px;line-height:1.12}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:38em}
+.dark{background:var(--bur);color:#f3e9dc}.dark .lead{color:#e2cfc2}
+.olive{background:var(--ol);color:#f3eedf}.olive .lead{color:#e6e0ca}
+.round{border-radius:clamp(28px,4vw,48px);margin-inline:max(2vw,8px)}
+nav{position:sticky;top:8px;z-index:5;margin:8px max(2vw,8px) 0;border-radius:999px;background:var(--bur2);color:#f3e9dc;padding:8px 8px 8px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px -15px rgba(0,0,0,.5)}
+nav b{font:700 23px "Cormorant Garamond",serif;white-space:nowrap}
+nav .scroll{display:flex;gap:22px;font-size:14px}
+nav .scroll a{text-decoration:none;color:#e2cfc2;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--gold);color:#22100f;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.pill{display:inline-block;background:rgba(216,191,138,.2);color:var(--gold);border-radius:999px;padding:4px 14px;font:700 14px Manrope}
+.dark .pill,.olive .pill{color:var(--g2)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero h1 em{font-style:italic;color:var(--g2)}
+.hl{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.hl span{background:rgba(255,255,255,.08);border:1px solid rgba(216,191,138,.35);border-radius:999px;padding:8px 16px;font-size:15px;color:#f3e9dc}
+.quiz{background:#fbf6f0;color:#2a1418;border-radius:32px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 70px -30px rgba(0,0,0,.65)}
+.quiz h3{margin-bottom:4px;font-size:32px}
+.quiz .sm{font-size:15px;color:#6d5a55;margin-bottom:12px}
+.q{display:flex;gap:12px;align-items:center;padding:11px 14px;margin:6px 0;border-radius:18px;background:#f1e6dc;cursor:pointer;font-size:16px;line-height:1.35;min-height:48px}
+.q:has(input:checked){background:#ead2cf}
+.q input{position:absolute;opacity:0}
+.q .box{flex:none;width:26px;height:26px;border:1.5px solid var(--bur);border-radius:50%;display:grid;place-items:center}
+.q input:checked+.box{background:var(--bur)}
+.q input:checked+.box::after{content:"";width:11px;height:6px;border-left:2px solid var(--g2);border-bottom:2px solid var(--g2);transform:rotate(-45deg) translate(1px,-1px)}
+.q input:focus-visible+.box{outline:3px solid var(--gold);outline-offset:2px}
+.res{margin-top:12px;background:var(--bur);color:#f3e9dc;border-radius:24px;padding:18px 20px}
+.res b{font:700 24px/1.15 "Cormorant Garamond",serif;color:var(--g2);display:block;margin-bottom:6px}
+.res ul{margin:6px 0 8px;padding-left:18px;font-size:15px}
+.res li{margin:3px 0}
+.res p{margin:0;font-size:15px}
+.res a{color:var(--g2);font-weight:700}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.pain{background:var(--card);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.pain .say{font:italic 600 22px/1.25 "Cormorant Garamond",serif;color:var(--mute)}
+.pain h3{margin:0}
+.pain .fix{margin-top:auto;display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:18px;padding:12px 14px;font-size:15px}
+.pain .fix i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bur);display:grid;place-items:center}
+.pain .fix svg{width:18px;height:18px}
+.pain.main{background:var(--bur);color:#f3e9dc}
+.pain.main .say{color:#e2cfc2}
+.pain.main .fix{background:rgba(255,255,255,.08)}
+svg.i{fill:none;stroke:var(--g2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.ag{background:rgba(255,255,255,.07);border:1px solid rgba(216,191,138,.3);border-radius:28px;padding:24px}
+.ag .ic{width:60px;height:60px;border-radius:50%;background:rgba(216,191,138,.16);display:grid;place-items:center;margin-bottom:14px}
+.ag .ic svg{width:28px;height:28px}
+.ag h3{color:#fff;margin:0 0 6px}
+.ag p{margin:0;font-size:15.5px;color:#ead9cc}
+.ag.big{grid-column:1/-1;display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;background:rgba(216,191,138,.14)}
+.ag.big .ic{margin:0}
+.know{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.know span{background:rgba(255,255,255,.09);border-radius:999px;padding:6px 14px;font-size:14px;color:#f3e9dc}
+/* planerka */
+.pl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pl h2{font-size:clamp(42px,5.4vw,68px)}
+.sheet{background:#fbf6f0;color:#2a1418;border-radius:32px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.sheet .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.sheet .top b{font:700 30px "Cormorant Garamond",serif}
+.sheet .theme{background:#ecebd9;border-radius:18px;padding:12px 16px;margin:10px 0 14px;font-size:15px}
+.sheet .theme b{display:block;font:700 26px "Cormorant Garamond",serif;color:var(--ol)}
+.sr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e8dccd;font-size:15.5px}
+.sr i{width:44px;height:44px;border-radius:50%;background:#f1e6dc;display:grid;place-items:center}
+.sr i svg{width:22px;height:22px;stroke:var(--bur)}
+.sr em{font-style:normal;font-size:13px;color:#6d5a55;background:#f1e6dc;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sm2{font-size:13px;color:#6d5a55;margin-top:8px}
+/* montage */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+.side{border-radius:32px;padding:clamp(22px,3vw,32px)}
+.was{background:var(--card)}
+.now{background:var(--bur);color:#f3e9dc}
+.side h3{margin-bottom:14px}
+.tl{display:grid;gap:8px;margin:6px 0 16px}
+.tl div{height:26px;border-radius:999px;display:flex;gap:4px;padding:4px;background:var(--bg)}
+.tl span{border-radius:999px;background:#c9b6a3}
+.tl span:nth-child(3n){background:#a87f74}
+.tl span:nth-child(4n){background:#8a8d5a}
+.chk{list-style:none;padding:0;margin:0;font-size:16px}
+.chk li{padding:8px 0 8px 30px;position:relative}
+.chk li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.was .chk li::before{border:0;width:10px;height:10px;border-radius:50%;background:#c9b6a3;transform:none;top:15px}
+.msg{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.msg div{max-width:80%;padding:10px 16px;border-radius:20px;font-size:15px}
+.msg .me{align-self:flex-end;background:#fbf6f0;color:#2a1418;border-bottom-right-radius:6px}
+.msg .ai{align-self:flex-start;background:rgba(255,255,255,.12);border-bottom-left-radius:6px}
+.msg .file{align-self:flex-start;background:var(--gold);color:#22100f;font-weight:700}
+/* prices */
+.all{background:var(--card);border-radius:28px;padding:20px 24px;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.all b{font:700 24px "Cormorant Garamond",serif;margin-right:6px}
+.all span{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border-radius:32px;padding:30px;display:flex;flex-direction:column}
+.card.best{background:var(--bur);color:#f3e9dc;box-shadow:0 30px 60px -30px rgba(63,16,32,.7)}
+.card .how{font:italic 600 24px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin-bottom:12px}
+.card.best .how{color:var(--g2)}
+.card .price{font:700 54px/1 "Cormorant Garamond",serif;margin:6px 0 16px}
+.card ul{padding:0;margin:0 0 18px;list-style:none;flex:1}
+.card li{padding:9px 0 9px 28px;position:relative;font-size:16px;border-top:1px solid var(--line)}
+.card.best li{border-color:rgba(216,191,138,.25)}
+.card li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.card .sub{font-size:13.5px;color:var(--mute);margin:-6px 0 16px}
+.badge{align-self:flex-start;background:var(--gold);color:#22100f;border-radius:999px;padding:4px 14px;font:700 13px Manrope;margin-bottom:12px}
+.card .btn{width:100%}
+.addon{margin-top:16px;background:var(--ol);color:#f3eedf;border-radius:32px;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.addon h3{margin:6px 0}
+.addon p{margin:0;color:#e6e0ca}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.need div{background:var(--card);border-radius:24px;padding:18px 22px;font-size:15px;color:var(--mute)}
+.need b{font:700 26px "Cormorant Garamond",serif;display:block;color:var(--ink)}
+.faq{background:var(--card);border-radius:32px;padding:8px clamp(18px,3vw,32px);margin-top:20px}
+details{padding:18px 0;border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+summary{cursor:pointer;font:700 24px/1.25 "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:30px}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:400 22px/1 Manrope;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute);max-width:46em}
+.cta{text-align:center}
+.cta p{font-size:19px;max-width:32em;margin:0 auto 26px}
+.kw{display:inline-block;background:var(--g2);color:var(--bur2);font:700 26px "Cormorant Garamond",serif;padding:2px 18px;border-radius:999px;margin:0 4px;letter-spacing:.05em}
+footer{padding:26px max(4vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.gap{height:16px}
+@media(max-width:960px){.hero,.pl,.ba{grid-template-columns:minmax(0,1fr)}.pains,.team,.pr,.need{grid-template-columns:minmax(0,1fr)}.pain.main{grid-column:auto;grid-template-columns:minmax(0,1fr)}.ag.big{grid-column:auto}.addon{grid-template-columns:minmax(0,1fr)}nav .scroll{display:none}}
+@media(min-width:600px) and (max-width:960px){.pains,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.ag.big{grid-column:1/-1}}
+@media(max-width:520px){nav b{font-size:20px}nav .btn{padding:0 16px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><b>Команда для блога</b><div class="scroll"><a href="#boli">Знакомо?</a><a href="#komanda">Команда</a><a href="#planerka">Планёрка</a><a href="#montazh">Монтаж</a><a href="#tarify">Тарифы</a><a href="#voprosy">Вопросы</a></div><a class="btn" href="#tarify" style="min-height:44px;padding:0 22px;font-size:14px">Тарифы</a></nav>
+
+<header class="band dark round" style="margin-top:12px"><div class="in hero">
+ <div>
+  <h1>Блог забирает всё твоё время и&nbsp;<em>не&nbsp;растёт вообще?</em></h1>
+  <p class="lead">Ты придумываешь, снимаешь, монтируешь, пишешь посты и ещё пытаешься продавать — всё сама. Отдай всё это команде ИИ-агентов, а себе оставь то, что можешь только ты: лицо, голос и идеи.</p>
+  <div class="hl"><span>Пишут твоим голосом</span><span>Сами монтируют рилсы</span><span>Неделя контента за 10 минут</span><span>Всё с телефона</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#komanda">Познакомиться с командой</a><a class="btn ghost" href="#tarify">Тарифы</a></div>
+ </div>
+ <form class="quiz" onsubmit="return false">
+  <h3>Тест: что мешает твоему блогу?</h3>
+  <div class="sm">Отметь всё, что про тебя, — и посмотри, как команда это решит.</div>
+  <div id="qs"></div>
+  <div class="res" id="res" aria-live="polite"></div>
+ </form>
+</div></header>
+
+<section class="band" id="boli"><div class="in">
+ <h2>Узнаёшь себя?</h2>
+ <p class="lead">На каждую такую проблему в команде есть свой агент.</p>
+ <div class="pains" id="pains"></div>
+</div></section>
+
+<section class="band dark round" id="komanda"><div class="in">
+ <h2>Команда, а&nbsp;не&nbsp;чат с&nbsp;промптами</h2>
+ <p class="lead">Каждый агент — со своей работой. Ты общаешься с одним Продюсером обычными словами, остальных он зовёт сам.</p>
+ <div class="team" id="team"></div>
+</div></section>
+
+<section class="band" id="planerka"><div class="in pl">
+ <div>
+  <span class="pill">главная фишка</span>
+  <h2 style="margin-top:14px">Собираешь всех на&nbsp;планёрку — через 10 минут готова вся неделя</h2>
+  <p class="lead">Пишешь «планёрка». SMM-стратег предлагает три темы, ты выбираешь одну — и вся команда работает над ней одновременно. В конце Продюсер даёт чек-лист: что снять и когда выложить.</p>
+ </div>
+ <div class="sheet" aria-label="Пример итога планёрки">
+  <div class="top"><b>Итог планёрки</b><span class="pill" style="background:#ecebd9;color:var(--ol)">готово</span></div>
+  <div class="theme">Тема недели<b>Ошибки новичков в блоге</b></div>
+  <div id="plan"></div>
+  <div class="sm2">Пример. Сколько и чего — команда решает по твоей анкете и плану.</div>
+ </div>
+</div></section>
+
+<section class="band olive round" id="montazh"><div class="in">
+ <span class="pill">самая большая боль</span>
+ <h2 style="margin-top:14px">Монтаж больше не&nbsp;твой</h2>
+ <p class="lead">Снимаешь как есть — с паузами и дублями. Отправляешь видео в чат, пишешь «ок» и получаешь готовый рилс.</p>
+ <div class="ba">
+  <div class="side was" style="color:var(--ink)">
+   <h3>Было</h3>
+   <div class="tl" aria-hidden="true"><div><span style="flex:2"></span><span style="flex:1"></span><span style="flex:3"></span><span style="flex:1"></span><span style="flex:2"></span><span style="flex:1"></span></div><div><span style="flex:1"></span><span style="flex:3"></span><span style="flex:1"></span><span style="flex:2"></span><span style="flex:1"></span><span style="flex:1"></span><span style="flex:2"></span></div><div><span style="flex:3"></span><span style="flex:1"></span><span style="flex:2"></span><span style="flex:2"></span><span style="flex:1"></span></div></div>
+   <ul class="chk"><li>режешь паузы вручную</li><li>расставляешь субтитры по словам</li><li>ищешь, где был дубль</li><li>делаешь обложку и подпись</li></ul>
+  </div>
+  <div class="side now">
+   <h3>Стало</h3>
+   <div class="msg"><div class="me">🎥 видео · смонтируй</div><div class="ai">Вот текст ролика. Всё ок?</div><div class="me">ок</div><div class="file">▶ рилс готов</div></div>
+   <ul class="chk"><li>паузы и дубли вырезаны</li><li>хук в начале и субтитры по словам</li><li>кнопка «Подписаться» с твоим ником</li><li>подпись к посту</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="tarify"><div class="in">
+ <h2>Выбери, как получить команду</h2>
+ <p class="lead">Команда одна и та же. Разница в том, кто её собирает: ты, я заранее или я лично под тебя.</p>
+ <div class="all"><b>В команде:</b><span>Продюсер</span><span>SMM-стратег</span><span>Сценарист</span><span>Монтажёр</span><span>Telegram</span><span>Threads</span><span>Продажи</span></div>
+ <div class="pr" id="prices"></div>
+ <div class="addon">
+  <div><span class="pill" style="color:var(--g2)">можно добавить к любому тарифу</span><h3>Урок: свой мини-продукт — 990 ₽</h3><p>Что продавать своей аудитории, как это упаковать и запустить — чтобы блог начал приносить деньги.</p></div>
+  <a class="btn" href="#kupit" data-k="urok">Добавить урок</a>
+ </div>
+ <div class="need">
+  <div><b>Claude Pro</b>подписка около 20 $ в месяц</div>
+  <div><b>GitHub</b>бесплатный аккаунт, 2 минуты</div>
+  <div><b>Телефон</b>компьютер не нужен</div>
+ </div>
+</div></section>
+
+<section class="band" id="voprosy" style="padding-top:0"><div class="in">
+ <h2>Частые вопросы</h2>
+ <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="band dark round cta"><div class="in">
+ <h2>Забери свою команду</h2>
+ <p>Выбирай тариф, а тексты, монтаж и план команда возьмёт на себя.</p>
+ <a class="btn" href="#tarify">Выбрать тариф</a>
+</div></section>
+
+<footer><span>Команда ИИ-агентов для блога</span><span>Работает на Claude от Anthropic. Продукт не связан с Anthropic.</span></footer>
+
+<script>
+{
+// Ссылки на оплату (Tribute). Пусто — кнопка ведёт к кодовому слову.
+const LINKS={sama:"",gotovaya:"",klyuch:"",urok:""};
+const I={
+ prod:'<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/>',
+ strat:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M22 12h-3"/>',
+ scen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ mont:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+ tg:'<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l9-7"/>',
+ th:'<path d="M5 6h14M5 12h14M5 18h9"/>',
+ sale:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'
+};
+const svg=(k,c="i")=>`<svg class="${c}" viewBox="0 0 24 24">${I[k]}</svg>`;
+const A={
+ prod:["Продюсер","Ты пишешь только ему. Он раздаёт задачи команде, собирает результат и ведёт тебя по чек-листу."],
+ strat:["SMM-стратег","Решает, о чём говорить: контент-план, тема недели для всех площадок, разбор статистики — что зашло и почему."],
+ scen:["Сценарист","Пишет рилсы: хуки на первые секунды, сценарий по кадрам, подпись и текст обложки."],
+ mont:["Монтажёр","Сам монтирует твои видео: паузы, дубли, субтитры, хук и кнопка «Подписаться»."],
+ tg:["Telegram","Ведёт канал твоим голосом: посты, закреп, серии постов перед продажей."],
+ th:["Threads","Пачки коротких постов и цепочки — охваты без съёмки."],
+ sale:["Продажи","Превращает подписчиков в клиентов: продающие посты и сторис, ответы на возражения, кодовые слова под твои продукты."]
+};
+const P=[
+ {id:"tema",ag:"strat",pain:"Не знаю, о чём снимать",say:"«Сажусь записывать — и пустота»",fix:"SMM-стратег приносит темы и план на неделю"},
+ {id:"hook",ag:"scen",pain:"Рилсы не набирают просмотры",say:"«Смотрят две секунды и листают»",fix:"Сценарист пишет хуки и сценарии по кадрам"},
+ {id:"mont",ag:"mont",pain:"Монтаж съедает часы",say:"«Целый вечер на один ролик»",fix:"Монтажёр монтирует сам — ты пишешь «ок»"},
+ {id:"tg",ag:"tg",pain:"Telegram-канал заброшен",say:"«Пишу раз в две недели, и то через силу»",fix:"Редактор Telegram готовит посты на всю неделю"},
+ {id:"th",ag:"th",pain:"Нет сил на тексты и Threads",say:"«Знаю, что там охваты, но меня не хватает»",fix:"Редактор Threads пишет пачку постов за раз"},
+ {id:"sale",ag:"sale",pain:"Подписчики не становятся клиентами",say:"«Охваты есть, а покупок нет»",fix:"Агент продаж готовит продающие посты, сторис и ответы на возражения",main:1}
+];
+document.getElementById("pains").innerHTML=P.map(p=>p.main
+ ?`<div class="pain main"><span class="pill" style="align-self:flex-start">самое главное</span><h3>${p.pain}</h3><div class="say">${p.say}</div><div class="fix"><i>${svg(p.ag)}</i><span>${p.fix}</span></div></div>`
+ :`<div class="pain"><h3>${p.pain}</h3><div class="say">${p.say}</div><div class="fix"><i>${svg(p.ag)}</i><span>${p.fix}</span></div></div>`).join("");
+
+document.getElementById("team").innerHTML=
+ `<div class="ag big"><div class="ic">${svg("prod")}</div><div><h3>Продюсер знает о тебе всё</h3><p>В начале он сам расспрашивает тебя — и запоминает. Дальше вся команда пишет так, будто это ты.</p><div class="know"><span>во сколько встаёшь</span><span>как шутишь</span><span>ругаешься ли матом</span><span>любимые словечки</span><span>кто твоя аудитория</span><span>что продаёшь</span><span>чего никогда не скажешь</span></div></div></div>`+
+ ["strat","scen","mont","tg","th","sale"].map(k=>`<div class="ag"><div class="ic">${svg(k)}</div><h3>${A[k][0]}</h3><p>${A[k][1]}</p></div>`).join("");
+
+document.getElementById("qs").innerHTML=P.map(p=>`<label class="q"><input type="checkbox" id="q-${p.id}"><span class="box"></span><span>${p.pain}</span></label>`).join("");
+const res=document.getElementById("res");
+function upd(){
+ const on=P.filter(p=>document.getElementById("q-"+p.id).checked);
+ if(!on.length){res.innerHTML='<b>Отметь, что про тебя</b><p>Здесь появится, что сделает команда.</p>';return}
+ const tar=on.length>=3?"«Готовая команда» — или «Под ключ», если хочешь, чтобы я настроила всё под твою нишу":"«Готовая команда»";
+ res.innerHTML=`<b>Что изменится</b><ul>${on.map(p=>`<li>${p.fix}</li>`).join("")}</ul><p>Тебе подойдёт ${tar}. <a href="#tarify">Смотреть тарифы →</a></p>`;
+}
+document.getElementById("qs").addEventListener("change",upd);upd();
+addEventListener("DOMContentLoaded",()=>setTimeout(upd,60));
+
+const plan=[["scen","Рилсы","сценарии с хуками и подписями"],["tg","Telegram","посты на неделю"],["th","Threads","пачка коротких постов"],["sale","Продажи","продающий пост и сторис"],["list","Чек-лист","что снять и когда выложить"]];
+document.getElementById("plan").innerHTML=plan.map(([k,a,b])=>`<div class="sr"><i>${svg(k,"")}</i><span><b>${a}</b> — ${b}</span><em>готово</em></div>`).join("").replace(/<svg class="" /g,'<svg fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ');
+
+const prices=[
+ {k:"sama",n:"Сама",how:"Собираешь команду сама в Claude Code",p:"1 490 ₽",y:["Та же команда: Продюсер, 5 агентов и планёрка","14 шагов: вставляешь готовый блок — агент создан, код писать не нужно","Анкета — чтобы агенты писали как ты","Есть облегчённый путь без Claude Code","Подарок: 100 хуков для рилсов"],sub:"Хочешь, чтобы видео монтировались сами? Это в «Готовой команде»."},
+ {k:"gotovaya",n:"Готовая команда",how:"Команда уже собрана — ты подключаешь",p:"3 990 ₽",best:1,y:["Вся команда готова и работает в облаке Claude","Монтажёр сам собирает рилсы из твоих видео","Планёрка — неделя контента за 10 минут","Всё с телефона","Подключение за 30 минут по инструкции со скринами","Подарок: 100 хуков для рилсов"]},
+ {k:"klyuch",n:"Под ключ",how:"Я собираю команду лично под тебя",p:"9 900 ₽",y:["Настраиваю команду под твою нишу и задачи","Сама заполняю всё «о тебе» — тебе остаётся ответить на вопросы","Стиль роликов: твои цвета, шрифт, ник","Консультация со мной один на один","Первая планёрка и первый рилс — вместе","Подарок: 100 хуков для рилсов"]}
+];
+document.getElementById("prices").innerHTML=prices.map(c=>`<div class="card${c.best?" best":""}">${c.best?'<span class="badge">советую этот</span>':""}<h3>${c.n}</h3><div class="how">${c.how}</div><div class="price">${c.p}</div><ul>${c.y.map(x=>`<li>${x}</li>`).join("")}</ul>${c.sub?`<div class="sub">${c.sub}</div>`:""}<a class="btn${c.best?"":" ghost"}" href="${LINKS[c.k]||"#kupit"}">Хочу «${c.n}»</a></div>`).join("");
+document.querySelectorAll('a[href="#kupit"]').forEach(a=>{const k=a.dataset.k;if(k&&LINKS[k])a.href=LINKS[k];else a.addEventListener("click",e=>{e.preventDefault();if(!a.nextElementSibling?.classList.contains("soon"))a.insertAdjacentHTML("afterend",'<div class="soon" style="font-size:14px;margin-top:8px;text-align:center">Оплата откроется совсем скоро</div>')})});
+
+const faq=[
+ ["Я не разбираюсь в технике. Получится?","Да. Подключение один раз, около 30 минут, каждый шаг со скриншотом. Дальше ты просто пишешь в чат: «планёрка», «пост на сегодня», «смонтируй». Не хочешь разбираться — бери «Под ключ», я всё сделаю сама."],
+ ["Агенты будут писать шаблонно?","Нет. Продюсер сначала расспрашивает тебя: как ты говоришь, твои словечки, для кого блог, что продаёшь. Вся команда пишет по этим ответам. Цифры и истории не выдумывают — где нужна твоя, оставляют пометку."],
+ ["Нужен компьютер?","Нет. Команда работает в облаке Claude, ты управляешь с телефона."],
+ ["Сколько ещё придётся платить?","Только подписку Claude Pro — около 20 $ в месяц."],
+ ["Чем это лучше обычного ChatGPT?","ChatGPT советует, как сделать. Эта команда делает: агенты работают вместе над одной темой, всё сохраняют в одну папку, а Монтажёр собирает готовые ролики."],
+ ["Команда что-то опубликует без меня?","Нет. Агенты только готовят. Публикуешь всегда ты."],
+ ["Что будет после оплаты?","«Сама» — сразу ссылка на материалы. «Готовая команда» — пишешь ник на GitHub, в течение дня открываем доступ и присылаем инструкцию. «Под ключ» — пишешь мне в личку, договариваемся о времени."]
+];
+document.getElementById("faq").innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
