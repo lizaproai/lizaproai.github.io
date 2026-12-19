@@ -208,7 +208,7 @@
 <div class="wrap">
   <nav>
     <div class="brand"><div class="brand-mark">🍯</div>Money Honey</div>
-    <a class="btn btn-dark" href="https://t.me/Money_hhoney_bot?start=site">Открыть бота</a>
+    <a class="btn btn-dark" href="#price">Купить</a>
   </nav>
 
   <header class="hero">
@@ -240,8 +240,8 @@
         <div class="leaks" id="rLeaks"></div>
         <div class="compare" id="rCompare"></div>
         <p class="disclaimer">Это примерная оценка по типичным привычкам, а не точный расчёт. Точную картину покажет учёт — уже за первую неделю.</p>
-        <a class="btn btn-tg btn-block" href="https://t.me/Money_hhoney_bot?start=quiz">Закрыть утечки с Money Honey</a>
-        <a class="btn btn-dark btn-block" href="#how" style="margin-top:10px">Посмотреть, как работает бот ↓</a>
+        <a class="btn btn-tg btn-block" href="#how">Как Money Honey закрывает утечки ↓</a>
+        
         <button class="btn btn-ghost btn-block" id="restart" type="button">Пройти заново</button>
       </div>
     </div>
@@ -424,8 +424,8 @@
       <li>Бюджеты, цели, напоминания</li>
       <li>Никаких подписок и автосписаний</li>
     </ul>
-    <a class="btn btn-tg btn-block" href="https://t.me/Money_hhoney_bot?start=site">Начать в Telegram</a>
-    <p class="note">Оплата российской картой или Telegram Stars.</p>
+    <a class="btn btn-tg btn-block" href="https://web.tribute.tg/p/OK3">Купить за 790 ₽</a>
+    <p class="note">Оплата картой через Tribute. Сначала он попросит войти — через Telegram или по почте. Если после входа страница не обновилась, обнови её или войди по почте. После оплаты придёт ссылка на бота.</p>
   </div>
 </section>
 
@@ -559,7 +559,7 @@
     });
     $("rCompare").innerHTML = month > 0 ? `Money Honey показывает, куда уходит каждый рубль, — и эти утечки становятся видны с первой недели.` : `Money Honey поможет держать этот контроль без таблиц — все деньги в одном чате.`;
     $("stickyBtn").textContent = "Закрыть утечки";
-    $("stickyBtn").href = "https://t.me/Money_hhoney_bot?start=quiz";
+    $("stickyBtn").href = "#how";
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("back").onclick = () => { if (i > 0) { i--; render(); } };
