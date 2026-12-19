@@ -217,6 +217,33 @@ footer{padding:26px max(4vw,16px);font-size:14px;color:var(--mute);display:flex;
  </div>
 </div></section>
 
+<section class="band" id="rilsovarka"><div class="in">
+ <h2>А что такое Рилсоварка?</h2>
+ <p class="lead">Программа, которая монтирует рилсы <b>без тебя в кадре</b>. Ты даёшь ей короткие видео и фразы — она выдаёт пачку готовых рилсов: видео, фраза поверх и музыка.</p>
+ <div class="rv-reels"><img src="img/reel1.webp" alt="Кадр готового рилса из Рилсоварки" loading="lazy"><img src="img/reel2.webp" alt="Кадр готового рилса из Рилсоварки" loading="lazy"><img src="img/reel3.webp" alt="Кадр готового рилса из Рилсоварки" loading="lazy"><img src="img/reel4.webp" alt="Кадр готового рилса из Рилсоварки" loading="lazy"></div>
+ <p class="rv-cap">Кадры из рилсов, которые сделала Рилсоварка. Здесь фоном пробные градиенты — у тебя будут твои видео.</p>
+ <div class="rv-steps">
+  <div><b>1. Видео</b><span>5–10 любых коротких видео, которые у тебя уже есть: кофе, дорога, кот, отпуск. Без слов.</span></div>
+  <div><b>2. Фразы</b><span>Хуки, которые напишет Соня, или из подарка «100 хуков».</span></div>
+  <div><b>3. Готово</b><span>10 видео × 10 фраз = 100 разных рилсов за полчаса. Остаётся выложить.</span></div>
+ </div>
+ <div class="rv-diff"><p><b>🎬 Макс</b> монтирует рилс, где <b>ты говоришь</b> в кадре: режет паузы, ставит субтитры.</p><p><b>🎞 Рилсоварка</b> делает рилсы <b>без тебя</b> — для дней, когда снимать некогда или не хочется.</p></div>
+ <p class="rv-note">Работает на компьютере (Windows или Mac), в браузере. <a href="../rilsovarka/">Подробнее о Рилсоварке →</a></p>
+</div></section>
+
+<style>
+.rv-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:640px;margin:26px 0 8px}
+.rv-reels img{width:100%;height:auto;border-radius:16px;border:3px solid var(--g2);box-shadow:0 14px 30px #0004}
+.rv-cap{font-size:14px;color:var(--mute);margin:0 0 22px}
+.rv-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:860px}
+.rv-steps div{background:var(--card);border-radius:18px;padding:16px 18px}
+.rv-steps b{display:block;font-size:18px;margin-bottom:4px}
+.rv-diff{max-width:860px;margin:18px 0 0;padding:16px 20px;border-left:4px solid var(--g2);background:var(--card);border-radius:0 18px 18px 0}
+.rv-diff p{margin:4px 0}
+.rv-note{font-size:15px;color:var(--mute);margin:16px 0 0}
+@media(max-width:760px){.rv-reels{gap:8px}.rv-reels img{border-radius:10px;border-width:2px}.rv-steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+
 <section class="band" id="tarify"><div class="in">
  <h2>Выбери, как получить команду</h2>
  <p class="lead">Команда одна и та же. Можно взять её саму, вместе с Рилсоваркой — программой, которая монтирует рилсы пачкой.</p>
