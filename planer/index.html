@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Финансовый планер — бюджет на месяц</title>
+<meta name="description" content="Бесплатный финансовый планер: распредели доход по категориям, записывай траты и смотри, сколько можно тратить в день.">
+<meta property="og:title" content="Финансовый планер на месяц">
+<meta property="og:description" content="Распредели доход, записывай траты, смотри остаток по категориям и копи на цель.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f0;--white:#fff;--ink:#3a2c1f;--ink2:#5a4a3a;--muted:#85766a;--line:#efe5d6;--honey:#d8b26a;--soft:#f7efe0;--champ:#f1e4cc;--goldt:#a87a2e;--red:#c0614f;--green:#2f8f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left)) 90px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,.u{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(28px,7.5vw,44px);font-weight:700}
+h2{font-size:20px;font-weight:700;margin-bottom:12px}
+p{margin:0 0 10px}
+.hl{color:var(--goldt)}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--goldt)}
+header{padding:40px 0 8px}
+header .lead{font-size:18px;color:var(--ink2);margin-top:14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.how div{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:13px;color:var(--muted)}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media(max-width:520px){.how{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
+.month{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.month b{font-family:Unbounded,sans-serif;font-size:20px;text-transform:capitalize}
+.mbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);font-size:20px;color:var(--ink);cursor:pointer}
+input,select,button{font:inherit;color:inherit}
+.inp{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600;font-size:16px}
+.inp:focus{outline:2px solid var(--honey);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px;display:block}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.sum div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.sum span{font-size:13px;color:var(--muted);display:block}
+.sum b{font-family:Unbounded,sans-serif;font-size:19px}
+.day{margin-top:12px;background:var(--ink);color:#fbf7f0;border-radius:16px;padding:14px 16px}
+.day b{font-family:Unbounded,sans-serif;font-size:24px;color:var(--honey);display:block;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:999px;border:0;font-weight:700;font-size:16px;cursor:pointer;background:var(--honey);color:var(--ink);text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink)}
+.btn.small{padding:9px 14px;font-size:14px}
+.btn-block{display:flex;width:100%}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add .full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--honey);border-color:var(--honey);font-weight:700}
+.cat{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cat:last-child{border-bottom:0}
+.cat-top{display:flex;align-items:center;gap:10px}
+.cat-name{flex:1;font-weight:700;font-size:15px}
+.cat .lim{width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;text-align:right;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--honey);border-radius:99px;transition:width .3s}
+.bar i.over{background:var(--red)}
+.cat-info{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.cat-info .over{color:var(--red);font-weight:700}
+.cat-info .ok{color:var(--green);font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+.tx-day{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 4px;text-transform:capitalize}
+.tx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tx .e{font-size:20px;width:28px;text-align:center}
+.tx .t{flex:1;min-width:0}
+.tx .t b{display:block;font-size:15px}
+.tx .t span{font-size:13px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .s{font-weight:700;white-space:nowrap}
+.tx .x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;width:32px;height:32px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.goal-bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.goal-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--honey),var(--goldt));transition:width .3s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.bot{background:var(--soft);border:1px solid var(--champ);border-radius:26px;padding:22px;margin-top:34px}
+.bot h2{font-size:22px}
+.bot ul{list-style:none;margin:12px 0 16px}
+.bot li{padding-left:28px;position:relative;margin-bottom:8px}
+.bot li::before{content:"🍯";position:absolute;left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Бесплатный финансовый планер</div>
+  <h1 style="margin-top:12px">Распредели деньги на месяц — <span class="hl">и смотри, сколько осталось</span></h1>
+  <p class="lead">Впиши доход, раздели его по категориям и записывай траты. Планер сам посчитает, сколько осталось в каждой категории и сколько можно тратить в день до конца месяца.</p>
+  <div class="how">
+    <div><b>1. Доход и лимиты</b>Сколько пришло и сколько готова тратить на каждую категорию</div>
+    <div><b>2. Записывай траты</b>Сумма и категория — 5 секунд</div>
+    <div><b>3. Смотри остаток</b>По каждой категории и на день</div>
+  </div>
+  <p class="note">Всё хранится только в этом браузере на твоём телефоне — никуда не отправляется. Открывай планер с того же устройства. Совет: добавь страницу на экран «Домой», чтобы открывать в одно касание.</p>
+</header>
+
+<div class="month">
+  <button class="mbtn" id="prevM" type="button" aria-label="Предыдущий месяц">‹</button>
+  <b id="mName"></b>
+  <button class="mbtn" id="nextM" type="button" aria-label="Следующий месяц">›</button>
+</div>
+
+<!-- итоги -->
+<div class="card">
+  <label class="lbl" for="income">Доход в этом месяце, ₽</label>
+  <input class="inp" id="income" type="number" inputmode="numeric" min="0" placeholder="Например, 80000">
+  <div class="sum">
+    <div><span>Запланировано</span><b id="sPlan">0 ₽</b></div>
+    <div><span>Не распределено</span><b id="sFree">0 ₽</b></div>
+    <div><span>Потрачено</span><b id="sSpent">0 ₽</b></div>
+    <div><span>Осталось на траты</span><b id="sLeft">0 ₽</b></div>
+  </div>
+  <div class="day" id="dayBox"><span id="dayLbl">Можно тратить в день</span><b id="dayVal">—</b><span class="note" style="color:#d9cbb8" id="dayNote"></span></div>
+</div>
+
+<!-- записать трату -->
+<div class="card" id="addCard">
+  <h2>➕ Записать трату</h2>
+  <div class="add">
+    <div><label class="lbl" for="txSum">Сумма, ₽</label><input class="inp" id="txSum" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+    <div><label class="lbl" for="txDate">Дата</label><input class="inp" id="txDate" type="date"></div>
+    <div class="full"><span class="lbl">Категория</span><div class="chips" id="txCats"></div></div>
+    <div class="full"><label class="lbl" for="txNote">Что купила (необязательно)</label><input class="inp" id="txNote" type="text" placeholder="Пятёрочка, кофе, такси…" maxlength="60"></div>
+    <div class="full"><button class="btn btn-block" id="txAdd" type="button">Записать</button></div>
+  </div>
+</div>
+
+<!-- категории -->
+<div class="card">
+  <h2>📊 Бюджет по категориям</h2>
+  <p class="note">Справа — сколько готова потратить за месяц. Не знаешь, сколько ставить? Нажми кнопку — планер разложит доход по правилу 50/30/20, потом поправишь под себя.</p>
+  <div class="tools"><button class="btn small" id="autoSplit" type="button">Разложить доход по 50/30/20</button></div>
+  <div id="cats" style="margin-top:8px"></div>
+</div>
+
+<!-- история -->
+<div class="card">
+  <h2>🧾 Траты за месяц</h2>
+  <div id="txList"></div>
+</div>
+
+<!-- копилка -->
+<div class="card">
+  <h2>🐷 Копилка на цель</h2>
+  <div class="add">
+    <div class="full"><label class="lbl" for="gName">На что копишь</label><input class="inp" id="gName" type="text" placeholder="Подушка, отпуск, ноутбук…" maxlength="40"></div>
+    <div><label class="lbl" for="gTarget">Нужно, ₽</label><input class="inp" id="gTarget" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div><label class="lbl" for="gSaved">Уже есть, ₽</label><input class="inp" id="gSaved" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+  </div>
+  <div class="goal-bar"><i id="gBar"></i></div>
+  <p id="gTxt" class="note"></p>
+  <div class="row" style="margin-top:8px"><input class="inp" id="gAdd" type="number" inputmode="numeric" min="0" placeholder="Сумма"><button class="btn small" id="gAddBtn" type="button" style="white-space:nowrap">+ Отложила</button></div>
+</div>
+
+<div class="card">
+  <h2>⚙️ Ещё</h2>
+  <div class="tools">
+    <button class="btn small ghost" id="csv" type="button">Скачать траты в Excel</button>
+    <button class="btn small ghost" id="reset" type="button">Очистить этот месяц</button>
+  </div>
+  <p class="note" style="margin-top:10px">Когда начнётся новый месяц, доход и лимиты перенесутся автоматически — останется только записывать траты.</p>
+  <p class="note">Не знаешь, с чего начать? Сначала пройди урок <a href="../finansy/" style="color:var(--goldt)">«Куда уходят деньги»</a> — там по шагам, как посчитать подушку и разделить доход.</p>
+</div>
+
+<!-- бот -->
+<section class="bot">
+  <div class="eyebrow">Когда надоест записывать руками</div>
+  <h2 style="margin-top:8px">Money Honey ведёт этот планер сам</h2>
+  <p>Планер работает, пока ты в него записываешь. Самое сложное — не забывать. Поэтому я сделала Money Honey — помощника в Telegram, который делает то же самое, только сам:</p>
+  <ul>
+    <li>Пишешь трату как сообщение подруге: «Пятёрочка 1450» или голосом — категорию он ставит сам.</li>
+    <li>Все карты, наличные, валюты и крипта — в одной сумме.</li>
+    <li>Спрашиваешь «сколько ушло на доставку в этом месяце?» — отвечает цифрами.</li>
+    <li>Сам следит за лимитами и предупреждает, когда подходишь к ним.</li>
+    <li>Раз в месяц присылает разбор: сколько заработала, потратила, отложила.</li>
+  </ul>
+  <a class="btn btn-block" href="../money-honey/#how">Посмотреть, как работает Money Honey</a>
+</section>
+
+<footer>Планер — инструмент для личного бюджета, а не финансовая консультация.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const CATS = [
+    { id: "home",   e: "🏠", n: "Жильё и коммуналка", w: 25 },
+    { id: "food",   e: "🛒", n: "Продукты",           w: 15 },
+    { id: "trans",  e: "🚕", n: "Транспорт",          w: 5 },
+    { id: "subs",   e: "📱", n: "Связь и подписки",   w: 5 },
+    { id: "cafe",   e: "☕", n: "Кафе и доставка",    w: 10 },
+    { id: "beauty", e: "💅", n: "Красота и одежда",   w: 8 },
+    { id: "mp",     e: "📦", n: "Маркетплейсы",       w: 6 },
+    { id: "fun",    e: "🎉", n: "Развлечения",        w: 4 },
+    { id: "other",  e: "🧾", n: "Другое",             w: 2 },
+    { id: "save",   e: "🐷", n: "Накопления",         w: 20 },
+  ];
+  const KEY = "mh-planer-v1";
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v) => Math.round(v).toLocaleString("ru-RU").replace(/[,\u202f\u00a0]/g, " ") + " ₽";
+  const num = (v) => Math.max(0, parseFloat(String(v).replace(",", ".")) || 0);
+  const pad = (n) => String(n).padStart(2, "0");
+  const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const mKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+  S.months = S.months || {};
+  S.goal = S.goal || { name: "", target: 0, saved: 0 };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  let cur = new Date(); cur.setDate(1);
+  let pickedCat = "food";
+
+  function month(k) {
+    if (!S.months[k]) {
+      const prev = Object.keys(S.months).filter((x) => x < k).sort().pop();
+      const p = prev ? S.months[prev] : null;
+      S.months[k] = { income: p ? p.income : 0, limits: p ? { ...p.limits } : {}, tx: [] };
+    }
+    return S.months[k];
+  }
+
+  function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1800); }
+
+  function renderChips() {
+    const box = $("txCats"); box.innerHTML = "";
+    CATS.forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = `${c.e} ${c.n}`;
+      b.setAttribute("aria-pressed", c.id === pickedCat);
+      b.onclick = () => { pickedCat = c.id; renderChips(); };
+      box.appendChild(b);
+    });
+  }
+
+  function render() {
+    const k = mKey(cur), M = month(k);
+    $("mName").textContent = cur.toLocaleDateString("ru-RU", { month: "long", year: "numeric" }).replace(" г.", "");
+    if (document.activeElement !== $("income")) $("income").value = M.income || "";
+
+    const spent = {}; CATS.forEach((c) => (spent[c.id] = 0));
+    M.tx.forEach((t) => { spent[t.cat] = (spent[t.cat] || 0) + t.sum; });
+    const plan = CATS.reduce((s, c) => s + num(M.limits[c.id]), 0);
+    const spentNoSave = CATS.filter((c) => c.id !== "save").reduce((s, c) => s + spent[c.id], 0);
+    const saveLim = num(M.limits.save);
+    const budget = M.income > 0 ? M.income - Math.max(saveLim, spent.save) : plan - saveLim;
+    const left = budget - spentNoSave;
+
+    $("sPlan").textContent = fmt(plan);
+    $("sFree").textContent = M.income > 0 ? fmt(M.income - plan) : "—";
+    $("sFree").style.color = M.income > 0 && M.income - plan < 0 ? "var(--red)" : "";
+    $("sSpent").textContent = fmt(spentNoSave);
+    $("sLeft").textContent = fmt(left);
+    $("sLeft").style.color = left < 0 ? "var(--red)" : "";
+
+    const now = new Date(), isCur = mKey(now) === k;
+    const dim = new Date(cur.getFullYear(), cur.getMonth() + 1, 0).getDate();
+    const daysLeft = isCur ? dim - now.getDate() + 1 : (cur > now ? dim : 0);
+    if (budget <= 0) { $("dayVal").textContent = "—"; $("dayNote").textContent = "Впиши доход или лимиты — и здесь появится сумма."; }
+    else if (daysLeft === 0) { $("dayLbl").textContent = "Итог месяца"; $("dayVal").textContent = left >= 0 ? "+" + fmt(left) : "−" + fmt(-left); $("dayNote").textContent = left >= 0 ? "Осталось от бюджета — можно отправить в копилку." : "Перерасход по месяцу."; }
+    else { $("dayLbl").textContent = "Можно тратить в день"; $("dayVal").textContent = left > 0 ? fmt(left / daysLeft) : "0 ₽"; $("dayNote").textContent = left > 0 ? `Осталось дней: ${daysLeft}. Накопления уже отложены в сторону.` : "Бюджет на траты исчерпан."; }
+
+    const box = $("cats"); box.innerHTML = "";
+    CATS.forEach((c) => {
+      const lim = num(M.limits[c.id]), sp = spent[c.id];
+      const el = document.createElement("div"); el.className = "cat";
+      const over = lim > 0 && sp > lim;
+      const pct = lim > 0 ? Math.min(100, sp / lim * 100) : (sp > 0 ? 100 : 0);
+      el.innerHTML = `<div class="cat-top"><span style="font-size:20px">${c.e}</span><span class="cat-name"></span><input class="lim" type="number" inputmode="numeric" min="0" placeholder="лимит"></div>
+        <div class="bar"><i class="${over ? "over" : ""}" style="width:${pct}%"></i></div>
+        <div class="cat-info"><span>${c.id === "save" ? "Отложено" : "Потрачено"} ${fmt(sp)}</span><span class="${over ? "over" : (lim > 0 ? "ok" : "")}">${lim > 0 ? (over ? "перерасход " + fmt(sp - lim) : (c.id === "save" ? "ещё " : "осталось ") + fmt(lim - sp)) : "лимит не задан"}</span></div>`;
+      el.querySelector(".cat-name").textContent = c.n;
+      const inp = el.querySelector(".lim");
+      inp.value = M.limits[c.id] || "";
+      inp.addEventListener("change", () => { M.limits[c.id] = num(inp.value); save(); render(); });
+      box.appendChild(el);
+    });
+
+    const list = $("txList"); list.innerHTML = "";
+    if (!M.tx.length) { list.innerHTML = '<p class="empty">Пока пусто. Запиши первую трату — хоть кофе утром.</p>'; }
+    else {
+      const sorted = [...M.tx].sort((a, b) => b.d.localeCompare(a.d) || b.id - a.id);
+      let lastD = "";
+      sorted.forEach((t) => {
+        if (t.d !== lastD) {
+          lastD = t.d;
+          const h = document.createElement("div"); h.className = "tx-day";
+          h.textContent = new Date(t.d + "T12:00").toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+          list.appendChild(h);
+        }
+        const c = CATS.find((x) => x.id === t.cat) || CATS[8];
+        const r = document.createElement("div"); r.className = "tx";
+        r.innerHTML = `<span class="e">${c.e}</span><span class="t"><b></b><span></span></span><span class="s">−${fmt(t.sum)}</span><button class="x" type="button" aria-label="Удалить">×</button>`;
+        r.querySelector(".t b").textContent = c.n;
+        r.querySelector(".t span").textContent = t.note || "";
+        r.querySelector(".x").onclick = () => { M.tx = M.tx.filter((x) => x.id !== t.id); save(); render(); toast("Удалено"); };
+        list.appendChild(r);
+      });
+    }
+
+    const G = S.goal;
+    if (document.activeElement !== $("gName")) $("gName").value = G.name || "";
+    if (document.activeElement !== $("gTarget")) $("gTarget").value = G.target || "";
+    if (document.activeElement !== $("gSaved")) $("gSaved").value = G.saved || "";
+    const gp = G.target > 0 ? Math.min(100, G.saved / G.target * 100) : 0;
+    $("gBar").style.width = gp + "%";
+    $("gTxt").textContent = G.target > 0
+      ? (G.saved >= G.target ? `Цель «${G.name || "копилка"}» собрана 🎉` : `${Math.round(gp)}% — осталось ${fmt(G.target - G.saved)}`)
+      : "Впиши цель и сумму — будет видно, сколько осталось.";
+  }
+
+  $("income").addEventListener("input", () => { month(mKey(cur)).income = num($("income").value); save(); render(); });
+  $("prevM").onclick = () => { cur.setMonth(cur.getMonth() - 1); render(); };
+  $("nextM").onclick = () => { cur.setMonth(cur.getMonth() + 1); render(); };
+
+  $("txDate").value = todayISO();
+  $("txAdd").onclick = () => {
+    const sum = num($("txSum").value);
+    if (!sum) { $("txSum").focus(); toast("Впиши сумму"); return; }
+    const d = $("txDate").value || todayISO();
+    const M = month(d.slice(0, 7));
+    M.tx.push({ id: Date.now(), d, sum, cat: pickedCat, note: $("txNote").value.trim() });
+    const [y, m] = d.split("-").map(Number); cur = new Date(y, m - 1, 1);
+    save(); render();
+    $("txSum").value = ""; $("txNote").value = "";
+    toast("Записано ✓");
+  };
+  $("txSum").addEventListener("keydown", (e) => { if (e.key === "Enter") $("txAdd").click(); });
+
+  $("autoSplit").onclick = () => {
+    const M = month(mKey(cur));
+    if (!M.income) { $("income").focus(); toast("Сначала впиши доход"); return; }
+    CATS.forEach((c) => { M.limits[c.id] = Math.round(M.income * c.w / 100 / 100) * 100; });
+    save(); render(); toast("Готово — поправь под себя");
+  };
+
+  ["gName", "gTarget", "gSaved"].forEach((id) => $(id).addEventListener("input", () => {
+    S.goal.name = $("gName").value.trim(); S.goal.target = num($("gTarget").value); S.goal.saved = num($("gSaved").value); save(); render();
+  }));
+  $("gAddBtn").onclick = () => {
+    const v = num($("gAdd").value); if (!v) return;
+    S.goal.saved = num(S.goal.saved) + v; $("gAdd").value = ""; save(); render(); toast("В копилке +" + fmt(v));
+  };
+
+  $("csv").onclick = () => {
+    const rows = [["Дата", "Категория", "Сумма", "Комментарий"]];
+    Object.keys(S.months).sort().forEach((k) => S.months[k].tx.forEach((t) => {
+      const c = CATS.find((x) => x.id === t.cat);
+      rows.push([t.d, c ? c.n : t.cat, String(t.sum).replace(".", ","), t.note || ""]);
+    }));
+    const csv = "\ufeff" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "planer-traty.csv"; a.click();
+  };
+  $("reset").onclick = () => {
+    if (!confirm("Удалить все траты и лимиты за этот месяц?")) return;
+    delete S.months[mKey(cur)]; save(); render(); toast("Месяц очищен");
+  };
+
+  renderChips(); render();
+})();
+</script>
+</body>
+</html>

@@ -415,7 +415,7 @@
 <section class="wrap" id="price">
   <div class="price-box">
     <div class="eyebrow">Без подписки</div>
-    <div class="amount">990 ₽ <small>один раз</small></div>
+    <div class="amount">790 ₽ <small>один раз</small></div>
     <p class="note" style="margin-top:6px">Платишь один раз — пользуешься навсегда</p>
     <ul>
       <li>Учёт обычными словами в Telegram</li>
@@ -437,7 +437,7 @@
     <details><summary>Какие банки поддерживаются?</summary><p>Любые: Сбер, Т-Банк, Альфа, Озон, зарубежные карты, наличные, криптокошельки. Ты сама называешь счета, когда начинаешь.</p></details>
     <details><summary>У меня деньги в разных валютах</summary><p>Это как раз то, для чего Money Honey создавался: рубли, доллары, евро, USDT — в одном капитале. Пересчёт по курсу ЦБ, справочно.</p></details>
     <details><summary>Я уже бросала таблицы. Чем это отличается?</summary><p>Записать трату — 3 секунды в мессенджере, который и так открыт. Не нужно ничего выбирать — бот понимает обычные слова.</p></details>
-    <details><summary>Это подписка?</summary><p>Нет. Платишь один раз 990 ₽ — и пользуешься ботом без ограничений по времени. Никаких автосписаний.</p></details>
+    <details><summary>Это подписка?</summary><p>Нет. Платишь один раз 790 ₽ — и пользуешься ботом без ограничений по времени. Никаких автосписаний.</p></details>
     <details><summary>Можно выгрузить свои данные?</summary><p>Да, в любой момент — все операции в Excel одной командой.</p></details>
   </div>
 </section>
@@ -470,7 +470,7 @@
   } else chats.forEach(play);
 
   /* ---------- тест ---------- */
-  const PRICE = 990;
+  const PRICE = 790;
   const Q = [
     { t: "Сколько примерно приходит денег в месяц?", income: true, o: [
       { a: "До 50 000 ₽", v: 40000 }, { a: "50–100 тысяч", v: 75000 }, { a: "100–200 тысяч", v: 150000 }, { a: "Больше 200 тысяч", v: 250000 } ] },
@@ -557,13 +557,7 @@
       box.appendChild(el);
       requestAnimationFrame(() => requestAnimationFrame(() => { el.querySelector(".bar i").style.width = Math.max(8, p.sum / max * 100) + "%"; }));
     });
-    if (month >= PRICE) {
-      $("rCompare").innerHTML = `Money Honey стоит <b>${PRICE} ₽</b> — меньше, чем у тебя утекает за месяц.`;
-    } else if (month > 0) {
-      $("rCompare").innerHTML = `Money Honey стоит <b>${PRICE} ₽</b> — меньше, чем у тебя утекает за год.`;
-    } else {
-      $("rCompare").innerHTML = `Money Honey стоит <b>${PRICE} ₽</b> — и все твои деньги видно в одном чате.`;
-    }
+    $("rCompare").innerHTML = month > 0 ? `Money Honey показывает, куда уходит каждый рубль, — и эти утечки становятся видны с первой недели.` : `Money Honey поможет держать этот контроль без таблиц — все деньги в одном чате.`;
     $("stickyBtn").textContent = "Закрыть утечки";
     $("stickyBtn").href = "https://t.me/Money_hhoney_bot?start=quiz";
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
