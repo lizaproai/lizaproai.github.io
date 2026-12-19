@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Куда уходят деньги — урок за один вечер</title>
+<meta name="description" content="Пошаговый урок: как за один вечер навести порядок в деньгах — подписки, подушка, распределение дохода, импульсивные покупки и учёт, который не бросишь.">
+<meta property="og:title" content="Куда уходят деньги — урок за один вечер">
+<meta property="og:description" content="6 шагов, 4 калькулятора и план на вечер. Без таблиц и без занудства.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f0;--white:#fff;--ink:#3a2c1f;--ink2:#5a4a3a;--muted:#85766a;--line:#efe5d6;--honey:#d8b26a;--honey2:#c99a45;--soft:#f7efe0;--champ:#f1e4cc;--goldt:#a87a2e;--red:#c0614f;--green:#2f8f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;padding:0 max(18px,env(safe-area-inset-left)) 80px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3,.big{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(30px,8vw,50px);font-weight:700}
+h2{font-size:clamp(24px,6vw,34px);font-weight:700;margin-bottom:16px}
+h3{font-size:19px;font-weight:500;margin:22px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px 22px}
+li{margin-bottom:6px}
+.hl{color:var(--goldt)}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--goldt)}
+section{padding:46px 0 10px;border-top:1px solid var(--line);margin-top:30px}
+.hero{padding:46px 0 10px}
+.hero .lead{font-size:19px;color:var(--ink2);margin-top:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.meta span{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.toc{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-top:10px}
+.toc b{display:block;margin-bottom:8px}
+.toc ol{margin:0 0 0 20px}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champ)}
+.step{font-family:Unbounded,sans-serif;font-size:13px;color:var(--goldt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:block}
+.box{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 20px 8px;margin:18px 0}
+.box.honey{background:var(--soft);border-color:var(--champ)}
+.box.warn{border-left:4px solid var(--red)}
+.box h3{margin-top:0}
+.task{background:var(--ink);color:#fbf7f0;border-radius:22px;padding:20px 20px 8px;margin:18px 0}
+.task .step{color:var(--honey)}
+.task li::marker{color:var(--honey)}
+.calc{background:var(--white);border:2px solid var(--honey);border-radius:22px;padding:20px;margin:20px 0}
+.calc h3{margin-top:0}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.calc label:last-of-type{border-bottom:0}
+.calc input[type=number]{width:120px;font:600 16px Manrope,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right}
+.calc input[type=checkbox]{width:22px;height:22px;accent-color:var(--goldt);flex:none}
+.calc .row{display:flex;gap:10px;align-items:center}
+.res{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px 16px;font-size:16px}
+.res .big{font-size:28px;font-weight:700;color:var(--goldt);display:block;margin:4px 0}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.split div{background:var(--soft);border-radius:14px;padding:12px 10px;text-align:center;font-size:13px;color:var(--muted)}
+.split b{display:block;font-family:Unbounded,sans-serif;font-size:17px;color:var(--ink);margin:4px 0 2px}
+@media(max-width:480px){.split{grid-template-columns:1fr}.calc input[type=number]{width:105px}}
+.quote{font-family:Unbounded,sans-serif;font-size:20px;line-height:1.35;border-left:4px solid var(--honey);padding:4px 0 4px 16px;margin:20px 0}
+.plan label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan input{width:22px;height:22px;accent-color:var(--goldt);flex:none;margin-top:2px}
+.plan label.done span{text-decoration:line-through;color:var(--muted)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--honey);transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 24px;border-radius:999px;font:700 17px/1.2 Manrope,sans-serif;text-decoration:none;background:var(--honey);color:var(--ink);box-shadow:0 12px 30px rgba(168,122,46,.22);text-align:center}
+.btn.ghost{background:transparent;box-shadow:none;border:1.5px solid var(--ink)}
+.btn-block{display:flex;width:100%}
+.offer{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:24px;margin-top:18px}
+.offer ul{list-style:none;margin:14px 0}
+.offer li{padding-left:28px;position:relative}
+.offer li::before{content:"🍯";position:absolute;left:0}
+.small{font-size:14px;color:var(--muted)}
+footer{margin-top:50px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Урок · личные финансы</div>
+  <h1 style="margin-top:14px">Куда уходят деньги — <span class="hl">и как навести в них порядок за один вечер</span></h1>
+  <p class="lead">Зарплата пришла — через две недели её нет, а на что ушла, непонятно. Дело не в том, что ты «не умеешь с деньгами». Просто никто не показал систему. Здесь она по шагам: что сделать сегодня вечером, чтобы к концу месяца деньги остались.</p>
+  <div class="meta"><span>⏱ 25 минут чтения</span><span>🧮 4 калькулятора</span><span>✅ План на вечер</span><span>📵 Без таблиц</span></div>
+  <nav class="toc">
+    <b>Что внутри</b>
+    <ol>
+      <li><a href="#pochemu">Почему «просто тратить меньше» не работает</a></li>
+      <li><a href="#s1">Шаг 1. Снимок прошлого месяца</a></li>
+      <li><a href="#s2">Шаг 2. Чистка подписок</a></li>
+      <li><a href="#s3">Шаг 3. Подушка безопасности</a></li>
+      <li><a href="#s4">Шаг 4. Как делить зарплату</a></li>
+      <li><a href="#s5">Шаг 5. Импульсивные покупки</a></li>
+      <li><a href="#s6">Шаг 6. Учёт, который ты не бросишь</a></li>
+      <li><a href="#plan">План на вечер</a></li>
+    </ol>
+  </nav>
+</header>
+
+<section id="pochemu">
+  <h2>Почему «просто тратить меньше» не работает</h2>
+  <p>Каждый раз одно и то же: в начале месяца решаешь экономить, к середине срываешься, в конце — «ну и ладно, со следующей зарплаты». Это не слабая воля. Есть три вещи, которые съедают деньги незаметно:</p>
+  <h3>1. Мелкие суммы не воспринимаются как траты</h3>
+  <p>Кофе за 250, доставка за 400, такси за 350 — каждая по отдельности ерунда. Мозг не складывает их в одну сумму. А в месяц это легко превращается в несколько тысяч, которые ты бы никогда не потратила одной покупкой.</p>
+  <h3>2. Доход растёт — траты растут вместе с ним</h3>
+  <p>Получила прибавку — и через пару месяцев снова «не хватает». Просто вкусы подросли: продукты подороже, такси чаще, кафе вместо дома. Это нормально, но если не решить заранее, куда пойдёт прибавка, она растворится.</p>
+  <h3>3. Нет картины целиком</h3>
+  <p>Деньги на трёх картах, часть наличкой, что-то в валюте. Ни в одном приложении не видно, сколько у тебя всего и сколько ушло. Когда картины нет — решения принимаются наугад.</p>
+  <p class="quote">Экономить не нужно. Нужно видеть. Когда видишь, куда уходят деньги, лишнее отваливается само.</p>
+  <p>Поэтому дальше не будет «откажись от кофе». Будет 6 шагов, после которых ты точно знаешь, сколько у тебя есть, сколько уходит и куда.</p>
+</section>
+
+<section id="s1">
+  <span class="step">Шаг 1</span>
+  <h2>Снимок прошлого месяца</h2>
+  <p>Прежде чем что-то менять, посмотри, как есть. Не по памяти — память всегда врёт в лучшую сторону.</p>
+  <div class="task">
+    <span class="step">Сделай сейчас · 20 минут</span>
+    <ol>
+      <li>Открой приложение банка и найди историю операций за прошлый месяц. Если карт несколько — пройдись по каждой.</li>
+      <li>Пролистай все траты и мысленно (или в заметках) раздели их на три кучки:
+        <ul><li><b>Нужно</b> — жильё, продукты, связь, проезд, кредиты.</li><li><b>Хотелось</b> — кафе, доставка, одежда, развлечения.</li><li><b>Не помню, что это</b> — самая интересная кучка.</li></ul></li>
+      <li>Посчитай сумму каждой кучки хотя бы примерно.</li>
+    </ol>
+  </div>
+  <div class="box honey">
+    <h3>На что смотреть</h3>
+    <p>Кучка «не помню» — это и есть утечка. Обычно там мелкие покупки, переводы «скинуться», маркетплейсы и списания, о которых ты забыла. Если она больше 10% от всех трат — шаги 2 и 5 для тебя самые важные.</p>
+  </div>
+  <p>Многие банки сами рисуют круговую диаграмму по категориям. Но они часто ошибаются: перевод подруге за ужин попадает в «переводы», а продукты на маркетплейсе — в «покупки». Поэтому лучше пролистать глазами хотя бы один раз.</p>
+</section>
+
+<section id="s2">
+  <span class="step">Шаг 2</span>
+  <h2>Чистка подписок</h2>
+  <p>Самые тихие деньги — подписки. Оформила пробный период, забыла отменить, и оно списывается месяцами. Каждая по 200–500 ₽, поэтому не замечаешь.</p>
+  <h3>Где искать</h3>
+  <ul>
+    <li><b>iPhone:</b> Настройки → твоё имя → Подписки.</li>
+    <li><b>Android:</b> Google Play → профиль → Платежи и подписки.</li>
+    <li><b>Банк:</b> раздел «Регулярные платежи» или «Подписки» — есть почти во всех крупных банках.</li>
+    <li><b>Выписка:</b> поищи одинаковые суммы, которые повторяются каждый месяц в одно и то же число.</li>
+  </ul>
+  <div class="calc" id="subs">
+    <h3>🧮 Посчитай свои подписки</h3>
+    <p class="small">Отметь, что у тебя есть, и впиши цену в месяц. Ничего никуда не отправляется.</p>
+    <label><span class="row"><input type="checkbox" checked> Музыка</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <label><span class="row"><input type="checkbox" checked> Кино и сериалы</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <label><span class="row"><input type="checkbox" checked> Облако для фото</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <label><span class="row"><input type="checkbox" checked> Сервисы доставки, такси с подпиской</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <label><span class="row"><input type="checkbox" checked> Приложения (фото, спорт, медитации)</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <label><span class="row"><input type="checkbox" checked> Нейросети, VPN, онлайн-курсы</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <label><span class="row"><input type="checkbox" checked> Другое</span><input type="number" value="0" min="0" inputmode="numeric"></label>
+    <div class="res" id="subsRes">Впиши суммы — здесь появится итог.</div>
+  </div>
+  <div class="task">
+    <span class="step">Сделай сейчас · 10 минут</span>
+    <ol>
+      <li>Около каждой подписки спроси себя: «Пользовалась на этой неделе?» Если нет — отменяй. Понадобится — подпишешься заново за минуту.</li>
+      <li>Посмотри, нет ли дублей: две музыки, два кинотеатра, семейная подписка у мужа и твоя личная.</li>
+      <li>Поставь напоминание в календаре за 2 дня до конца каждого пробного периода, который оформляешь.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s3">
+  <span class="step">Шаг 3</span>
+  <h2>Подушка безопасности</h2>
+  <p>Подушка — это деньги, которые лежат отдельно на случай, если доход вдруг пропадёт: уволили, заболела, клиенты ушли. Она нужна не «чтобы были», а чтобы в плохой месяц не брать кредитку и не залезать в долги, из которых потом выбираться полгода.</p>
+  <h3>Сколько нужно</h3>
+  <p>Обычно советуют запас на <b>3–6 месяцев обязательных трат</b>. Не всей жизни, а только того, без чего никак: жильё, еда, связь, проезд, кредиты, дети. Если доход нестабильный (фриланс, свой бизнес, блог) — лучше ближе к 6.</p>
+  <div class="calc" id="cushion">
+    <h3>🧮 Посчитай свою подушку</h3>
+    <label>Обязательные траты в месяц, ₽<input type="number" id="cNeed" value="50000" min="0" inputmode="numeric"></label>
+    <label>На сколько месяцев запас<input type="number" id="cMonths" value="4" min="1" max="12" inputmode="numeric"></label>
+    <label>Уже отложено, ₽<input type="number" id="cHave" value="0" min="0" inputmode="numeric"></label>
+    <label>Хочу собрать за, месяцев<input type="number" id="cTerm" value="12" min="1" max="60" inputmode="numeric"></label>
+    <div class="res" id="cushionRes"></div>
+  </div>
+  <div class="box">
+    <h3>Где хранить</h3>
+    <p>Подушка должна быть <b>отдельно</b> от карты, которой ты платишь, — иначе она незаметно потратится. Подойдёт накопительный счёт или вклад, с которого можно быстро снять деньги. Главное — не вкладывать подушку в то, что может подешеветь именно в тот момент, когда она понадобится.</p>
+  </div>
+  <p>Если сумма пугает — это нормально. Начни с цели «один месяц». Это уже совсем другое ощущение: ты знаешь, что месяц продержишься при любом раскладе.</p>
+</section>
+
+<section id="s4">
+  <span class="step">Шаг 4</span>
+  <h2>Как делить зарплату, чтобы что-то оставалось</h2>
+  <p>Главная ошибка: откладывать то, что осталось в конце месяца. В конце месяца не остаётся ничего — деньги всегда находят, куда уйти. Работает наоборот: <b>сначала откладываешь, потом живёшь на остальное</b>.</p>
+  <h3>Простое правило 50 / 30 / 20</h3>
+  <ul>
+    <li><b>50%</b> — обязательное: жильё, продукты, связь, проезд, кредиты.</li>
+    <li><b>30%</b> — жизнь: кафе, одежда, красота, развлечения, подарки.</li>
+    <li><b>20%</b> — будущее: подушка, цели, накопления.</li>
+  </ul>
+  <p>Это ориентир, а не закон. Если обязательное у тебя съедает 70% — начни с 70 / 20 / 10. Даже 5% в накопления лучше, чем ноль: важна привычка, а не сумма.</p>
+  <div class="calc" id="split">
+    <h3>🧮 Раздели свой доход</h3>
+    <label>Доход в месяц, ₽<input type="number" id="sInc" value="80000" min="0" inputmode="numeric"></label>
+    <label>Обязательное, %<input type="number" id="sA" value="50" min="0" max="100" inputmode="numeric"></label>
+    <label>Жизнь, %<input type="number" id="sB" value="30" min="0" max="100" inputmode="numeric"></label>
+    <label>Будущее, %<input type="number" id="sC" value="20" min="0" max="100" inputmode="numeric"></label>
+    <div class="split"><div>Обязательное<b id="sAv">—</b>в месяц</div><div>Жизнь<b id="sBv">—</b><span id="sBw">—</span></div><div>Будущее<b id="sCv">—</b><span id="sCy">—</span></div></div>
+    <div class="res" id="splitRes" style="display:none"></div>
+  </div>
+  <div class="task">
+    <span class="step">Сделай сейчас · 5 минут</span>
+    <ol>
+      <li>Заведи отдельный накопительный счёт, если его нет.</li>
+      <li>Настрой в банке <b>автоперевод</b> на этот счёт в день зарплаты — на сумму «Будущее» из калькулятора.</li>
+      <li>Всё. Теперь откладывание происходит без твоего участия и без силы воли.</li>
+    </ol>
+  </div>
+  <div class="box honey">
+    <h3>Про прибавки</h3>
+    <p>Когда доход вырастет — заранее реши: половину прибавки сразу добавляешь к автопереводу, половину оставляешь себе на жизнь. Так ты и чувствуешь, что стала жить лучше, и накопления растут.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <span class="step">Шаг 5</span>
+  <h2>Импульсивные покупки</h2>
+  <p>Маркетплейсы устроены так, чтобы ты купила сейчас: «осталось 2 штуки», «скидка до полуночи», оплата в одно касание. Бороться силой воли бесполезно. Работают простые правила, которые добавляют паузу между «хочу» и «купила».</p>
+  <h3>Правило 72 часов</h3>
+  <p>Захотела что-то не из списка нужного — не покупай сразу. Добавь в избранное и вернись через три дня. Если всё ещё хочется — бери спокойно. Удивишься, сколько вещей через три дня уже не нужны.</p>
+  <h3>Удали сохранённую карту</h3>
+  <p>Когда, чтобы оплатить, нужно встать и найти карту, — половина покупок не случается. Удали карту из маркетплейсов и доставок, где тратишь больше всего.</p>
+  <h3>Считай в часах своей работы</h3>
+  <p>Не «кроссовки за 9 000», а «кроссовки за два рабочих дня». Так покупка сразу ощущается иначе.</p>
+  <div class="calc" id="hours">
+    <h3>🧮 Сколько часов работы стоит покупка</h3>
+    <label>Доход в месяц, ₽<input type="number" id="hInc" value="80000" min="0" inputmode="numeric"></label>
+    <label>Рабочих часов в месяц<input type="number" id="hH" value="168" min="1" inputmode="numeric"></label>
+    <label>Цена покупки, ₽<input type="number" id="hP" value="9000" min="0" inputmode="numeric"></label>
+    <div class="res" id="hoursRes"></div>
+  </div>
+</section>
+
+<section id="s6">
+  <span class="step">Шаг 6</span>
+  <h2>Учёт, который ты не бросишь</h2>
+  <p>Все предыдущие шаги — разовые. А деньги текут каждый день. Чтобы через месяц не оказаться там же, где была, нужен учёт. И тут большинство сдаётся: заводят таблицу, неделю заполняют, потом забывают.</p>
+  <h3>Почему таблицы бросают</h3>
+  <ul>
+    <li>Нужно открыть отдельное приложение, выбрать категорию, счёт, дату — каждый раз. На пятый день лень.</li>
+    <li>Пропустила пару дней — и уже не помнишь, что покупала. Таблица «сломалась», начинать заново не хочется.</li>
+    <li>Цифры есть, а выводов нет. Чтобы понять, куда уходят деньги, надо строить графики.</li>
+  </ul>
+  <h3>Правила учёта, который работает</h3>
+  <ol>
+    <li><b>Записывай сразу</b>, в момент покупки. Через час уже забудешь.</li>
+    <li><b>Не больше 7–8 категорий.</b> Продукты, кафе и доставка, транспорт, дом, красота и одежда, маркетплейсы, развлечения, другое. Детализация убивает учёт.</li>
+    <li><b>Пропустила — не начинай заново.</b> Просто продолжай с сегодняшнего дня.</li>
+    <li><b>Раз в неделю — 10 минут</b> посмотреть итоги: сколько ушло и на что. Именно здесь происходят изменения.</li>
+    <li><b>Все деньги в одном месте</b>, включая наличные и другие валюты. Иначе картина неполная.</li>
+  </ol>
+  <h3>Чем вести</h3>
+  <p><b>Заметки в телефоне</b> — бесплатно и всегда под рукой, но считать придётся самой. <b>Приложения для учёта</b> — красиво, но много кнопок, обычно их бросают. <b>Банковская аналитика</b> — видит только одну карту и часто путает категории.</p>
+  <p>Подойдёт любой способ, который ты реально будешь вести. Лучший учёт — тот, который не бросила.</p>
+</section>
+
+<section id="plan">
+  <h2>План на вечер</h2>
+  <p>Отмечай, что сделала. Галочки сохраняются в этом браузере.</p>
+  <div class="prog"><i id="pBar"></i></div>
+  <p class="small" id="pTxt"></p>
+  <div class="plan" id="planList">
+    <label><input type="checkbox"><span>Пролистала траты за прошлый месяц и разделила на «нужно / хотелось / не помню»</span></label>
+    <label><input type="checkbox"><span>Нашла все подписки и отменила ненужные</span></label>
+    <label><input type="checkbox"><span>Посчитала свою подушку и цель на первый месяц</span></label>
+    <label><input type="checkbox"><span>Открыла отдельный накопительный счёт</span></label>
+    <label><input type="checkbox"><span>Настроила автоперевод в день зарплаты</span></label>
+    <label><input type="checkbox"><span>Удалила сохранённую карту из маркетплейса, где трачу больше всего</span></label>
+    <label><input type="checkbox"><span>Выбрала, чем вести учёт, и записала первую трату</span></label>
+  </div>
+  <p style="margin-top:18px">Если сделала хотя бы половину — ты уже впереди большинства. Через месяц у тебя будут отложенные деньги и понимание, куда уходит остальное.</p>
+</section>
+
+<section id="bot">
+  <span class="step">Если не хочется вести учёт руками</span>
+  <h2>Я сделала для этого бота</h2>
+  <p>Шаг 6 — самый сложный, потому что его надо делать каждый день. Таблицы бросают почти все, поэтому я сделала Money Honey — помощника в Telegram, который делает учёт за тебя.</p>
+  <div class="offer">
+    <ul>
+      <li>Пишешь трату обычными словами: «Пятёрочка 1450» или голосом — он сам ставит категорию.</li>
+      <li>Все карты, наличные, валюты и крипта — в одной сумме.</li>
+      <li>Спрашиваешь «сколько ушло на доставку в декабре?» — отвечает цифрами.</li>
+      <li>Раз в месяц сам присылает разбор: сколько заработала, потратила, отложила и на сколько хватит подушки.</li>
+      <li>Напоминает о подписках и следит за лимитами — это шаги 2 и 5, только автоматически.</li>
+      <li>Не нужно привязывать карту и давать доступ к банку.</li>
+    </ul>
+    <p><b>990 ₽ один раз</b> — пользуешься навсегда, без подписки.</p>
+    <a class="btn btn-block" href="https://lizaproai.github.io/money-honey/#how">Посмотреть, как работает Money Honey</a>
+  </div>
+  <p class="small" style="margin-top:14px">Но урок работает и без бота — всё, что в нём есть, можно сделать в заметках телефона.</p>
+</section>
+
+<footer>
+  <p>Урок — общие советы по личному бюджету, а не индивидуальная финансовая консультация.</p>
+</footer>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const n = (el) => Math.max(0, parseFloat(el.value) || 0);
+  const fmt = (v) => Math.round(v).toLocaleString("ru-RU").replace(/[,\u202f\u00a0]/g, " ") + " ₽";
+
+  /* подписки */
+  const subs = $("subs");
+  function calcSubs() {
+    let m = 0;
+    subs.querySelectorAll("label").forEach((l) => {
+      const c = l.querySelector("input[type=checkbox]"), v = l.querySelector("input[type=number]");
+      v.disabled = !c.checked;
+      if (c.checked) m += n(v);
+    });
+    $("subsRes").innerHTML = m === 0 ? "Впиши суммы — здесь появится итог."
+      : `Подписки стоят тебе <span class="big">${fmt(m)} в месяц</span>Это <b>${fmt(m * 12)} в год</b>. Сколько из них ты реально используешь?`;
+  }
+  subs.addEventListener("input", calcSubs); calcSubs();
+
+  /* подушка */
+  function calcCushion() {
+    const goal = n($("cNeed")) * Math.max(1, n($("cMonths")));
+    const left = Math.max(0, goal - n($("cHave")));
+    const per = left / Math.max(1, n($("cTerm")));
+    $("cushionRes").innerHTML = `Твоя подушка: <span class="big">${fmt(goal)}</span>` +
+      (left === 0 ? "Она у тебя уже есть 👏" : `Осталось собрать ${fmt(left)} — это <b>${fmt(per)} в месяц</b>.` +
+      `<br>Первая цель — один месяц: ${fmt(n($("cNeed")))}.`);
+  }
+  ["cNeed","cMonths","cHave","cTerm"].forEach((id) => $(id).addEventListener("input", calcCushion)); calcCushion();
+
+  /* 50/30/20 */
+  function calcSplit() {
+    const inc = n($("sInc")), a = n($("sA")), b = n($("sB")), c = n($("sC"));
+    $("sAv").textContent = fmt(inc * a / 100);
+    $("sBv").textContent = fmt(inc * b / 100);
+    $("sBw").textContent = "≈ " + fmt(inc * b / 100 / 4.3) + " в неделю";
+    $("sCv").textContent = fmt(inc * c / 100);
+    $("sCy").textContent = fmt(inc * c / 100 * 12) + " за год";
+    const r = $("splitRes"), s = a + b + c;
+    r.style.display = s === 100 ? "none" : "block";
+    r.textContent = s === 100 ? "" : `Сейчас в сумме ${s}% — поправь, чтобы было ровно 100%.`;
+  }
+  ["sInc","sA","sB","sC"].forEach((id) => $(id).addEventListener("input", calcSplit)); calcSplit();
+
+  /* часы работы */
+  function calcHours() {
+    const rate = n($("hInc")) / Math.max(1, n($("hH")));
+    const h = rate > 0 ? n($("hP")) / rate : 0;
+    const txt = h >= 8 ? `${(h / 8).toFixed(1).replace(".", ",")} рабочих дня` : `${h.toFixed(1).replace(".", ",")} часа работы`;
+    $("hoursRes").innerHTML = `Твой час стоит ${fmt(rate)}.<br>Эта покупка — <span class="big">${txt}</span>Всё ещё хочется?`;
+  }
+  ["hInc","hH","hP"].forEach((id) => $(id).addEventListener("input", calcHours)); calcHours();
+
+  /* план */
+  const KEY = "finansy-plan";
+  const boxes = [...document.querySelectorAll("#planList input")];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  function upd() {
+    const d = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => b.parentElement.classList.toggle("done", b.checked));
+    $("pBar").style.width = (d / boxes.length * 100) + "%";
+    $("pTxt").textContent = `Сделано ${d} из ${boxes.length}`;
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.map((b) => b.checked))); } catch (e) {}
+  }
+  boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener("change", upd); });
+  upd();
+})();
+</script>
+</body>
+</html>
