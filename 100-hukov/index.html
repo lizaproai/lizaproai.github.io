@@ -3,9 +3,9 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}.rv-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin:16px 0 6px}.rv-reels img{width:100%;height:auto;border-radius:12px;border:2px solid var(--metal)}.rv-cap{font-size:13px;color:var(--muted);margin:0 0 12px}
 </style>
 <title>100 хуков</title>
-<meta name="description" content="100 готовых первых фраз для рилсов и постов: бери и вставляй свою тему.">
+<meta name="description" content="100 готовых первых фраз для рилсов и постов: бери и переделывай под себя.">
 <meta property="og:title" content="100 хуков для рилсов и постов">
-<meta property="og:description" content="Бери готовую фразу и вставляй свою тему.">
+<meta property="og:description" content="Бери готовую фразу и переделывай под себя.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -153,6 +153,8 @@ input[type=range]{width:100%;accent-color:#8A2346;padding:0;background:none;bord
 .made small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E8C27A;font-weight:800}
 .made p{font-family:var(--f-display);font-size:24px;line-height:1.25}
 .hook i{letter-spacing:0;padding:0 6px;white-space:nowrap}
+.hook[contenteditable]{outline:none;border-radius:8px;cursor:text;-webkit-user-select:text;user-select:text}.hook[contenteditable]:focus{background:var(--gold-soft);box-shadow:0 0 0 2px var(--gold)}
+.edit-hint{grid-column:2/-1;font-size:12px;color:var(--muted);margin:0}.undo{border:0;background:none;color:var(--gold);font:inherit;font-size:12px;text-decoration:underline;padding:0;cursor:pointer}
 .card .hook{font-size:24px}.card.long .hook{font-size:21px;line-height:1.3}
 .more{align-self:stretch;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:800;color:var(--gold)}
 @media (max-width:560px){.bar .sm{display:none}.bar .in{flex-wrap:nowrap}.tile .nm{font-size:21px}}
@@ -174,15 +176,15 @@ input[type=range]{width:100%;accent-color:#8A2346;padding:0;background:none;bord
     <div class="eyebrow">Лиза про ИИ · бесплатно</div>
     <h1><em>100 хуков</em><br>для рилсов и постов</h1>
     <p class="lead">Хук это фраза на экране в первые секунды ролика. По ней человек решает: смотреть дальше или листать. Можно снять шедевр, но со слабым хуком его увидят три человека и мама.</p>
-    <div class="two"><div class="sec">2 с</div><p>Столько у тебя есть. Поэтому не сочиняй с нуля: бери готовую фразу и вставляй свою тему туда, где пропуск. Саму фразу не меняй, она уже работает.</p></div>
+    <div class="two"><div class="sec">2 с</div><p>Столько у тебя есть. Поэтому не сочиняй с нуля: бери готовую фразу и переделывай под себя: вставь свою тему в пропуск и меняй любые слова, чтобы звучало как ты. Главное — сохранить крючок, ради которого фразу дослушивают.</p></div>
     <div class="how">
       <div><b>1. Выбери раздел</b>Под то, о чём твой ролик.</div>
       <div><b>2. Отмечай ♡</b>Понравившиеся собираются внизу экрана.</div>
-      <div><b>3. Вставь свою тему</b>Сама или промптом в конце.</div>
+      <div><b>3. Переделай под себя</b>Нажми на хук и меняй любые слова — или промптом в конце.</div>
     </div>
   </header>
 
-  <div class="dl"><button class="btn" id="dlAll" type="button">Скачать все 100 хуков</button><button class="next" id="rnd" type="button" style="align-self:auto">Дай случайный хук</button></div>
+  <div class="dl"><button class="btn" id="dlDoc" type="button">Скачать все 100 хуков в Word</button><button class="next" id="dlAll" type="button" style="align-self:auto">Скачать .txt</button><button class="next" id="rnd" type="button" style="align-self:auto">Дай случайный хук</button></div>
   <div id="rndBox" aria-live="polite"></div>
   <div class="rule"></div>
   <nav class="tiles" id="tiles" aria-label="Разделы"></nav>
@@ -217,7 +219,7 @@ input[type=range]{width:100%;accent-color:#8A2346;padding:0;background:none;bord
 
   <section class="block" id="builder">
     <h2>Хуки под <span class="gold">твою</span> тему</h2>
-    <p>Отметь ♡ хуки, которые понравились, и напиши, о чём твой блог. Промпт внизу соберётся сам: нейросеть вставит твою тему в пропуски, а сами фразы не тронет.</p>
+    <p>Отметь ♡ хуки, которые понравились, и напиши, о чём твой блог. Промпт внизу соберётся сам: нейросеть переделает каждый хук под твою тему и сохранит то, что в нём цепляет.</p>
     <label for="topic">О чём ролики<span>чем конкретнее, тем лучше</span><input id="topic" placeholder="например: домашние тренировки для мам в декрете"></label>
     <label for="aud">Для кого и что их бесит<input id="aud" placeholder="например: мамы с малышами, нет времени и сил на зал"></label>
     <div class="prompt" id="promptOut"></div>
@@ -435,6 +437,8 @@ const TYPES = [
 const total = TYPES.reduce((s,t)=>s+t.items.length,0);
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs = new Set(store.get("hooks100c-favs",[]));
+let edits = store.get("hooks100c-edits",{});
+const CE=(()=>{const d=document.createElement("div");try{d.contentEditable="plaintext-only"}catch(e){}return d.contentEditable==="plaintext-only"?"plaintext-only":"true"})();
 let current = store.get("hooks100c-type","instant");
 if(!TYPES.find(t=>t.id===current)) current="instant";
 
@@ -456,11 +460,12 @@ const STEP=10;let shown=STEP;
 function card(t,i){const h=t.items[i],key=t.id+i,on=favs.has(key);return `
       <article class="card${t.id==="story"?" long":""}">
         <span class="num">${offset[t.id]+i+1}</span>
-        <p class="hook">${tplHtml(h[0])}</p>
+        <p class="hook" contenteditable="${CE}" spellcheck="false" data-key="${key}" data-orig="${esc(h[0])}">${esc(edits[key]||h[0])}</p>
         <div class="acts">
           <button class="icon-btn fav" type="button" data-key="${key}" aria-pressed="${on}" aria-label="В мои хуки">${on?"♥":"♡"}</button>
-          <button class="icon-btn cp" type="button" data-text="${esc(h[0])}" aria-label="Скопировать хук">⧉</button>
+          <button class="icon-btn cp" type="button" data-key="${key}" aria-label="Скопировать хук">⧉</button>
         </div>
+        <p class="edit-hint">✎ Нажми на фразу и меняй любые слова${edits[key]?` · <button class="undo" type="button" data-key="${key}">вернуть как было</button>`:""}</p>
         ${h[1]?`<p class="ex"><small>Например</small>${esc(h[1])}</p>`:""}${h[2]?`<p class="ex"><small>Что снять</small>${esc(h[2])}</p>`:""}
       </article>`}
 function renderType(keep){if(!keep)shown=STEP;
@@ -480,14 +485,19 @@ function renderFavs(){
   $("#copyFav").disabled = !favs.size;
   buildPrompt();
 }
-function favTexts(){const out=[];TYPES.forEach(t=>t.items.forEach((h,i)=>{if(favs.has(t.id+i))out.push(h[0])}));return out}
+function favTexts(){const out=[];TYPES.forEach(t=>t.items.forEach((h,i)=>{if(favs.has(t.id+i))out.push(edits[t.id+i]||h[0])}));return out}
+document.addEventListener("input",e=>{const el=e.target.closest&&e.target.closest(".hook[data-key]");if(!el)return;const k=el.dataset.key,v=el.innerText.replace(/\s+/g," ").trim();
+  if(v&&v!==el.dataset.orig)edits[k]=v;else delete edits[k];store.set("hooks100c-edits",edits);
+  const hint=el.closest(".card").querySelector(".edit-hint");if(hint&&edits[k]&&!hint.querySelector(".undo"))hint.innerHTML=`✎ Нажми на фразу и меняй любые слова · <button class="undo" type="button" data-key="${k}">вернуть как было</button>`;
+  buildPrompt()});
 
 document.addEventListener("click",e=>{
   const tile=e.target.closest(".tile");
   if(tile){current=tile.dataset.id;store.set("hooks100c-type",current);renderTiles();renderType();$("#typeBox").scrollIntoView({behavior:"smooth",block:"start"});return}
   const f=e.target.closest(".fav");
   if(f){const k=f.dataset.key;favs.has(k)?favs.delete(k):favs.add(k);store.set("hooks100c-favs",[...favs]);document.querySelectorAll(`.fav[data-key="${k}"]`).forEach(b=>{b.setAttribute("aria-pressed",favs.has(k));b.textContent=favs.has(k)?"♥":"♡"});renderFavs();return}
-  const c=e.target.closest(".cp"); if(c){copy(c.dataset.text,c);return}
+  const c=e.target.closest(".cp"); if(c){const el=c.closest(".card").querySelector(".hook");copy(el.innerText.trim(),c);return}
+  const u=e.target.closest(".undo"); if(u){delete edits[u.dataset.key];store.set("hooks100c-edits",edits);document.querySelectorAll(`.hook[data-key="${u.dataset.key}"]`).forEach(x=>x.textContent=x.dataset.orig);u.parentElement.innerHTML="✎ Нажми на фразу и меняй любые слова";buildPrompt();return}
   if(e.target.id==="nextBtn"){const i=TYPES.findIndex(t=>t.id===current);
     if(TYPES[i+1]){current=TYPES[i+1].id;store.set("hooks100c-type",current);renderTiles();renderType();$("#tiles").scrollIntoView({behavior:"smooth",block:"start"})}
     else $("#maker").scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -497,10 +507,11 @@ document.addEventListener("click",e=>{
   if(e.target.id==="copyPrompt"){if(!favs.size){toast("Сначала отметь ♡ хотя бы один хук");return}copy($("#promptOut").textContent,e.target);return}
   if(e.target.id==="copyCaption"){copy($("#captionOut").textContent,e.target);return}
   if(e.target.id==="dlAll"){downloadAll(e.target)}
+  if(e.target.id==="dlDoc"){downloadDoc(e.target)}
 });
 
 function allText(){
-  let s="100 ХУКОВ ДЛЯ РИЛСОВ И ПОСТОВ\nЛиза про ИИ · t.me/lizaproai\n\nКак пользоваться: бери фразу и вставляй свою тему вместо ___. Саму фразу не меняй.\n";
+  let s="100 ХУКОВ ДЛЯ РИЛСОВ И ПОСТОВ\nЛиза про ИИ · t.me/lizaproai\n\nКак пользоваться: бери фразу и переделывай под себя. Вставляй свою тему вместо ___ и меняй любые слова, чтобы звучало как ты. Главное — сохранить крючок.\n";
   TYPES.forEach((t,ti)=>{
     s+=`\n\n==============================\n${ti+1}. ${t.name.toUpperCase()}\n${t.when}\n==============================\n`;
     t.items.forEach((h,i)=>{s+=`\n${offset[t.id]+i+1}. ${h[0]}${h[1]?"\n   Например: "+h[1]:""}${h[2]?"\n   Что снять: "+h[2]:""}\n`});
@@ -511,6 +522,19 @@ function allText(){
 }
 let dlApi=null;
 (async()=>{try{dlApi=await window.claude?.use?.("downloads")}catch(e){dlApi=null}})();
+async function downloadDoc(btn){
+  const e2=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  let b=`<h1>100 хуков для рилсов и постов</h1><p>Лиза про ИИ · t.me/lizaproai</p><p><b>Как пользоваться:</b> это обычный документ — меняй в нём любые слова. Вставляй свою тему вместо ___ и переделывай фразу, чтобы звучало как ты. Главное — сохранить крючок.</p>`;
+  TYPES.forEach((t,ti)=>{b+=`<h2>${ti+1}. ${e2(t.name)}</h2><p><i>${e2(t.when)}</i></p>`;
+    t.items.forEach((h,i)=>{const k=t.id+i;b+=`<p><b>${offset[t.id]+i+1}.</b> ${e2(edits[k]||h[0])}</p>${h[1]?`<p style="margin-left:24px;color:#6E5A61">Например: ${e2(h[1])}</p>`:""}${h[2]?`<p style="margin-left:24px;color:#6E5A61">Что снять: ${e2(h[2])}</p>`:""}`})});
+  b+=`<h2>Перед публикацией</h2><ul>${[...document.querySelectorAll("#checklist li")].map(li=>`<li>${e2(li.textContent)}</li>`).join("")}</ul>`;
+  b+=`<h2>Промпт: переделать хуки под твою тему</h2><p>${e2($("#promptOut").textContent).replace(/\n/g,"<br>")}</p>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>100 хуков</title><style>body{font-family:Arial,sans-serif;font-size:12pt;line-height:1.4}h1{color:#8A2346}h2{color:#8A2346;margin-top:18pt}</style></head><body>${b}</body></html>`;
+  const name="100 хуков - Лиза про ИИ.doc";
+  if(dlApi){try{await dlApi.save({filename:name,data:html});toast("Файл сохранён");return}catch(e){if(e&&e.code==="declined")return}}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+html],{type:"application/msword"}));a.download=name;document.body.append(a);a.click();a.remove();toast("Файл скачивается");return}catch(e){}
+  downloadAll(btn);
+}
 async function downloadAll(btn){
   const text=allText();
   if(dlApi){
@@ -527,8 +551,8 @@ function buildPrompt(){
 Вот хуки, которые я выбрала:
 ${list.length?list.map((x,i)=>(i+1)+". "+x).join("\n"):"[здесь появятся хуки, которые ты отметишь ♡]"}
 
-Вставь мою тему в каждый хук, по 3 варианта на хук.
-Главное правило: фразу оставляй слово в слово, меняй только пропуск ___. Не сокращай, не переписывай, не «улучшай». Если пропуска нет, оставь хук как есть и предложи, о чём под него снять ролик.
+Переделай каждый хук под мою тему, по 3 варианта на хук.
+Можно менять любые слова, чтобы фраза звучала естественно для моей темы (например, «делаешь ___» → «ведёшь блог»). Сохраняй то, что цепляет: интригу, обещание или «это про меня». Не делай хуки длиннее. Если пропуска нет, адаптируй фразу под мою тему и предложи, о чём под неё снять ролик.
 Если в хуке чужая история, подставь мою по той же схеме: результат, три боли подряд, переход к решению. Факты и цифры про меня не придумывай, спроси.
 Проверь, чтобы каждая фраза имела смысл и звучала по-русски, как в разговоре.`;
 }
