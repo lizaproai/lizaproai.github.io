@@ -128,7 +128,7 @@ input::placeholder,textarea::placeholder{color:#7d86ad}
 .upl img{width:72px;height:72px;border-radius:16px;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:rgba(0,0,0,.18);border-radius:20px;padding:16px;border:1px solid var(--line)}
-.stat .n{font-family:Unbounded,sans-serif;font-size:clamp(17px,5vw,28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .n{font-family:Unbounded,sans-serif;font-size:clamp(15px,4.4vw,28px);white-space:nowrap;overflow:hidden;text-overflow:clip;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat .l{font-size:14px;color:var(--mute)}
 .week{display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:8px}
 .week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:13px;color:var(--mute)}
@@ -281,7 +281,7 @@ input[type=time]{color-scheme:dark}
 button.rw{background:none;border:0;padding:0;color:inherit;cursor:pointer}button.rw::after{content:'✎';position:absolute;right:-4px;bottom:-2px;font-size:12px;color:var(--mute);background:rgba(0,0,0,.35);border-radius:99px;width:20px;height:20px;display:grid;place-items:center}
 .bub{position:fixed;z-index:60;border-radius:50%;border:1.5px solid rgba(190,235,255,.9);pointer-events:none}
 .fwp{position:fixed;z-index:70;border-radius:50%;pointer-events:none}
-.budg{display:flex;justify-content:space-between;align-items:center;gap:12px}.budg small{display:block;color:var(--mute);font-size:13px}.budg b{font:700 30px Unbounded;color:var(--mint);display:block;margin:2px 0}.budg b.neg{color:#ff9eb5}.ringm{position:relative;width:96px;height:96px;flex:none}
+.budg{display:flex;justify-content:space-between;align-items:center;gap:12px}.budg small{display:block;color:var(--mute);font-size:13px}.budg b{font:700 30px Unbounded;color:var(--mint);display:block;margin:2px 0}.budg b.neg{color:#ff9eb5}.ringm{position:relative;width:96px;height:96px;flex:none}.budg .ringm b{font:700 18px Unbounded;color:var(--ink);margin:0}
 .lnk{background:none;border:0;color:var(--gold2);text-decoration:underline;font-size:13px;padding:0}
 .cem{font-size:22px;width:34px;text-align:center;flex:none}.catr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:12px;font-size:14.5px}.catr .bar{grid-column:1/-1}
 .ths{display:grid;gap:8px}.ths button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:10px 12px;font-weight:700;text-align:left}.ths i{width:44px;height:30px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.ths button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -292,6 +292,7 @@ body[data-th=aurora] nav .in{background:rgba(48,26,150,.55)}body[data-th=mulled]
 body:is([data-th=aurora],[data-th=mulled]) :is(.wg,.stat,.md,.pl,.wd,.ch21 span){background:rgba(255,255,255,.1)}
 body:is([data-th=aurora],[data-th=mulled]) section.card{box-shadow:0 20px 50px -30px rgba(20,0,60,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 body:is([data-th=aurora],[data-th=mulled]) .hero .cd{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.chip.sm{font-size:13px;min-height:34px;padding:6px 12px;font-weight:600}b.pos{color:var(--mint)}b.negb{color:#ff9eb5}.bar.over i{background:linear-gradient(90deg,#ff9eb5,#ff7f9e)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -353,11 +354,11 @@ const CAT=[
 ['🌿','Меньше тревожиться','Внутреннее',['Дыхательная практика 5 минут','Прогулка без телефона']],['📵','Меньше телефона','Внутреннее',['Поставить лимиты на соцсети','Без телефона в спальне']],['📓','Вести дневник','Внутреннее',['3 строки каждый вечер']],['🙅','Научиться говорить «нет»','Внутреннее',['Отказать в одной лишней просьбе']],['☀️','Отдыхать без вины','Внутреннее',['Один выходной без дел в неделю']]];
 const HABIT_PRESETS=['Вода 2 литра','10 минут чтения','Без сладкого','Зарядка','Спать до 23:00'];
 
-function empty(){return{exp:[],bud:0,tasks:[],habits:[],jars:[],goals:[],doneLog:{},restarts:0,letter:'',sealed:false,nid:1,days:{},shop:[],wheel:{v:{}},cyc:null}}
+function empty(){return{exp:[],bud:0,acc:[],rec:[],cbud:{},tasks:[],habits:[],jars:[],goals:[],doneLog:{},restarts:0,letter:'',sealed:false,nid:1,days:{},shop:[],wheel:{v:{}},cyc:null}}
 function demoSeed(){
  const s=empty();
  s.tasks=[{id:1,t:'Прогулка без телефона 20 минут',tm:'08:30',main:true,day:TK,done:true,doneOn:TK},{id:2,t:'Отложить 2 000 ₽ в «Япония»',main:true,day:TK,done:false},{id:3,t:'Нарядить ёлку',tm:'18:00',main:true,day:TK,done:false},{id:4,t:'Забрать заказ из пункта выдачи',tm:'13:00',main:false,day:TK,done:false},{id:5,t:'Написать открытки бабушке и крёстной',main:false,day:TK,done:false},{id:6,t:'Испечь имбирное печенье',tm:'11:00',main:false,day:addDays(TK,1),done:false},{id:7,t:'Записаться к стоматологу',main:false,day:addDays(TK,2),done:false}];s.shop=[{t:'Мандарины',d:false,day:TK},{t:'Гирлянда на окно',d:false,day:TK},{t:'Свечи с корицей',d:true,day:TK},{t:'Мука и имбирь для печенья',d:false,day:addDays(TK,1)}];
- s.bud=90000;const md=d=>monKey+'-'+String(d).padStart(2,'0');s.exp=[{t:'Кофе',a:280,c:1,day:TK},{t:'Подарок сестре',a:3200,c:6,day:TK},...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].filter(d=>md(d)<TK).flatMap(d=>[{t:'Продукты',a:900+d*53%1400,c:0,day:md(d)},...(d%3?[]:[{t:'Такси',a:520,c:2,day:md(d)}]),...(d%5?[]:[{t:'Кафе с подругой',a:1850,c:1,day:md(d)}])]),{t:'Маникюр',a:2500,c:4,day:md(2)},{t:'Аренда',a:25000,c:3,day:md(1)}].filter(x=>x.day<=TK);s.days={[TK]:{w:5,st:6400,sl:7.5,sp:15,md:4,rd:10}};
+ s.bud=90000;s.acc=[{n:'Сбер',cur:'RUB',init:64000},{n:'Т-Банк',cur:'RUB',init:21000},{n:'Наличные',cur:'RUB',init:6500}];s.rec=[{ty:'exp',t:'Аренда',a:25000,cur:'RUB',c:3,dom:1,acc:0,last:monKey},{ty:'inc',t:'Зарплата',a:110000,cur:'RUB',c:0,dom:5,acc:0,last:monKey},{ty:'exp',t:'Мобильная связь',a:650,cur:'RUB',c:3,dom:15,acc:1,last:monKey}];s.cbud={1:8000,0:30000};const md=d=>monKey+'-'+String(d).padStart(2,'0');s.exp=[{t:'Кофе',a:280,c:1,day:TK},{t:'Подарок сестре',a:3200,c:6,day:addDays(TK,-2)},...[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].filter(d=>md(d)<TK).flatMap(d=>[{t:'Продукты',a:900+d*53%1400,c:0,day:md(d)},...(d%3?[]:[{t:'Такси',a:520,c:2,day:md(d)}]),...(d%5?[]:[{t:'Кафе с подругой',a:1850,c:1,day:md(d)}])]),{t:'Маникюр',a:2500,c:4,day:md(2)},{t:'Аренда',a:25000,c:3,day:md(1),acc:0,auto:1},{ty:'inc',t:'Зарплата',a:110000,c:0,day:md(5),acc:0,auto:1},{ty:'inc',t:'Заказ на дизайн открыток',a:15000,c:1,day:md(12),acc:1},{t:'Мобильная связь',a:650,c:3,day:md(15),acc:1,auto:1},{ty:'tr',t:'Сбер → Т-Банк',a:10000,acc:0,to:1,day:md(6)}].filter(x=>x.day<=TK);s.days={[TK]:{w:5,st:6400,sl:7.5,sp:15,md:4,rd:10}};
  s.habits=[{n:'Вода 2 литра',d:{[W7[0]]:1,[W7[1]]:1,[W7[3]]:1,[W7[4]]:1,[W7[5]]:1}},{n:'Без сладкого',d:{[W7[1]]:1,[W7[2]]:1,[W7[5]]:1}},{n:'10 минут чтения',d:{[W7[0]]:1,[W7[2]]:1,[W7[3]]:1}}];
  s.jars=[{n:'Япония',goal:200000,have:46000,log:[]},{n:'Подушка безопасности',goal:150000,have:62500,log:[]}];
  s.goals=[{n:'Поехать в Японию',sp:'Путешествия',em:'🗾',steps:[['Выбрать даты',1],['Накопить 200 000 ₽',0],['Оформить визу',0]]},{n:'Пробежать 10 км',sp:'Здоровье',em:'🏃',steps:[['Бегать 3 раза в неделю',1],['Пробежать 5 км',1],['Пробежать 10 км',0]]},{n:'Подушка безопасности',sp:'Деньги',em:'🛟',steps:[['Посчитать расходы',1],['Открыть копилку',1],['Откладывать 10%',1]]},{n:'Выучить испанский',sp:'Развитие',em:'🇪🇸',steps:[['Урок каждый день',1],['Уровень A2',0],['Поговорить с носителем',0]]},{n:'Своя квартира',sp:'Дом',em:'🔑',steps:[['Посчитать первый взнос',0],['Открыть копилку',0],['Сравнить ипотеки',0]]}];
@@ -508,9 +509,8 @@ function parsePhrase(txt){
   if(jm){let a=parseInt(jm[1].replace(/\s/g,''));if(jm[2]&&a<1000)a*=1000;const name=jm[3].trim().toLowerCase();
    const j=S.jars.find(j=>{const n=j.n.toLowerCase();return n.startsWith(name.slice(0,4))||name.startsWith(n.slice(0,4))});
    if(j&&a){out.push({type:'jar',j,a,label:`+${rub(a)} в «${j.n}»`});continue}}
-  // траты
-  m=p.match(/(?:потратил\S*|заплатил\S*|отдал\S*|ушло|купил\S*)\s+(?:(.+?)\s+)?(?:за\s+)?(\d[\d\s]*)\s*(тыс\S*|к)?\s*(?:₽|руб\S*|р\.?)?\s*(?:на|за)?\s*(.*)$/i)||p.match(/^(.+?)\s+(\d[\d\s]*)\s*(тыс\S*)?\s*(?:₽|руб\S*|р\.?)$/i);
-  if(m){let a=parseInt(m[2].replace(/\s/g,''));if(m[3]&&a<1000)a*=1000;let t=((m[4]||'')+' '+(m[1]||'')).trim()||'Трата';t=t[0].toUpperCase()+t.slice(1);if(a){out.push({type:'exp',t,a,label:`−${rub(a)} · ${t}`});continue}}
+  // деньги
+  if(/(потратил|заплатил|отдал\S*\s+\d|получил\S*\s|зарплат|аванс|преми|кэшб|кешб|перев[её]л\S*\s+\d|бюджет|курс\s|₽|руб|евро|доллар|долл|каждый месяц|ежемесячно)/i.test(L)||/^[а-яё][а-яё\s\-]*\s\d[\d\s]*(?:тыс\S*)?$/i.test(L.trim())){const r=parseMoney(p);if(r){out.push({type:'money',r,label:r.label});continue}}
   // покупки
   m=p.match(/^(?:купить|купи|докупить|взять)\s+(.+)$/i);
   if(m&&!/\s(?:в|к)\s+\d/.test(p)){m[1].split(/\s+и\s+/).map(x=>x.trim()).filter(Boolean).forEach(x=>out.push({type:'shop',t:x[0].toUpperCase()+x.slice(1),day:ctxDay,label:x}));continue}
@@ -523,14 +523,14 @@ function parsePhrase(txt){
   if(p.length<2)continue;const t=p[0].toUpperCase()+p.slice(1);const dl=ctxDay===TK?'':ctxDay===addDays(TK,1)?'завтра · ':new Date(ctxDay+'T12:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})+' · ';
   out.push({type:'task',t,tm,main,day:ctxDay,label:dl+(tm?tm+' · ':'')+t})}
  return out}
-const TYPEL={task:'дело',shop:'покупки',w:'вода',st:'шаги',sl:'сон',rd:'чтение',sp:'спорт',jar:'копилка',hab:'привычка',exp:'трата'};
+const TYPEL={task:'дело',shop:'покупки',w:'вода',st:'шаги',sl:'сон',rd:'чтение',sp:'спорт',jar:'копилка',hab:'привычка',money:'деньги'};
 function voApply(){
  const before=dayStars(TK);let toDay=null;
  for(const it of vo.parsed||[]){const D=DAY(TK);
   if(it.type==='jar'){it.j.have+=it.a;(it.j.log=it.j.log||[]).push([TK,it.a])}
   else if(it.type==='task'){S.tasks.push({id:S.nid++,t:it.t,tm:it.tm,main:it.main,day:it.day,done:false});if(it.day!==TK&&!toDay)toDay=it.day}
   else if(it.type==='shop')(S.shop=S.shop||[]).push({t:it.t,d:false,day:it.day||TK});
-  else if(it.type==='exp')(S.exp=S.exp||[]).push({t:it.t,a:it.a,c:expCat(it.t),day:TK});
+  else if(it.type==='money')applyMoney(it.r);
   else if(it.type==='sl')D.sl=it.n;
   else if(it.type==='hab')it.h.d[TK]=1;
   else D[it.type]=(D[it.type]||0)+it.n}
@@ -637,31 +637,167 @@ document.addEventListener('submit',e=>{const f=e.target;
  if(f.id==='addShop'){e.preventDefault();e.stopImmediatePropagation();const t=($('#newShop').value||'').trim();if(t){(S.shop=S.shop||[]).push({t,d:false,day:SEL});save();render();$('#newShop').focus()}}
 },true);
 
-/* === деньги: траты и бюджет === */
-const CATS=[['🛒','Продукты',/продукт|магаз|пят[её]роч|перекр[её]ст|вкусвилл|ашан|лент[аы]|молок|хлеб|овощ|фрукт|мандарин/],['☕','Кафе и еда',/кофе|кафе|ресторан|обед|ужин|завтрак|доставк|пицц|суши|роллы|бар\b|бургер/],['🚕','Транспорт',/такси|метро|бензин|автобус|парков|каршер|электрич|самол|билет на поезд/],['🏠','Дом и связь',/квартир|аренд|коммунал|жкх|интернет|связь|телефон|ремонт/],['💅','Красота',/маник|педик|стриж|космет|салон|брови|ресниц|крем|парикмах/],['👗','Одежда',/одежд|плать|обув|кросс|куртк|джинс|свитер|пальто|сумк/],['🎁','Подарки',/подар|ёлк|елк|гирлянд|новогод/],['💊','Здоровье',/аптек|врач|лекарств|витамин|анализ|стоматол|спортзал|абонемент/],['🎉','Отдых',/кино|театр|концерт|подписк|игр|музей|каток|отпуск/],['📦','Другое',/./]];
-const expCat=t=>{const l=t.toLowerCase();return CATS.findIndex(c=>c[2].test(l))};
+/* === деньги: всё как в Money Honey — счета, доходы, переводы, валюты, регулярные, бюджеты, вопросы, разбор === */
+const CATS=[['🛒','Продукты',/продукт|магаз|супермарк|пят[её]роч|перекр[её]ст|вкусвилл|ашан|лент[аы]|магнит|дикси|рынок|молок|хлеб|овощ|фрукт|мяс|сыр|яйц|мандарин|еда(?![а-яё])|еды(?![а-яё])/],
+['☕','Кафе и рестораны',/кофе|кафе|кофейн|ресторан|обед|ужин|завтрак|доставк|пицц|суши|ролл|бар(?![а-яё])|бургер|шаурм|макдон|вкусно и точка|латте|капучино|десерт|мороже/],
+['🚕','Транспорт',/такси|убер|яндекс го|метро|бензин|заправк|автобус|трамва|парков|каршер|электрич|проезд|тройк/],
+['🏠','Жильё и связь',/квартир|аренд|ипотек|коммунал|жкх|свет(?![а-яё])|электричеств|газ(?![а-яё])|интернет|связь|телефон|мобильн|ремонт|мебел/],
+['💅','Красота',/маник|педик|стриж|космет|салон|брови|ресниц|крем|парикмах|окрашив|духи|парфюм|массаж|спа\b|эпиляц|шампун/],
+['👗','Одежда и обувь',/одежд|плать|обув|кросс|куртк|джинс|свитер|пальто|сумк|футболк|ботинк|туфл|сапог|zara/],
+['🎁','Подарки и праздники',/подар|ёлк|елк|гирлянд|новогод|цвет[ыо]|букет|открытк/],
+['💊','Здоровье',/аптек|врач|лекарств|витамин|анализ|стоматол|клиник|таблет|зубн|медиц/],
+['🎉','Развлечения',/кино|театр|концерт|музей|каток|игр[аыу]|книг|фестивал|клуб|спектакл/],
+['✈️','Путешествия',/отпуск|отел|гостиниц|авиабилет|самол|перел[её]т|хостел|airbnb|букинг|booking|экскурс|виза|поездк|путешеств/],
+['📺','Подписки',/подписк|netflix|spotify|youtube|icloud|кинопоиск|иви|яндекс плюс|chatgpt|claude/],
+['🏋️','Спорт',/спортзал|фитнес|абонемент|йог|бассейн|тренировк|тренер|пилатес/],
+['🎓','Обучение',/курс|учеб|школ|университет|репетитор|урок|обучени|вебинар/],
+['🐾','Питомцы',/корм|ветеринар|ветклиник|кошк|собак|кот[ау]?(?![а-яё])|питом|лоток|груминг/],
+['🧸','Дети',/детск|ребен|ребён|садик|игрушк|памперс|подгузн|сын[уа]?(?![а-яё])|доч/],
+['💸','Переводы близким',/^(?:маме|папе|сестре|брату|бабушке|дедушке|мужу|жене|подруге|другу)|перевел\S*\s+(?:маме|папе|сестре|брату|бабушке|мужу|подруге|другу)/],
+['📦','Другое',/./]];
+const INC=[['💼','Зарплата',/зарплат|аванс|оклад|премию?|преми[яи]/],['💻','Подработка',/заказ|клиент|подработ|фриланс|проект|консультац/],['↩️','Возврат и кэшбэк',/кэшб|кешб|возврат|вернул/],['🎁','Подарок',/подар/],['💸','Перевод от близких',/мама|папа|муж|сестра|брат|бабушка|подруга|друг/],['💰','Другой доход',/./]];
+const expCat=t=>{const l=' '+t.toLowerCase();return CATS.findIndex(c=>c[2].test(l.trim())||c[2].test(l))};
+const incCat=t=>{const l=t.toLowerCase();return INC.findIndex(c=>c[2].test(l))};
+const CUR={RUB:['₽',/(?:₽|руб\S*|(?<![а-яё])р\.?)(?=\s|$)/],USD:['$',/(?:\$|долл\S*|бакс\S*|usd)/],EUR:['€',/(?:€|евро|eur)/],CNY:['¥',/(?:юан\S*|cny)/],TRY:['₺',/(?:лир[аыу]?(?![а-яё])|try)/],KZT:['₸',/(?:тенге|kzt)/],AED:['AED',/(?:дирхам\S*|aed)/],THB:['฿',/(?:бат\S*(?![а-яё])|thb)/],GEL:['₾',/(?:лари(?![а-яё])|gel)/],AMD:['֏',/(?:драм\S*|amd)/],GBP:['£',/(?:фунт\S*|gbp)/],RSD:['RSD',/(?:динар\S*|rsd)/]};
+const RATES0={RUB:1,USD:80,EUR:93,CNY:11,TRY:2.3,KZT:.16,AED:22,THB:2.4,GEL:30,AMD:.21,GBP:107,RSD:.8};
+const rate=c=>((S.rates||{})[c])||RATES0[c]||1;
+const fmtC=(a,c)=>c&&c!=='RUB'?Math.round(a*100)/100+' '+CUR[c][0]:rub(a);
+async function loadRates(){if(S.ratesOn===TK)return;try{const r=await fetch('https://www.cbr-xml-daily.ru/daily_json.js');const j=await r.json();const R={RUB:1};for(const k in CUR)if(j.Valute[k])R[k]=j.Valute[k].Value/j.Valute[k].Nominal;S.rates=R;S.ratesOn=TK;save()}catch(e){}}
+const TX=()=>S.exp||(S.exp=[]);
+const rubOf=x=>x.ar!=null?x.ar:x.a;
 const monKey=TK.slice(0,7),dim=new Date(today.getFullYear(),today.getMonth()+1,0).getDate(),dLeft=dim-today.getDate()+1;
-function money(){const E=S.exp||[],tdy=E.filter(x=>x.day===TK),mon=E.filter(x=>x.day.startsWith(monKey));
- const sT=tdy.reduce((a,x)=>a+x.a,0),sM=mon.reduce((a,x)=>a+x.a,0),sBefore=sM-sT;
+const MON=['январ','феврал','март','апрел','ма[йяе]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+const MONN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const isExp=x=>!x.ty||x.ty==='exp',isInc=x=>x.ty==='inc';
+const inMonth=(x,mk)=>x.day.startsWith(mk);
+const mkOf=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
+const prevMk=mk=>{const[y,m]=mk.split('-').map(Number);return m===1?mkOf(y-1,11):mkOf(y,m-2)};
+const sumE=(f)=>TX().filter(x=>isExp(x)&&f(x)).reduce((a,x)=>a+rubOf(x),0);
+const sumI=(f)=>TX().filter(x=>isInc(x)&&f(x)).reduce((a,x)=>a+rubOf(x),0);
+const findAcc=s=>{if(!s)return -1;s=s.toLowerCase().replace(/^(?:с|со|на|в)\s+/,'').replace(/^(?:карт\S*|счет\S*|счёт\S*)\s+/,'').trim();if(/налич|кэш|кеш/.test(s))s='налич';
+ return (S.acc||[]).findIndex(a=>{const n=a.n.toLowerCase();return n.startsWith(s.slice(0,3))||s.startsWith(n.slice(0,3))})};
+function accBal(i){const A=S.acc[i];let b=A.init||0;for(const x of TX()){const k=rate(A.cur||'RUB');
+ if(x.acc===i){const v=(x.cur||'RUB')===(A.cur||'RUB')?x.a:rubOf(x)/k;b+=isInc(x)?v:-v}
+ if(x.ty==='tr'&&x.to===i){b+=(x.cur||'RUB')===(A.cur||'RUB')?(x.a2!=null?x.a2:x.a):rubOf(x)/k}}return b}
+function parseAmount(L){const m=L.match(/(\d[\d\s]*(?:[.,]\d+)?)\s*(тыс\S*|т\.|к(?![а-яё])|k\b|млн)?/);if(!m)return null;let a=parseFloat(m[1].replace(/\s/g,'').replace(',','.'));if(m[2])a*=/млн/.test(m[2])?1e6:1000;return{a,m:m[0]}}
+function parseMoney(txt){let p=txt.trim().replace(/[.!]+$/,'');let L=p.toLowerCase();if(!/\d/.test(L))return null;
+ let day=TK;L=L.replace(/^(сегодня|вчера|позавчера)\s*/,(m,w)=>{day=w==='вчера'?addDays(TK,-1):w==='позавчера'?addDays(TK,-2):TK;return ''});
+ let cur='RUB';for(const k in CUR)if(k!=='RUB'&&CUR[k][1].test(L)){cur=k;break}
+ // бюджет на категорию
+ let m=L.match(/^бюджет\s+(?:на\s+)?(.+?)\s+(\d[\d\s]*)\s*(тыс\S*|к)?/);
+ if(m){let a=parseInt(m[2].replace(/\s/g,''));if(m[3])a*=1000;const c=expCat(m[1]);return{kind:'cbud',c,a,label:`бюджет на «${CATS[c][1]}» ${rub(a)} в месяц`}}
+ m=L.match(/^бюджет\s+(?:на\s+месяц\s+)?(\d[\d\s]*)\s*(тыс\S*|к)?/);
+ if(m){let a=parseInt(m[1].replace(/\s/g,''));if(m[2])a*=1000;return{kind:'bud',a,label:`бюджет на месяц ${rub(a)}`}}
+ // курс
+ m=L.match(/^курс\s+(\S+)\s+(\d+(?:[.,]\d+)?)/);if(m){for(const k in CUR)if(CUR[k][1].test(m[1])){return{kind:'rate',cur:k,v:parseFloat(m[2].replace(',','.')),label:`курс ${k} = ${m[2]} ₽`}}}
+ // регулярный
+ const rec=/каждый месяц|ежемесячно|каждое\s+\d+|каждого\s+\d+/.test(L);let dom=null;if(rec){const d=L.match(/(\d{1,2})\s*(?:-?го\s*)?числа/);dom=d?+d[1]:today.getDate();L=L.replace(/,?\s*(каждый месяц|ежемесячно)/,'').replace(/(?:каждое|каждого)?\s*\d{1,2}\s*(?:-?го\s*)?числа/,'').trim()}
+ // перевод между счетами
+ m=L.match(/^(?:перев[её]л\S*|перекинул\S*|сняла?|снял\S*)\s+(\d[\d\s]*(?:[.,]\d+)?)\s*(?:тыс\S*|к(?![а-яё]))?\s*\S*?\s*(?:с|со)\s+(.+?)\s+на\s+(.+)$/);
+ if(m){const A=parseAmount(L),f=findAcc(m[2]),t=findAcc(m[3]);if(A&&f>=0&&t>=0)return{kind:'tx',x:{ty:'tr',t:`${S.acc[f].n} → ${S.acc[t].n}`,a:A.a,cur,acc:f,to:t,day},label:`перевод ${fmtC(A.a,cur)}: ${S.acc[f].n} → ${S.acc[t].n}`}}
+ const A=parseAmount(L);if(!A)return null;
+ // откуда/куда: «с карты Сбер», «наличными»
+ let acc=-1;const am=L.match(/(?:с|со)\s+(?:карты\s+)?([а-яёa-z\-]+)|(наличн\S*)/);if(am)acc=findAcc(am[1]||am[2]);
+ const rest=L.replace(A.m,' ').replace(/(?:с|со)\s+(?:карты\s+)?[а-яёa-z\-]+\s*$/,'').replace(/наличн\S*/,'');
+ let words=rest.replace(/(?:₽|руб\S*|(?<![а-яё])р(?![а-яё])\.?)/g,'').replace(/(?:^|\s)(?:за|на|в|по)\s*$/,'');for(const k in CUR)words=words.replace(CUR[k][1],'');words=words.replace(/\s+/g,' ').trim();
+ // доход
+ const inc=/(получил\S*|пришл\S*|пришёл|пришел|зарплат|аванс|преми|кэшб|кешб|вернули|возврат|заработал\S*|оплатил\S*\s+мне|перевел\S*\s+мне|перевёл\s+мне|скинул\S*\s+мне|(?:мама|папа|муж|сестра|брат|подруга|бабушка)\s+(?:перевел|перевёл|скинул|прислал|дал))/.test(L);
+ let t=words.replace(/^(?:перев[её]л\S*|скинул\S*|потратил\S*|заплатил\S*|отдал\S*|купил\S*|оплатил\S*|ушло|получил\S*|заработал\S*|пришл\S*|пришёл|пришел)\s*/,'').replace(/^(?:на|за)\s+/,'').trim();
+ t=t.replace(/^зарплат\S*/,'зарплата').replace(/^преми\S*/,'премия').replace(/^аванс\S*/,'аванс');if(!t)t=inc?'Доход':'Трата';t=t[0].toUpperCase()+t.slice(1);
+ const ar=A.a*rate(cur);
+ const x=inc?{ty:'inc',t,a:A.a,cur,ar,c:incCat(L),acc:acc>=0?acc:undefined,day}:{ty:'exp',t,a:A.a,cur,ar,c:expCat(L),acc:acc>=0?acc:undefined,day};
+ if(rec)return{kind:'rec',r:{...x,dom},label:`каждый месяц ${dom}-го: ${t} ${fmtC(A.a,cur)}`};
+ return{kind:'tx',x,label:`${inc?'+':'−'}${fmtC(A.a,cur)} · ${t}${day!==TK?' · '+(day===addDays(TK,-1)?'вчера':'позавчера'):''}`}}
+function applyMoney(r){if(!r)return;
+ if(r.kind==='tx')TX().push(r.x);else if(r.kind==='rec'){(S.rec=S.rec||[]).push({...r.r,last:''});recApply()}
+ else if(r.kind==='cbud')(S.cbud=S.cbud||{})[r.c]=r.a;else if(r.kind==='bud')S.bud=r.a;else if(r.kind==='rate'){S.rates={...(S.rates||RATES0),[r.cur]:r.v};S.ratesOn='manual'}}
+function recApply(){for(const r of S.rec||[]){const d=Math.min(r.dom,dim);if(today.getDate()>=d&&r.last!==monKey){const{dom,last,...x}=r;TX().push({...x,ar:x.a*rate(x.cur||'RUB'),day:monKey+'-'+String(d).padStart(2,'0'),auto:1});r.last=monKey}}}
+/* вопросы о деньгах */
+const isQ=t=>/\?$|^(сколько|какие|какая|какой|сравни|проанализ|разбор|найди|покажи|где|на что|куда)/i.test(t.trim());
+function monthFrom(L){for(let i=0;i<12;i++)if(new RegExp(MON[i]).test(L)){let y=today.getFullYear();if(i>today.getMonth())y--;return mkOf(y,i)}if(/прошл\S*\s+месяц/.test(L))return prevMk(monKey);return null}
+function answer(q){const L=q.toLowerCase();const mk=monthFrom(L)||monKey,mn=MONN[+mk.slice(5)-1];
+ if(/проанализ|разбор|анализ/.test(L))return analysis();
+ if(/сравни/.test(L)){const ms=MON.map((r,i)=>[L.search(new RegExp(r)),i]).filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]).map(([,i])=>{let y=today.getFullYear();if(i>today.getMonth())y--;return mkOf(y,i)});let a=prevMk(mk),mk2=mk;if(ms.length>=2){a=ms[0];mk2=ms[1]}const mk_=mk2;return `<h2>${MONN[+a.slice(5)-1]} и ${MONN[+mk_.slice(5)-1]}</h2>`+CATS.map((c,i)=>[c,sumE(x=>x.c===i&&inMonth(x,a)),sumE(x=>x.c===i&&inMonth(x,mk_))]).filter(r=>r[1]||r[2]).sort((x,y)=>y[2]-x[2]).map(([c,p,n])=>`<div class="catr"><span>${c[0]} ${c[1]}</span><b>${rub(p)} → ${rub(n)} ${n>p?'<span style="color:#ff9eb5">↑</span>':n<p?'<span style="color:var(--mint)">↓</span>':''}</b></div>`).join('')+`<p class="q" style="font-size:16px">Всего: ${rub(sumE(x=>inMonth(x,a)))} → ${rub(sumE(x=>inMonth(x,mk_)))}</p>`}
+ if(/категор|съеда|больше всего|куда уход/.test(L)){const top=CATS.map((c,i)=>[c,sumE(x=>x.c===i&&inMonth(x,mk))]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,3),tot=sumE(x=>inMonth(x,mk));return `<h2>Больше всего в ${mn.replace(/ь$/,'е').replace(/й$/,'е')}</h2>`+top.map(([c,a],i)=>`<p class="q" style="font-size:17px">${i+1}. ${c[0]} ${c[1]} — ${rub(a)} <span class="tag">${tot?Math.round(a/tot*100):0}%</span></p>`).join('')}
+ if(/отклад|копить|накопить|сэконом/.test(L)){const ms=[0,1,2].map(i=>{let k=monKey;for(let j=0;j<i;j++)k=prevMk(k);return k}).filter(k=>TX().some(x=>inMonth(x,k)));const inc=ms.reduce((a,k)=>a+sumI(x=>inMonth(x,k)),0)/Math.max(1,ms.length),exp=ms.reduce((a,k)=>a+sumE(x=>inMonth(x,k)),0)/Math.max(1,ms.length);
+  return `<h2>Сколько можно откладывать</h2><p class="q" style="font-size:17px">${inc?inc>exp?`В среднем в месяц приходит ${rub(inc)}, уходит ${rub(exp)}. Спокойно можно откладывать около <b>${rub((inc-exp)*.8)}</b> — я оставила запас 20%.`:`Пока расходы (${rub(exp)}) больше доходов (${rub(inc)}). Посмотри «Разбор месяца» — там видно, где можно сократить.`:'Запиши доходы (например «зарплата 120 000»), и я посчитаю.'}</p>`}
+ if(/необычн|дубл|странн|лишн/.test(L)){return `<h2>Необычные траты</h2>`+(odd().map(o=>`<p class="mute" style="margin-bottom:8px">• ${o}</p>`).join('')||'<p class="mute">Ничего странного не нашла 👌</p>')}
+ if(/заработ|доход|получил|пришло/.test(L))return `<h2>Доходы за ${mn}</h2><p class="q">${rub(sumI(x=>inMonth(x,mk)))}</p>`;
+ // сколько потратила (на X) (в месяц/сегодня/неделю)
+ let f=x=>inMonth(x,mk),per=`за ${mn}`;if(/сегодня/.test(L)){f=x=>x.day===TK;per='сегодня'}else if(/вчера/.test(L)){f=x=>x.day===addDays(TK,-1);per='вчера'}else if(/недел/.test(L)){const k0=addDays(TK,-6);f=x=>x.day>=k0;per='за 7 дней'}
+ const on=L.match(/(?:^|\s)на\s+([а-яё\s]+?)(?:\s+(?:в|за)\s+|\?|$)/);let ci=-1,kw='';if(on){kw=on[1].trim();ci=expCat(kw);if(ci===CATS.length-1)ci=-1}
+ const g=x=>f(x)&&(ci>=0?x.c===ci:kw&&!/^(это|всё|все)$/.test(kw)?x.t.toLowerCase().includes(kw.slice(0,4)):true);
+ const s=sumE(g),n=TX().filter(x=>isExp(x)&&g(x)).length;
+ return `<h2>${ci>=0?CATS[ci][0]+' '+CATS[ci][1]:kw?'«'+esc(kw)+'»':'Все траты'} ${per}</h2><p class="q" style="font-size:30px;margin:6px 0">${rub(s)}</p><p class="mute">${n} ${plur(n,'трата','траты','трат')}${ci>=0&&S.cbud&&S.cbud[ci]&&per.startsWith('за')?` · бюджет ${rub(S.cbud[ci])}`:''}</p>`}
+function odd(){const out=[],mk=monKey,E=TX().filter(x=>isExp(x)&&inMonth(x,mk));
+ CATS.forEach((c,i)=>{const L=E.filter(x=>x.c===i).map(rubOf).sort((a,b)=>a-b);if(L.length<3)return;const med=L[L.length>>1];E.filter(x=>x.c===i&&rubOf(x)>med*3&&rubOf(x)>1500).forEach(x=>out.push(`${c[0]} «${esc(x.t)}» ${rub(rubOf(x))} — в 3+ раза больше обычного (${rub(med)})`))});
+ const seen={};E.forEach(x=>{const k=x.day+x.t.toLowerCase()+x.a;if(seen[k])out.push(`Похоже на дубль: «${esc(x.t)}» ${fmtC(x.a,x.cur)} дважды ${new Date(x.day+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}`);seen[k]=1});return out.slice(0,6)}
+function analysis(){const mk=monKey,pk=prevMk(mk),e=sumE(x=>inMonth(x,mk)),ep=sumE(x=>inMonth(x,pk)),i=sumI(x=>inMonth(x,mk)),dd=today.getDate();
+ const top=CATS.map((c,k)=>[c,sumE(x=>x.c===k&&inMonth(x,mk)),sumE(x=>x.c===k&&inMonth(x,pk))]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+ const pts=[];
+ pts.push(`За ${dd} ${plur(dd,'день','дня','дней')} ${MONN[today.getMonth()].replace(/ь$/,'я').replace(/й$/,'я').replace(/т$/,'та')} потрачено <b>${rub(e)}</b> — в среднем ${rub(e/dd)} в день. Если так пойдёт и дальше, к концу месяца выйдет около ${rub(e/dd*dim)}.`);
+ if(i)pts.push(i>=e?`Доходов ${rub(i)} — пока ты в плюсе на <b>${rub(i-e)}</b> 💛`:`Доходов ${rub(i)}, расходы уже больше на ${rub(e-i)}. Стоит притормозить до конца месяца.`);
+ if(top[0])pts.push(`Больше всего уходит на ${top[0][0][0]} ${top[0][0][1].toLowerCase()} — ${rub(top[0][1])} (${Math.round(top[0][1]/e*100)}% всех трат).`);
+ const grow=top.filter(r=>r[2]&&r[1]>r[2]*1.3&&r[1]-r[2]>2000).slice(0,2);grow.forEach(r=>pts.push(`${r[0][0]} ${r[0][1]}: уже ${rub(r[1])}, а за весь прошлый месяц было ${rub(r[2])}.`));
+ if(ep&&!grow.length)pts.push(`В прошлом месяце было ${rub(ep)} — ${e/dd*dim<ep?'в этом идёшь экономнее 👏':'в этом идёшь чуть щедрее'}.`);
+ Object.entries(S.cbud||{}).forEach(([c,lim])=>{const s=sumE(x=>x.c==c&&inMonth(x,mk));if(s>lim)pts.push(`Бюджет на «${CATS[c][1]}» превышен: ${rub(s)} из ${rub(lim)}.`);else if(s>lim*.8)pts.push(`Бюджет на «${CATS[c][1]}» почти закончился: ${rub(s)} из ${rub(lim)}.`)});
+ const sm=TX().filter(x=>isExp(x)&&inMonth(x,mk)&&rubOf(x)<500);if(sm.length>=8)pts.push(`Мелочи до 500 ₽ — ${sm.length} раз, вместе ${rub(sm.reduce((a,x)=>a+rubOf(x),0))}. Незаметно, но набегает.`);
+ odd().slice(0,2).forEach(o=>pts.push(o));
+ return `<h2>Разбор месяца</h2>${pts.map(p=>`<p style="margin:0 0 12px">✦ ${p}</p>`).join('')}<p class="tag">Я не финансовый советник — просто считаю то, что ты записываешь.</p>`}
+function exportCSV(){const rows=[['Дата','Тип','Описание','Категория','Сумма','Валюта','В рублях','Счёт']].concat(TX().map(x=>[x.day,x.ty==='inc'?'Доход':x.ty==='tr'?'Перевод':'Расход',x.t,x.ty==='inc'?INC[x.c]&&INC[x.c][1]:x.ty==='tr'?'':CATS[x.c]&&CATS[x.c][1],x.a,x.cur||'RUB',Math.round(rubOf(x)),x.acc!=null&&S.acc&&S.acc[x.acc]?S.acc[x.acc].n:'']));
+ const csv='\ufeff'+rows.map(r=>r.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(';')).join('\n');
+ if(DEMO){toast('В демо выгрузка не работает');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sbudetsya-dengi.csv';a.click()}
+let moneyView='day';
+function money(){recApply();const E=TX(),tdy=E.filter(x=>x.day===TK&&isExp(x)),mon=E.filter(x=>isExp(x)&&inMonth(x,monKey));
+ const sT=tdy.reduce((a,x)=>a+rubOf(x),0),sM=mon.reduce((a,x)=>a+rubOf(x),0),sBefore=sM-sT,iM=sumI(x=>inMonth(x,monKey));
  const per=S.bud?Math.max(0,(S.bud-sBefore)/dLeft):0,leftT=per-sT;
- const byC=CATS.map((c,i)=>[c,mon.filter(x=>x.c===i).reduce((a,x)=>a+x.a,0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=byC.length?byC[0][1]:1;
- return `<section class="card wide"><h2>Траты <span class="tag">пиши как есть: «кофе 350», «такси 600»</span></h2>
- ${S.bud?`<div class="budg"><div><small>Сегодня можно потратить</small><b class="${leftT<0?'neg':''}">${leftT<0?'−'+rub(-leftT):rub(leftT)}</b><span class="tag">${leftT<0?'Перерасход — не страшно, завтра лимит пересчитается':sT?`потрачено ${rub(sT)} из ${rub(per)}`:'на сегодня'}</span></div><div class="ringm">${ring(per?Math.min(1,sT/per):0,leftT<0?'#ff7f9e':'#72e4c6',`<b>${per?Math.round(sT/per*100):0}%</b><small>дня</small>`)}</div></div>
- <div class="bar" style="margin:12px 0 4px"><i style="width:${Math.min(100,sM/S.bud*100)}%"></i></div><p class="tag">За месяц потрачено ${rub(sM)} из ${rub(S.bud)} <button class="lnk" data-bud="1">изменить бюджет</button></p><div class="tip" style="margin-top:10px;font-size:13.5px"><b>Как я считаю:</b> на месяц у тебя ${rub(S.bud)}. До сегодня потрачено ${rub(sBefore)}, осталось ${rub(Math.max(0,S.bud-sBefore))}. Делю на ${dLeft} ${plur(dLeft,'день','дня','дней')} до конца месяца — получается ${rub(per)} в день. Потратишь сегодня меньше — завтра можно будет больше.</div>`
- :`<div class="tip" style="margin:0 0 12px">Задай бюджет на месяц — и я каждый день буду считать, сколько можно потратить сегодня.<form class="add" id="budf"><input id="budv" inputmode="numeric" placeholder="Бюджет на месяц, ₽"><button class="sq" aria-label="Сохранить">✓</button></form></div>`}
- <form class="add" id="expf"><input id="expt" placeholder="На что" autocomplete="off" maxlength="40"><input id="expa" inputmode="numeric" placeholder="₽" style="flex:0 0 96px"><button class="sq" aria-label="Добавить трату">+</button></form>
- ${tdy.length?`<div style="margin-top:8px">${tdy.map(x=>`<div class="task"><span class="cem">${CATS[x.c][0]}</span><div class="txt">${esc(x.t)}<div class="tag">${CATS[x.c][1]}</div></div><b>${rub(x.a)}</b><button class="ico" data-expdel="${E.indexOf(x)}" aria-label="Удалить">×</button></div>`).join('')}</div><p class="tag" style="margin-top:8px">Сегодня всего: <b style="color:var(--ink)">${rub(sT)}</b></p>`:'<p class="tag" style="margin-top:10px">Сегодня трат пока нет. Можно и голосом: «потратила 450 на такси».</p>'}</section>
- ${byC.length?`<section class="card"><h2>Куда уходят деньги <span class="tag">${today.toLocaleDateString('ru-RU',{month:'long'})}</span></h2>${byC.map(([c,a])=>`<div class="catr"><span>${c[0]} ${c[1]}</span><b>${rub(a)}</b><div class="bar"><i style="width:${a/mx*100}%"></i></div></div>`).join('')}</section>`:''}`}
+ const last=E.slice().reverse().filter(x=>x.day>=addDays(TK,-6)).slice(0,12);
+ const byC=CATS.map((c,i)=>[c,i,mon.filter(x=>x.c===i).reduce((a,x)=>a+rubOf(x),0)]).filter(x=>x[2]||(S.cbud||{})[x[1]]).sort((a,b)=>b[2]-a[2]),mx=Math.max(1,...byC.map(x=>Math.max(x[2],(S.cbud||{})[x[1]]||0)));
+ const op=x=>{const ic=x.ty==='inc'?INC[x.c]||INC[5]:x.ty==='tr'?['🔁','Перевод']:CATS[x.c]||CATS[CATS.length-1];
+  return `<div class="task"><span class="cem">${ic[0]}</span><div class="txt">${esc(x.t)}<div class="tag">${ic[1]}${x.acc!=null&&S.acc&&S.acc[x.acc]&&x.ty!=='tr'?' · '+esc(S.acc[x.acc].n):''}${x.day!==TK?' · '+(x.day===addDays(TK,-1)?'вчера':new Date(x.day+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})):''}${x.auto?' · регулярный':''}</div></div><b class="${x.ty==='inc'?'pos':''}">${x.ty==='inc'?'+':x.ty==='tr'?'':'−'}${fmtC(x.a,x.cur)}</b><button class="ico" data-expdel="${E.indexOf(x)}" aria-label="Удалить">×</button></div>`};
+ const ACC=S.acc||[],tot=ACC.reduce((a,A,i)=>a+accBal(i)*rate(A.cur||'RUB'),0);
+ return `<section class="card wide"><h2>Деньги <span class="tag">пиши как есть — я пойму</span></h2>
+ <form class="add" id="mnf" style="margin-top:0"><input id="mnt" placeholder="Кофе 350 · Зарплата 120 000 · Сколько я потратила на кафе?" autocomplete="off" maxlength="160"><button class="sq" aria-label="Отправить">↵</button></form>
+ <div class="chips">${['Пятёрочка 1450','Вчера такси 600','Зарплата 120 000','Аренда 45 000 каждый месяц 1 числа','Сколько я потратила на кафе в этом месяце?','Проанализируй мои финансы'].map(x=>`<button class="chip sm" data-mex="${x}">${x}</button>`).join('')}</div></section>
+ <section class="card"><h2>На сегодня</h2>${S.bud?`<div class="budg"><div><small>Сегодня можно потратить</small><b class="${leftT<0?'neg':''}">${leftT<0?'−'+rub(-leftT):rub(leftT)}</b><span class="tag">${leftT<0?'Перерасход — не страшно, завтра лимит пересчитается':sT?`потрачено ${rub(sT)} из ${rub(per)}`:'пока ничего не потрачено'}</span></div><div class="ringm">${ring(per?Math.min(1,sT/per):0,leftT<0?'#ff7f9e':'#72e4c6',`<b>${per?Math.round(sT/per*100):0}%</b><small>дня</small>`)}</div></div>
+ <div class="tip" style="margin-top:12px;font-size:13.5px"><b>Как я считаю:</b> бюджет на месяц ${rub(S.bud)}, до сегодня потрачено ${rub(sBefore)}, осталось ${rub(Math.max(0,S.bud-sBefore))}. Делю на ${dLeft} ${plur(dLeft,'день','дня','дней')} до конца месяца — ${rub(per)} в день. Потратишь меньше — завтра будет больше. <button class="lnk" data-bud="1">изменить бюджет</button></div>`
+ :`<p class="mute" style="margin-bottom:10px">Задай бюджет на месяц — и я каждый день буду считать, сколько можно потратить сегодня.</p><form class="add" id="budf"><input id="budv" inputmode="numeric" placeholder="Бюджет на месяц, ₽"><button class="sq" aria-label="Сохранить">✓</button></form>`}
+ <div class="stats" style="margin-top:14px"><div class="stat"><div class="n">${rub(sM)}</div><div class="l">потрачено в ${MONN[today.getMonth()].replace(/ь$/,'е').replace(/й$/,'е').replace(/т$/,'те')}</div></div><div class="stat"><div class="n">${rub(iM)}</div><div class="l">пришло</div></div></div></section>
+ <section class="card"><h2>Мои счета <span class="tag">${ACC.length?'всего ≈ '+rub(tot):'карты, наличные, валюта'}</span></h2>
+ ${ACC.map((A,i)=>{const b=accBal(i);return `<div class="task"><span class="cem">${/налич/i.test(A.n)?'💵':(A.cur||'RUB')!=='RUB'?'🌍':'💳'}</span><div class="txt">${esc(A.n)}${(A.cur||'RUB')!=='RUB'?`<div class="tag">≈ ${rub(b*rate(A.cur))}</div>`:''}</div><b class="${b<0?'negb':''}">${fmtC(b,A.cur)}</b><button class="ico" data-accdel="${i}" aria-label="Удалить счёт">×</button></div>`}).join('')}
+ ${ACC.length?'':'<p class="mute" style="margin-bottom:8px">Добавь, где лежат деньги, — я буду вести баланс. Например: «Сбер 85000», «Наличные 300 долларов».</p>'}
+ <form class="add" id="accf"><input id="acct" placeholder="Т-Банк 20 000" autocomplete="off" maxlength="40"><button class="sq" aria-label="Добавить счёт">+</button></form>
+ ${ACC.length>1?'<p class="tag" style="margin-top:8px">Перевод: «перевела 5000 со Сбера на Т-Банк»</p>':''}</section>
+ <section class="card wide"><h2>Последние операции <span class="tag">7 дней</span></h2>${last.length?last.map(op).join(''):'<p class="mute">Пока пусто. Напиши «кофе 350» в поле выше или нажми «Надиктовать».</p>'}</section>
+ <section class="card"><h2>Категории <span class="tag">${MONN[today.getMonth()]}</span></h2>${byC.length?byC.map(([c,i,a])=>{const lim=(S.cbud||{})[i];return `<div class="catr"><span>${c[0]} ${c[1]}</span><b>${rub(a)}${lim?` <span class="tag">из ${rub(lim)}</span>`:''}</b><div class="bar ${lim&&a>lim?'over':''}"><i style="width:${(lim?Math.min(1,a/lim):a/mx)*100}%"></i></div></div>`}).join(''):'<p class="mute">Здесь будет видно, куда уходят деньги.</p>'}
+ <p class="tag">Лимит на категорию: «бюджет на кафе 15 000»</p></section>
+ <section class="card"><h2>Регулярные платежи</h2>${(S.rec||[]).length?(S.rec).map((r,i)=>`<div class="task"><span class="cem">${r.ty==='inc'?(INC[r.c]||INC[5])[0]:CATS[r.c][0]}</span><div class="txt">${esc(r.t)}<div class="tag">каждое ${r.dom}-е число</div></div><b class="${r.ty==='inc'?'pos':''}">${r.ty==='inc'?'+':'−'}${fmtC(r.a,r.cur)}</b><button class="ico" data-recdel="${i}" aria-label="Удалить">×</button></div>`).join(''):'<p class="mute">Аренда, связь, подписки, зарплата — напиши «Аренда 45 000 каждый месяц 1 числа», и я буду записывать сама.</p>'}</section>
+ <section class="card"><h2>Спроси про деньги</h2><div class="chips" style="margin-top:0">${['Проанализируй мои финансы','Какие категории съедают больше всего?','Сравни с прошлым месяцем','Сколько я могу откладывать?','Найди необычные траты'].map(x=>`<button class="chip sm" data-mq="${x}">${x}</button>`).join('')}</div>
+ <button class="mini" id="csv" style="width:100%;margin-top:14px">⬇️ Выгрузить все операции (Excel)</button>
+ <p class="tag" style="margin-top:10px">Курсы валют — ЦБ РФ${S.ratesOn&&S.ratesOn!=='manual'?' на сегодня':''}: $ ${rate('USD').toFixed(1)} · € ${rate('EUR').toFixed(1)}. Свой курс: «курс доллара 95».</p></section>`}
+function moneyInput(v){v=(v||'').trim();if(!v)return;
+ if(isQ(v)&&!/^\S+\s+\d/.test(v)){sheet(answer(v)+'<button class="pill" data-close>Понятно</button>');return}
+ const r=parseMoney(v);if(!r){toast('Не поняла 🤔 Напиши сумму и что это было: «кофе 350»');return}
+ applyMoney(r);haptic('medium');save();render();toast((r.kind==='tx'&&r.x.ty==='inc'?'💛 ':'✓ ')+r.label)}
 document.addEventListener('submit',e=>{const f=e.target;
- if(f.id==='expf'){e.preventDefault();e.stopImmediatePropagation();let t=($('#expt').value||'').trim(),a=parseInt(($('#expa').value||'').replace(/\D/g,''));
-  if(!a){const m=t.match(/^(.*?)\s*(\d[\d\s]*)\s*(?:₽|р\.?|руб\S*)?$/);if(m){t=m[1].trim();a=parseInt(m[2].replace(/\s/g,''))}}
-  if(!a){toast('Укажи сумму');return}t=t||'Без названия';(S.exp=S.exp||[]).push({t:t[0].toUpperCase()+t.slice(1),a,c:expCat(t),day:TK});haptic();save();render();toast(`${CATS[expCat(t)][0]} −${rub(a)} записала`)}
+ if(f.id==='mnf'){e.preventDefault();e.stopImmediatePropagation();moneyInput($('#mnt').value);const i=$('#mnt');if(i)i.focus()}
+ if(f.id==='accf'){e.preventDefault();e.stopImmediatePropagation();const v=($('#acct').value||'').trim();const A=parseAmount(v.toLowerCase());let cur='RUB';for(const k in CUR)if(k!=='RUB'&&CUR[k][1].test(v.toLowerCase())){cur=k;break}
+  let n=v.replace(/\d[\d\s.,]*(?:тыс\S*|к\b)?/i,'');for(const k in CUR)n=n.replace(CUR[k][1],'');n=n.replace(/\s+/g,' ').trim();if(!n){toast('Как назвать счёт?');return}
+  (S.acc=S.acc||[]).push({n:n[0].toUpperCase()+n.slice(1),cur,init:A?A.a:0});save();render()}
  if(f.id==='budf'){e.preventDefault();e.stopImmediatePropagation();const v=parseInt(($('#budv').value||'').replace(/\D/g,''));if(v){S.bud=v;closeSheet();save();render()}}
  if(f.id==='setf'){e.preventDefault();e.stopImmediatePropagation();const k=f.dataset.f,v=parseFloat(($('#setv').value||'0').replace(',','.'));if(v>=0){const before=dayStars(SEL);DAY(SEL)[k]=Math.round(v*10)/10;closeSheet();save();render();starCheck(before)}}
 },true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.mex){const i=$('#mnt');if(i){i.value=d.mex;i.focus()}e.stopImmediatePropagation();return}
+ if(d.mq){sheet(answer(d.mq)+'<button class="pill" data-close>Понятно</button>');e.stopImmediatePropagation();return}
+ if(b.id==='csv'){exportCSV();e.stopImmediatePropagation();return}
  if(d.expdel!==undefined){S.exp.splice(+d.expdel,1);save();render();e.stopImmediatePropagation();return}
+ if(d.recdel!==undefined){S.rec.splice(+d.recdel,1);save();render();e.stopImmediatePropagation();return}
+ if(d.accdel!==undefined){const i=+d.accdel;sheet(`<h2>Удалить «${esc(S.acc[i].n)}»?</h2><p class="mute">Операции останутся, просто без счёта.</p><button class="pill" data-accdel2="${i}">Удалить</button><button class="pill alt" data-close>Оставить</button>`);e.stopImmediatePropagation();return}
+ if(d.accdel2!==undefined){const i=+d.accdel2;S.acc.splice(i,1);TX().forEach(x=>{if(x.acc===i)delete x.acc;else if(x.acc>i)x.acc--;if(x.to===i)delete x.to;else if(x.to>i)x.to--});closeSheet();save();render();e.stopImmediatePropagation();return}
  if(d.bud){sheet(`<h2>Бюджет на месяц</h2><form class="add" id="budf"><input id="budv" inputmode="numeric" value="${S.bud||''}" placeholder="₽"><button class="sq">✓</button></form><button class="pill alt" data-close>Отмена</button>`);e.stopImmediatePropagation();return}
+},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.set){const k=d.set,L={st:['👟 Шаги','шагов',1000],sp:['🏋️ Спорт','минут',5],sl:['🌙 Сон','часов',.5],rd:['📖 Чтение','страниц',1]}[k];
   sheet(`<h2>${L[0]}</h2><p class="mute">Сколько ${L[1]} ${SEL===TK?'сегодня':'в этот день'}? Введи точное число.</p><form class="add" id="setf" data-f="${k}"><input id="setv" type="number" inputmode="decimal" step="${L[2]<1?'0.5':'1'}" min="0" value="${DAY(SEL)[k]||''}" placeholder="0" style="font-size:22px"><button class="sq" aria-label="Сохранить">✓</button></form><button class="pill alt" data-close>Отмена</button>`);setTimeout(()=>$('#setv')&&$('#setv').focus(),80);e.stopImmediatePropagation();return}
  if(d.th){setTheme(d.th);render();e.stopImmediatePropagation();return}
@@ -921,7 +1057,7 @@ $('#date').textContent=today.toLocaleDateString('ru-RU',{weekday:'long',day:'num
 
 async function load(){
  if(DEMO){S=demoSeed();document.body.insertAdjacentHTML('afterbegin','<div class="demo">Это пример: Япония, траты, дела — выдуманные, чтобы показать, как всё работает. У покупателя планер открывается пустым и заполняется своим</div>');render();return}
- try{const r=await api('GET','/api/state');S={...empty(),...r.state};ACC=r.access;BOT=r.bot;LETTER_DATE=r.letterDate||LETTER_DATE;
+ try{const r=await api('GET','/api/state');S={...empty(),...r.state};ACC=r.access;BOT=r.bot;loadRates();LETTER_DATE=r.letterDate||LETTER_DATE;
   if(!S.goals.length&&!S.tasks.length&&!location.hash)tab='goals';render()}
  catch(e){$('#view').innerHTML='<div class="loading">Не получилось загрузить планер. Закрой и открой ещё раз.</div>'}
 }
