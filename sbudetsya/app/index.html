@@ -226,7 +226,7 @@ nav button[aria-current=true] svg{filter:drop-shadow(0 0 8px rgba(242,196,109,.8
 .tli.past .tm{color:var(--mute)}
 .light{margin-top:12px;width:100%;border:1px dashed rgba(143,125,255,.6);background:rgba(143,125,255,.1);color:#d9d3ff;border-radius:16px;min-height:46px;font-weight:700}
 input[type=time]{color-scheme:dark}
-@media(min-width:900px){.wgts{grid-template-columns:repeat(4,minmax(0,1fr))}.wg.water{grid-column:1/3}.wg.mood{grid-column:3/5}}
+
 /* компьютер */
 @media(min-width:900px){
  .app{max-width:none;margin:0 0 0 250px;padding:0 40px 60px}
@@ -302,6 +302,15 @@ body:is([data-th=pine],[data-th=lilac]) .hero .cd{background:rgba(255,255,255,.1
 body.winter section.card{position:relative}
 body.winter section.card:not(.wish)::before{content:'';position:absolute;left:14px;right:14px;top:-7px;height:16px;pointer-events:none;border-radius:12px 12px 8px 8px;background:radial-gradient(14px 10px at 12% 70%,#fff 98%,transparent),radial-gradient(22px 12px at 30% 60%,#fff 98%,transparent),radial-gradient(16px 9px at 52% 75%,#fff 98%,transparent),radial-gradient(26px 13px at 74% 60%,#fff 98%,transparent),radial-gradient(14px 9px at 92% 75%,#fff 98%,transparent),linear-gradient(#fff,#eef4ff);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 8px;background-repeat:no-repeat;background-position:0 0,0 0,0 0,0 0,0 0,0 8px;filter:drop-shadow(0 2px 3px rgba(0,0,40,.25));opacity:.95}
 body.winter section.card:not(:first-child){margin-top:24px}
+.wbig{display:flex;gap:16px;align-items:center;width:100%}.bigg{background:none;border:0;padding:0;flex:0 0 42%;max-width:190px;cursor:pointer}.gsvg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 24px rgba(60,170,255,.35))}
+.wnum{flex:1;text-align:left;display:flex;flex-direction:column;gap:6px}.wnum>b{font:700 54px/1 Unbounded;background:linear-gradient(180deg,#fff,#9fe8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.wnum>span{color:var(--mute);font-size:14px}
+.wbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.wbtns .mini{flex:1 1 auto;min-height:40px}.wbtns .mini:last-child{flex:0 0 44px}
+.wv1{animation:wv 3.2s linear infinite}.wv2{animation:wv 2.2s linear infinite reverse}@keyframes wv{to{transform:translateX(100px)}}
+.bb{fill:rgba(255,255,255,.75);animation:bub 3s ease-in infinite}@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-160px);opacity:0}}
+.wg.water .glasses{opacity:.85}
+@media(min-width:900px){.wgts{grid-template-columns:repeat(4,minmax(0,1fr))}.wg.water{grid-column:1/3;grid-row:1/3}.wg.mood{grid-column:1/-1}.bigg{max-width:230px}}
+@media(min-width:900px){.rw{width:124px;height:124px}.rw .rv b{font-size:24px}}
+@media(min-width:1400px){.app{padding:0 48px 60px}.hero,main{max-width:1560px}main.cols{columns:3}.map{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -595,12 +604,30 @@ function dayStars(k){const d=(S.days||{})[k]||{};let n=0;if(d.w>=DG.w)n++;if(d.s
  n+=S.tasks.filter(t=>t.done&&t.main&&(t.doneOn||t.day)===k).length;n+=S.habits.filter(h=>h.d[k]).length;return n}
 const ring=(p,col,inner)=>{const r=30,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" stroke="rgba(255,255,255,.08)"/><circle cx="38" cy="38" r="${r}" stroke="${col}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}" style="filter:drop-shadow(0 0 6px ${col})"/></svg><div class="rv">${inner}</div>`};
 const glass=(on,i)=>`<button class="gl ${on?'on':''}" data-w="${i}" aria-label="Стакан ${i+1}"><svg viewBox="0 0 24 30"><path d="M3 3h18l-2.2 23a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="rgba(255,255,255,.06)" stroke="rgba(160,220,255,.55)" stroke-width="1.4"/>${on?'<path class="wt" d="M4.6 11h14.8l-1.6 15a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z" fill="url(#wg)"/>':''}</svg></button>`;
+let lastLv=null;
+function bigGlass(lv){lv=Math.max(0,Math.min(1,lv));const from=lastLv==null?lv:lastLv;lastLv=lv;const top=34,bot=238,H=bot-top,y=v=>top+H*(1-v)-(v>=1?6:0);
+ setTimeout(()=>{const g=document.getElementById('wlv');if(g)g.style.transform=`translateY(${y(lv)}px)`},30);
+ const wave=(amp,off)=>`M${-200+off} 0 `+Array.from({length:8},(_,i)=>`q 25 ${i%2?amp:-amp} 50 0`).join(' ')+` V 260 H ${-200+off} Z`;
+ return `<svg viewBox="0 0 200 260" class="gsvg" aria-hidden="true"><defs><clipPath id="gclip"><path d="M30 30 L170 30 L154 236 Q152 250 138 250 L62 250 Q48 250 46 236 Z"/></clipPath>
+ <linearGradient id="wq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8f0ff"/><stop offset=".5" stop-color="#5cc6ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient>
+ <linearGradient id="gl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
+ <path d="M30 30 L170 30 L154 236 Q152 250 138 250 L62 250 Q48 250 46 236 Z" fill="rgba(255,255,255,.08)"/>
+ <g clip-path="url(#gclip)"><g id="wlv" style="transform:translateY(${y(from)}px);transition:transform 1s cubic-bezier(.3,1.3,.5,1)">
+ <path class="wv1" d="${wave(7,0)}" fill="url(#wq)" opacity=".55"/><path class="wv2" d="${wave(9,25)}" fill="url(#wq)"/>
+ ${lv>0?Array.from({length:9},(_,i)=>`<circle class="bb" cx="${55+i*11+(i%3)*4}" cy="${200}" r="${1.5+(i%3)}" style="animation-delay:${i*.45}s;animation-duration:${2.6+(i%4)*.5}s"/>`).join(''):''}</g></g>
+ <path d="M30 30 L170 30 L154 236 Q152 250 138 250 L62 250 Q48 250 46 236 Z" fill="url(#gl2)" stroke="rgba(220,245,255,.75)" stroke-width="3"/>
+ <path d="M44 46 L56 220" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="30" rx="70" ry="5" fill="none" stroke="rgba(220,245,255,.6)" stroke-width="2"/>
+ ${[.25,.5,.75].map(v=>`<path d="M${152-v*8} ${top+H*(1-v)} h-10" stroke="rgba(255,255,255,.5)" stroke-width="2"/>`).join('')}</svg>`}
 function widgets(){const d=DAY(SEL),ro=SEL!==TK&&SEL>TK;
  const fmt=n=>n.toLocaleString('ru-RU');
  return `<section class="card wide"><h2>Мой день <span class="tag">${SEL===TK?'нажимай — всё считается само':'можно заполнить задним числом'}</span></h2>
  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe8ff"/><stop offset="1" stop-color="#4fb3ff"/></linearGradient></defs></svg>
  <div class="wgts">
-  <div class="wg water"><div class="wh"><b>💧 Вода</b><span>${(d.w*.25).toLocaleString('ru-RU')} из ${DG.w*.25} л</span></div><div class="glasses">${Array.from({length:DG.w},(_,i)=>glass(i<d.w,i)).join('')}</div><small class="tag">${d.w>=DG.w?'✦ Звезда за воду уже горит':`Ещё ${DG.w-d.w} — и зажжётся звезда ✦`}</small></div>
+  <div class="wg water"><div class="wh"><b>💧 Вода</b><span>${(d.w*.25).toLocaleString('ru-RU')} из ${DG.w*.25} л</span></div>
+   <div class="wbig"><button class="bigg" data-wadd="1" aria-label="Выпить стакан">${bigGlass(d.w/DG.w)}</button>
+   <div class="wnum"><b>${d.w}</b><span>из ${DG.w} стаканов</span><div class="wbtns"><button class="mini" data-wadd="1">+ стакан</button><button class="mini" data-wadd="2">+ бутылка 0,5</button><button class="mini" data-wadd="-1" aria-label="Убрать стакан">−</button></div>
+   <small class="tag">${d.w>=DG.w?'✦ Звезда за воду уже горит':`Ещё ${DG.w-d.w} — и зажжётся звезда ✦`}</small></div></div>
+   <div class="glasses">${Array.from({length:DG.w},(_,i)=>glass(i<d.w,i)).join('')}</div></div>
   <div class="wg"><div class="wh"><b>👟 Шаги</b></div><button class="rw" data-set="st" aria-label="Ввести вручную">${ring(d.st/DG.st,'#72e4c6',`<b>${fmt(d.st)}</b><small>из ${fmt(DG.st)}</small>`)}</button><div class="wb"><button class="mini" data-ad="st:-1000">−</button><button class="mini" data-ad="st:1000">+1 000</button></div></div>
   <div class="wg"><div class="wh"><b>🏋️ Спорт</b></div><button class="rw" data-set="sp" aria-label="Ввести вручную">${ring(d.sp/DG.sp,'#ff8fc7',`<b>${d.sp}</b><small>минут</small>`)}</button><div class="wb"><button class="mini" data-ad="sp:-15">−</button><button class="mini" data-ad="sp:15">+15 мин</button></div></div>
   <div class="wg"><div class="wh"><b>🌙 Сон</b></div><button class="rw" data-set="sl" aria-label="Ввести вручную">${ring(d.sl/DG.sl,'#8f7dff',`<b>${String(d.sl).replace('.',',')}</b><small>часов</small>`)}</button><div class="wb"><button class="mini" data-ad="sl:-0.5">−</button><button class="mini" data-ad="sl:0.5">+½ часа</button></div></div>
@@ -634,6 +661,7 @@ function adjust(f,v){const d=DAY(SEL);const before=dayStars(SEL);d[f]=Math.max(0
 function starCheck(before){const a=dayStars(SEL);if(a>before){haptic('heavy');salute();toast(`✦ Зажглась звезда! Сегодня их уже ${a}`)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.w!==undefined){const D=DAY(SEL),i=+d.w,before=dayStars(SEL);D.w=D.w===i+1?i:i+1;haptic();if(D.w>i)blub();save();render();if(D.w>i)bubbles(document.querySelector(`[data-w="${i}"]`));if(D.w>i)burst(document.querySelector(`[data-w="${i}"]`));starCheck(before);e.stopImmediatePropagation();return}
+ if(d.wadd){const D=DAY(SEL),before=dayStars(SEL),n=+d.wadd;D.w=Math.max(0,Math.min(20,(D.w||0)+n));haptic(n>0?'medium':'light');if(n>0)blub();save();render();if(n>0)bubbles(document.querySelector('.bigg'));starCheck(before);e.stopImmediatePropagation();return}
  if(d.ad){const[f,v]=d.ad.split(':');adjust(f,+v);e.stopImmediatePropagation();return}
  if(d.mood){const D=DAY(SEL);D.md=D.md===+d.mood?0:+d.mood;haptic();save();render();if(D.md)burst(document.querySelector(`[data-mood="${D.md}"]`));e.stopImmediatePropagation();return}
  if(d.sel){SEL=d.sel;render();e.stopImmediatePropagation();return}
