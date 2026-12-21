@@ -293,6 +293,15 @@ body:is([data-th=aurora],[data-th=mulled]) :is(.wg,.stat,.md,.pl,.wd,.ch21 span)
 body:is([data-th=aurora],[data-th=mulled]) section.card{box-shadow:0 20px 50px -30px rgba(20,0,60,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 body:is([data-th=aurora],[data-th=mulled]) .hero .cd{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
 .chip.sm{font-size:13px;min-height:34px;padding:6px 12px;font-weight:600}b.pos{color:var(--mint)}b.negb{color:#ff9eb5}.bar.over i{background:linear-gradient(90deg,#ff9eb5,#ff7f9e)}
+body[data-th=pine]{--card:rgba(255,255,255,.11);--line:rgba(255,255,255,.2);--glass:rgba(255,255,255,.12);--mute:#d6f3e6;background:#0b4a33}body[data-th=pine]::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(70% 50% at 90% 0%,rgba(255,220,140,.35),transparent 60%),radial-gradient(60% 50% at 0% 70%,rgba(255,90,90,.18),transparent 65%),linear-gradient(170deg,#04261a 0%,#0b4f35 40%,#127a55 75%,#1aa57c 100%)}
+body[data-th=lilac]{--card:rgba(255,255,255,.13);--line:rgba(255,255,255,.22);--glass:rgba(255,255,255,.14);--mute:#f3e3ff;background:#5a2a9a}body[data-th=lilac]::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(70% 50% at 90% 0%,rgba(255,230,200,.4),transparent 60%),radial-gradient(60% 50% at 0% 70%,rgba(140,200,255,.3),transparent 65%),linear-gradient(170deg,#2f1466 0%,#6a33b8 38%,#a560d8 72%,#e8a0cf 100%)}
+body[data-th=pine] nav .in{background:rgba(6,50,34,.6)}body[data-th=lilac] nav .in{background:rgba(70,30,130,.55)}
+body:is([data-th=pine],[data-th=lilac]) .hero{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.14));border-color:rgba(255,255,255,.25)}
+body:is([data-th=pine],[data-th=lilac]) :is(.wg,.stat,.md,.pl,.wd,.ch21 span){background:rgba(255,255,255,.1)}
+body:is([data-th=pine],[data-th=lilac]) .hero .cd{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+body.winter section.card{position:relative}
+body.winter section.card:not(.wish)::before{content:'';position:absolute;left:14px;right:14px;top:-7px;height:16px;pointer-events:none;border-radius:12px 12px 8px 8px;background:radial-gradient(14px 10px at 12% 70%,#fff 98%,transparent),radial-gradient(22px 12px at 30% 60%,#fff 98%,transparent),radial-gradient(16px 9px at 52% 75%,#fff 98%,transparent),radial-gradient(26px 13px at 74% 60%,#fff 98%,transparent),radial-gradient(14px 9px at 92% 75%,#fff 98%,transparent),linear-gradient(#fff,#eef4ff);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 8px;background-repeat:no-repeat;background-position:0 0,0 0,0 0,0 0,0 0,0 8px;filter:drop-shadow(0 2px 3px rgba(0,0,40,.25));opacity:.95}
+body.winter section.card:not(:first-child){margin-top:24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -542,6 +551,7 @@ document.addEventListener('input',e=>{if(e.target.id==='voTa')vo.target=.85});
 
 /* === сезоны: снег → лепестки → светлячки → листья === */
 const SEASON=(new URLSearchParams(location.search).get('season'))||['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][today.getMonth()];
+document.body.classList.add(SEASON);
 /* === звёздное небо на фоне === */
 (function(){const c=$('#stars');if(!c)return;const x=c.getContext('2d');let W,H,st=[],sh=null;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function size(){const d=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*d;H=c.height=innerHeight*d;st=[];const n=Math.round(innerWidth*innerHeight/5200);
@@ -803,7 +813,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.th){setTheme(d.th);render();e.stopImmediatePropagation();return}
 },true);
 /* === темы === */
-const THEMES=[['aurora','Северное сияние','linear-gradient(135deg,#4a2fe0,#2f6bff 55%,#12c2c9)'],['mulled','Глинтвейн','linear-gradient(135deg,#7a1240,#c8343f 55%,#f0a13a)'],['night','Звёздная ночь','linear-gradient(135deg,#0a0f24,#1d2a63)']];
+const THEMES=[['aurora','Северное сияние','linear-gradient(135deg,#4a2fe0,#2f6bff 55%,#12c2c9)'],['mulled','Глинтвейн','linear-gradient(135deg,#7a1240,#c8343f 55%,#f0a13a)'],['pine','Ёлка','linear-gradient(135deg,#06301f,#0f6b46 55%,#1fae84)'],['lilac','Сирень','linear-gradient(135deg,#3f1d78,#8e4fd0 55%,#e59ad0)'],['night','Звёздная ночь','linear-gradient(135deg,#0a0f24,#1d2a63)']];
 function setTheme(t){document.body.dataset.th=t;try{localStorage.setItem('sb_th',t)}catch(e){}}
 setTheme((()=>{try{return localStorage.getItem('sb_th')}catch(e){}})()||'aurora');
 function themeCard(){const cur=document.body.dataset.th;return `<section class="card"><h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div></section>`}
