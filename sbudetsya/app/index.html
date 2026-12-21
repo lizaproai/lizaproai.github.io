@@ -370,7 +370,7 @@ body.winter section.card:not(:first-child){margin-top:24px}
 <script>
 {
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
-const DEMO=!TG;
+const DEMO=!TG;const LOCAL=DEMO&&/[?&]my=1/.test(location.search);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
@@ -424,6 +424,7 @@ let S=empty(),ACC={ok:true},BOT='',LETTER_DATE='2027-12-31';
 const api=(method,url,body)=>fetch(url,{method,headers:{'Content-Type':'application/json','X-Init-Data':TG.initData},body:body?JSON.stringify(body):undefined}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 let saveT;
 function save(){
+ if(LOCAL){try{localStorage.setItem('sb_state',JSON.stringify(S))}catch(e){toast('Не получилось сохранить')}return}
  if(DEMO)return;
  clearTimeout(saveT);saveT=setTimeout(()=>api('PUT','/api/state',{state:S,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}).catch(()=>toast('Нет связи — сохраню позже')),500);
 }
@@ -820,7 +821,7 @@ function analysis(){const mk=monKey,pk=prevMk(mk),e=sumE(x=>inMonth(x,mk)),ep=su
  return `<h2>Разбор месяца</h2>${pts.map(p=>`<p style="margin:0 0 12px">✦ ${p}</p>`).join('')}<p class="tag">Я не финансовый советник — просто считаю то, что ты записываешь.</p>`}
 function exportCSV(){const rows=[['Дата','Тип','Описание','Категория','Сумма','Валюта','В рублях','Счёт']].concat(TX().map(x=>[x.day,x.ty==='inc'?'Доход':x.ty==='tr'?'Перевод':'Расход',x.t,x.ty==='inc'?INC[x.c]&&INC[x.c][1]:x.ty==='tr'?'':CATS[x.c]&&CATS[x.c][1],x.a,x.cur||'RUB',Math.round(rubOf(x)),x.acc!=null&&S.acc&&S.acc[x.acc]?S.acc[x.acc].n:'']));
  const csv='\ufeff'+rows.map(r=>r.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(';')).join('\n');
- if(DEMO){toast('В демо выгрузка не работает');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sbudetsya-dengi.csv';a.click()}
+ if(DEMO&&!LOCAL){toast('В демо выгрузка не работает');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sbudetsya-dengi.csv';a.click()}
 let moneyView='day';
 function money(){recApply();const E=TX(),tdy=E.filter(x=>x.day===TK&&isExp(x)),mon=E.filter(x=>isExp(x)&&inMonth(x,monKey));
  const sT=tdy.reduce((a,x)=>a+rubOf(x),0),sM=mon.reduce((a,x)=>a+rubOf(x),0),sBefore=sM-sT,iM=sumI(x=>inMonth(x,monKey));
@@ -880,7 +881,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 const THEMES=[['aurora','Северное сияние','linear-gradient(135deg,#4a2fe0,#2f6bff 55%,#12c2c9)'],['mulled','Глинтвейн','linear-gradient(135deg,#7a1240,#c8343f 55%,#f0a13a)'],['pine','Ёлка','linear-gradient(135deg,#06301f,#0f6b46 55%,#1fae84)'],['lilac','Сирень','linear-gradient(135deg,#3f1d78,#8e4fd0 55%,#e59ad0)'],['night','Звёздная ночь','linear-gradient(135deg,#0a0f24,#1d2a63)']];
 function setTheme(t){document.body.dataset.th=t;try{localStorage.setItem('sb_th',t)}catch(e){}}
 setTheme((()=>{try{return localStorage.getItem('sb_th')}catch(e){}})()||'aurora');
-function themeCard(){const cur=document.body.dataset.th;return `<section class="card"><h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div><h2 style="margin-top:18px">Разделы</h2><button class="mini" data-nocyc="${S.noCyc?0:1}" style="width:100%">🌸 Женский цикл: ${S.noCyc?'скрыт — показать':'показан — скрыть'}</button></section>`}
+function themeCard(){const cur=document.body.dataset.th;return `<section class="card"><h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div><h2 style="margin-top:18px">Разделы</h2><button class="mini" data-nocyc="${S.noCyc?0:1}" style="width:100%">🌸 Женский цикл: ${S.noCyc?'скрыт — показать':'показан — скрыть'}</button>${LOCAL?`<h2 style="margin-top:18px">Резервная копия</h2><p class="mute" style="font-size:13px">Данные хранятся на этом телефоне. Раз в пару недель сохраняй копию — на случай, если почистишь браузер.</p><div class="row" style="gap:8px"><button class="mini" data-bk="save" style="flex:1">💾 Сохранить копию</button><button class="mini" data-bk="load" style="flex:1">📂 Восстановить</button></div><input type="file" id="bkf" accept=".json,application/json" hidden>`:''}</section>`}
 /* === магия: бульк, салют === */
 let AC;function blub(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[0,.07].forEach((dl,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';const f0=260+Math.random()*80+i*120;o.frequency.setValueAtTime(f0,t+dl);o.frequency.exponentialRampToValueAtTime(f0*3.2,t+dl+.09);g.gain.setValueAtTime(.0001,t+dl);g.gain.exponentialRampToValueAtTime(.22,t+dl+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dl+.13);o.connect(g).connect(AC.destination);o.start(t+dl);o.stop(t+dl+.15)})}catch(e){}}
 function bubbles(el){if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect();for(let i=0;i<7;i++){const b=document.createElement('i');b.className='bub';const s=3+Math.random()*5;b.style.cssText=`left:${r.left+r.width*(.25+Math.random()*.5)}px;top:${r.bottom-8}px;width:${s}px;height:${s}px`;document.body.appendChild(b);
@@ -976,7 +977,7 @@ function wizard(){const st=W6.s,d=W6.d,ex=EX6[d.sp]||EX6['Здоровье'];con
  if(st===4)b=`<h2>Шаг 5 из 5 · Письмо себе</h2><p>Напиши пару слов себе, которая через полгода дойдёт до Точки Б. Письмо откроется в день 182.</p><textarea data-w6f="l" rows="4" placeholder="Привет, это я из декабря. Я знаю, что ты справилась…">${esc(d.l||'')}</textarea><div class="m6ab" style="margin-top:14px"><div><small>ТОЧКА А</small><p>${esc(d.a)}</p></div><i>→</i><div class="b"><small>ТОЧКА Б</small><p>${esc(d.b)}</p></div></div><p><b>Каждую неделю:</b> ${esc(d.act)}</p>`;
  return `<section class="card wz">${dots}${b}${nav()}</section>`}
 function w6check(){const e=$('#w6chk');if(!e||!W6)return;const v=W6.d.b||'';e.className='w6chk '+(v.length<4?'':/\d/.test(v)?'ok':'no');e.textContent=v.length<4?'':/\d/.test(v)?'✓ Измеримо — в день 182 ты точно поймёшь, дошла ли':'Добавь цифру: сколько, к какой сумме, сколько раз'}
-function vSix(){const M=S.m6;let h=`<button class="mini m6back" data-tab="goals">← К целям</button><section class="card m6hero wide">${moon(M?m6Info().d/182:.5,110)}<div><h2>${M?'Моя Точка Б':'Точка Б'}</h2><p>${M?`${esc(M.sp)} · ${m6Info().d>=182?'финиш!':'день '+(m6Info().d+1)+' из 182'}`:'Полгода на одну большую перемену. Прочитай, как это работает, и начни свой путь — по шагам, я подскажу.'}</p>${M||W6?'':'<button class="pill" data-m6="go">Начать свои 6 месяцев</button>'}</div></section>`;
+function vSix(){const M=S.m6;let h=`<button class="mini m6back" data-tab="goals">← К целям</button><section class="card m6hero wide">${moon(M?m6Info().d/182:.5,110)}<div><h2>${M?'Моя Точка Б':'Точка Б'}</h2><p>${M?`${esc(M.sp)} · ${m6Info().d>=182?'финиш!':'день '+(m6Info().d+1)+' из 182'}`:'Полгода на одну большую перемену. Прочитай, как это работает, и начни свой путь — по шагам, я подскажу.'}</p>${M||W6?'':'<button class="pill" data-m6="go">Начать путь</button>'}</div></section>`;
  if(W6)return h+wizard();
  if(!M)return h+theory()+`<section class="card m6cta"><h2>Готова?</h2><p class="mute">5 коротких шагов: сфера, Точка А, Точка Б, действие недели и письмо себе. Займёт 5 минут.</p><button class="pill" data-m6="go" style="width:100%">🌗 Начать путь к Точке Б</button></section>`;
  const I=m6Info(),mo=MON6[I.m];
@@ -1010,6 +1011,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(v==='next'){const need=[null,'a','b','act'][W6.s];if(need&&!(D[need]||'').trim()){toast('Заполни, пожалуйста, или нажми «Взять пример»');e.stopImmediatePropagation();return}W6.s++}
   else if(v==='start'){S.m6={sp:D.sp,a:D.a.trim(),b:D.b.trim(),act:D.act.trim(),l:(D.l||'').trim(),st:TK,wk:{},ans:{}};W6=null;save();render(true);scrollTo(0,0);celebrate('🌗','Путь к Точке Б начался','Через полгода ты будешь в Точке Б. Каждое утро — один маленький шаг.');e.stopImmediatePropagation();return}
   haptic();render();setTimeout(w6check,0);if(!v.startsWith('tpl'))scrollTo(0,0);e.stopImmediatePropagation();return}
+ if(d.bk==='save'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='sbudetsya-'+TK+'.json';a.click();toast('Копия сохранена');e.stopImmediatePropagation();return}
+ if(d.bk==='load'){$('#bkf').click();e.stopImmediatePropagation();return}
  if(d.nocyc!==undefined){S.noCyc=d.nocyc==='1';save();render();toast(S.noCyc?'Женский цикл скрыт. Вернуть можно внизу, в «Разделах»':'Женский цикл снова показан');e.stopImmediatePropagation();return}
  if(d.m6==='th'){TH6=!TH6;render();e.stopImmediatePropagation();return}
  if(d.m6==='go'){W6={s:0,d:{sp:'Здоровье'}};tab='six';history.replaceState(null,'','#six');render(true);scrollTo(0,0);e.stopImmediatePropagation();return}
@@ -1130,6 +1133,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.wgoal){tab='goals';history.replaceState(null,'','#goals');render();scrollTo(0,0);galCat=({'Семья и друзья':'Отношения','Отдых':'Впечатления'})[d.wgoal]||(d.wgoal in SPH?d.wgoal:'Все');gallerySheet();e.stopImmediatePropagation();return}
  if(d.coach!==undefined){const g=S.goals[+d.coach],s=g.steps.find(s=>!s[1]);S.tasks.push({id:S.nid++,t:s[0],main:true,day:TK,done:false});save();render();toast('Добавила в дела на сегодня ☀');e.stopImmediatePropagation();return}
 },true);
+document.addEventListener('change',e=>{if(e.target.id!=='bkf')return;const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!confirm('Заменить текущие данные копией из файла?'))return;S={...empty(),...o};save();render();toast('Восстановлено ✨')}).catch(()=>toast('Это не файл копии планера'))});
 document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.w6f;if(f&&W6){W6.d[f]=e.target.value;if(f==='b')w6check()}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('m6det')){const t=$('.m6th');if(t)t.hidden=!e.target.open}},true);
 document.addEventListener('click',e=>{const c=e.target.closest('.m6cov');if(c&&!e.target.closest('button')){tab='six';history.replaceState(null,'','#six');render();scrollTo(0,0)}});
@@ -1235,6 +1239,8 @@ addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(VIEWS[x]){t
 $('#date').textContent=today.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 
 async function load(){
+ if(LOCAL){let st={};try{st=JSON.parse(localStorage.getItem('sb_state')||'{}')}catch(e){}S={...empty(),...st};try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}loadRates();
+  if(!S.goals.length&&!S.tasks.length&&!location.hash)tab='goals';render();if(!localStorage.getItem('sb_hi')){localStorage.setItem('sb_hi','1');setTimeout(()=>toast('Это твой планер — всё сохраняется на этом телефоне'),600)}return}
  if(DEMO){S=demoSeed();document.body.insertAdjacentHTML('afterbegin','<div class="demo">Это пример: Япония, траты, дела — выдуманные, чтобы показать, как всё работает. У покупателя планер открывается пустым и заполняется своим</div>');render();return}
  try{const r=await api('GET','/api/state');S={...empty(),...r.state};ACC=r.access;BOT=r.bot;loadRates();LETTER_DATE=r.letterDate||LETTER_DATE;
   if(!S.goals.length&&!S.tasks.length&&!location.hash)tab='goals';render()}
