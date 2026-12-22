@@ -375,7 +375,7 @@ body.winter section.card:not(:first-child){margin-top:24px}
     <button id="fsb" title="Открыть на весь экран" aria-label="На весь экран">⛶</button><div class="date" id="date"></div>
     <h1 id="title">Сбудется</h1>
     <p id="sub">Твой планер на 2027 год</p>
-    <div class="cd" id="cd"></div>
+    <div class="cd" id="cd"></div> <button class="cd" id="thb" style="cursor:pointer;font:inherit;font-size:13px">🎨 Цвет</button>
   </header>
   <main id="view"><div class="loading">Загружаю твой планер…</div></main>
 </div>
@@ -993,7 +993,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.set){const k=d.set,L={st:['👟 Шаги','шагов',1000],sp:['🏋️ Спорт','минут',5],sl:['🌙 Сон','часов',.5],rd:['📖 Чтение','страниц',1]}[k];
   sheet(`<h2>${L[0]}</h2><p class="mute">Сколько ${L[1]} ${SEL===TK?'сегодня':'в этот день'}? Введи точное число.</p><form class="add" id="setf" data-f="${k}"><input id="setv" type="number" inputmode="decimal" step="${L[2]<1?'0.5':'1'}" min="0" value="${DAY(SEL)[k]||''}" placeholder="0" style="font-size:22px"><button class="sq" aria-label="Сохранить">✓</button></form><button class="pill alt" data-close>Отмена</button>`);setTimeout(()=>$('#setv')&&$('#setv').focus(),80);e.stopImmediatePropagation();return}
- if(d.th){setTheme(d.th);render();e.stopImmediatePropagation();return}
+ if(b.id==='thb'){const cur=document.body.dataset.th;sheet(`<h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div><button class="pill" data-close style="margin-top:14px">Готово</button>`);return}
+ if(d.th){setTheme(d.th);if($('#modal').classList.contains('on'))$('#sheet').querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===d.th));render();e.stopImmediatePropagation();return}
 },true);
 /* === темы === */
 const THEMES=[['aurora','Северное сияние','linear-gradient(135deg,#4a2fe0,#2f6bff 55%,#12c2c9)'],['mulled','Глинтвейн','linear-gradient(135deg,#7a1240,#c8343f 55%,#f0a13a)'],['pine','Ёлка','linear-gradient(135deg,#06301f,#0f6b46 55%,#1fae84)'],['lilac','Сирень','linear-gradient(135deg,#3f1d78,#8e4fd0 55%,#e59ad0)'],['night','Звёздная ночь','linear-gradient(135deg,#0a0f24,#1d2a63)']];
