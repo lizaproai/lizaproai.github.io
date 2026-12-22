@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://lizaproai.github.io/sbudetsya/img/app/today.jpg">
 <meta name="theme-color" content="#1b1650">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f6f3ff;--mute:rgba(236,232,255,.72);--gold:#f6d48a;--gold2:#e9b45c;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -105,7 +105,14 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
  section{padding:50px 0}
 }
 @media(max-width:480px){.why{grid-template-columns:1fr}.btn{width:100%}}
-</style>
+.acc{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold);font-size:1.18em;letter-spacing:0;line-height:1}
+.hl{font-style:italic;color:var(--gold);font-weight:700}
+.wq{margin:26px 0;padding:34px 34px 28px;border-radius:28px;background:#fff;color:#1d1856;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.15;box-shadow:0 20px 60px rgba(5,5,40,.35);position:relative}
+.wq::before{content:"“";position:absolute;top:-34px;left:22px;font-size:110px;color:var(--gold2);line-height:1}
+.wq small{display:block;margin-top:14px;font-family:Manrope,sans-serif;font-style:normal;font-weight:600;font-size:14px;color:#6b6796}
+.white{background:#fff;color:#1d1856;border-radius:36px;padding:60px 40px;text-align:center}
+.white .acc{color:#b07a1e}
+.story .me{display:block;width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:30px;margin-top:26px;box-shadow:0 24px 60px rgba(5,5,40,.5)}</style>
 </head>
 <body>
 <div class="wrap">
@@ -114,7 +121,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 <div class="hero">
  <div>
   <span class="eyebrow">✦ на телефоне и компьютере · ничего не скачивать</span>
-  <h1>Из хаоса выходят не рывком. <span class="gold">А маленькими шагами.</span></h1>
+  <h1>Из хаоса выходят не рывком. <em class="acc">а маленькими шагами.</em></h1>
   <p class="lead">Дела, деньги, цели, привычки и личные мысли — в одном месте. Планер, который я сделала для себя, когда собирала свою жизнь заново.</p>
   <div class="cta"><a class="btn main" href="https://ig.me/m/petrova.liza.ai" target="_blank" rel="noopener">Хочу такой планер</a><a class="btn alt" href="app/" target="_blank" rel="noopener">Посмотреть изнутри →</a></div>
   <p class="note">Демо открывается сразу, без регистрации</p>
@@ -124,7 +131,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 </div>
 
 <section><div class="wrap">
- <h2>Если сейчас так —<br>ты не одна</h2>
+ <h2>Если сейчас так —<br>ты <em class="acc">не одна</em></h2>
  <div class="pains">
   <div class="pain"><b>Просыпаешься уже уставшей</b><span>День ещё не начался, а в голове — список того, что ты не успела вчера.</span></div>
   <div class="pain"><b>Деньги приходят и исчезают</b><span>Куда — непонятно. На важное опять не хватает, а долги никуда не деваются.</span></div>
@@ -133,29 +140,31 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
   <div class="pain"><b>Жизнь проходит мимо</b><span>Ты всё время тушишь пожары, а до своего, важного, руки не доходят.</span></div>
   <div class="pain"><b>Непонятно, за что хвататься</b><span>Всего так много, что не получается начать ни с чего.</span></div>
  </div>
- <p class="punch">Я знаю это состояние изнутри. <span class="gold">И знаю, как из него выйти.</span></p>
+ <p class="punch">Я знаю это состояние изнутри. <em class="acc">И знаю, как из него выйти.</em></p>
 </div></section>
 
+<section><div class="wrap"><div class="white"><p style="font-family:Unbounded;font-weight:700;font-size:clamp(22px,3vw,34px);line-height:1.3">Не нужно менять всю жизнь сразу.<br><em class="acc">Достаточно одного шага сегодня.</em></p></div></div></section>
+
 <section><div class="wrap story">
- <p class="big">Привет, я Лиза ✦<br><span class="mute" style="font-size:.6em;font-family:Manrope;font-weight:600;display:block;margin-top:14px">Расскажу, откуда взялся этот планер</span></p>
+ <p class="big">Привет, я Лиза ✦<br><span class="mute" style="font-size:.6em;font-family:Manrope;font-weight:600;display:block;margin-top:14px">Расскажу, откуда взялся этот планер</span><img class="me" src="img/liza.jpg" alt="Лиза" onerror="this.remove()"></p>
  <div class="txt">
   <p>Сейчас моя жизнь налажена: я путешествую, и в ней наконец спокойно. Но совсем недавно всё было иначе.</p>
   <p>Я была по уши в долгах. По уши в депрессии. И не понимала, за что вообще ухватиться.</p>
   <p>Тогда психолог сказал мне фразу, которую я запомнила навсегда:</p>
-  <p class="q">«Из хаоса выходят через структуру»</p>
-  <p>Не через мотивацию. Не через «возьми себя в руки». А через маленькие шаги — каждый день, понемногу.</p>
+  <blockquote class="wq">«Из хаоса выходят через структуру»<small>— психолог, тот самый разговор</small></blockquote>
+  <p>Не через мотивацию. Не через «возьми себя в руки». А через <em class="hl">маленькие шаги — каждый день, понемногу.</em></p>
   <p>Я начала с обычного листочка. Записывала дела, траты, сколько спала, что ела. Потом были заметки, таблицы, приложения.</p>
   <p>И жизнь потихоньку начала меняться:</p>
   <div class="steps"><span>закрыла долги</span><span>наладила питание</span><span>появились интересы</span><span>ушёл хаос</span></div>
   <p>Только всё это было разбросано по разным местам, и я бесконечно прыгала между ними. Мне захотелось собрать всё, что я и так делаю каждый день, в одно место. Сначала — просто для себя.</p>
   <p>Так и родился «Сбудется».</p>
-  <p>Если он поможет хотя бы кому-то навести порядок хотя бы в одной части жизни — я буду по-настоящему рада.</p>
+  <p><em class="hl">Если он поможет хотя бы кому-то навести порядок хотя бы в одной части жизни — я буду по-настоящему рада.</em></p>
   <p class="sign">— Лиза</p>
  </div>
 </div></section>
 
 <section id="inside"><div class="wrap">
- <h2>Что внутри</h2>
+ <h2>Что <em class="acc">внутри</em></h2>
  <p class="mute" style="max-width:620px;font-size:18px">Всё, что помогло мне выбраться из хаоса, — в одном планере. Без пяти приложений и тетрадок.</p>
 
  <div class="feat">
@@ -210,7 +219,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 </div></section>
 
 <section><div class="wrap">
- <h2>Почему это работает</h2>
+ <h2>Почему это <em class="acc">работает</em></h2>
  <div class="why">
   <div><div class="e">🪜</div><b>Маленькие шаги</b><span>Не «изменить жизнь к понедельнику», а один понятный шаг на сегодня.</span></div>
   <div><div class="e">🫶</div><b>Без чувства вины</b><span>Пропустила неделю — просто открываешь и продолжаешь. Планер не ругает.</span></div>
@@ -229,7 +238,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 </div></section>
 
 <section><div class="wrap"><div class="final">
- <h2>Начни с одного маленького шага</h2>
+ <h2>Начни с <em class="acc">одного маленького</em> шага</h2>
  <p>Не нужно менять всю жизнь сразу. Достаточно сегодня записать одно дело — и сделать его.</p>
  <div class="cta"><a class="btn main" href="https://ig.me/m/petrova.liza.ai" target="_blank" rel="noopener">Хочу планер</a><a class="btn alt" href="app/" target="_blank" rel="noopener">Посмотреть демо</a></div>
 </div></div></section>
