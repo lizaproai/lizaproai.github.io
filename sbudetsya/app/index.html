@@ -50,7 +50,7 @@ button:active{transform:scale(.94)}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--grad);color:var(--btnink);border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:48px;box-shadow:0 10px 30px -12px rgba(242,196,109,.7)}
 .pill.alt{background:var(--glass);border:1px solid var(--line);color:var(--ink);box-shadow:none;font-weight:700}
 main{padding:18px 16px}
-section.card{background:var(--card);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:26px;padding:20px 18px;margin-bottom:16px;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(0,0,0,.8)}
+section.card{background:linear-gradient(var(--card),var(--card)),rgba(14,18,50,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:26px;padding:20px 18px;margin-bottom:16px;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(0,0,0,.8)}
 section.card h2{font-size:16px;margin-bottom:12px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .enter>*{animation:up .6s cubic-bezier(.2,.9,.3,1.1) both}
 .enter>*:nth-child(2){animation-delay:.06s}.enter>*:nth-child(3){animation-delay:.12s}.enter>*:nth-child(4){animation-delay:.18s}.enter>*:nth-child(5){animation-delay:.24s}.enter>*:nth-child(6){animation-delay:.3s}
@@ -154,7 +154,7 @@ textarea:focus{border-color:rgba(242,196,109,.5)}
 /* меню */
 nav{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:3;pointer-events:none}
 nav .brand{display:none}
-nav .in{pointer-events:auto;max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:rgba(16,22,50,.78);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 40px -16px rgba(0,0,0,.9);padding:6px}
+nav .in{pointer-events:auto;max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:rgba(16,22,50,.78);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 40px -16px rgba(0,0,0,.9);padding:6px}
 nav button{background:none;border:0;padding:6px 2px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mute);border-radius:22px;position:relative}
 nav button svg{width:23px;height:23px}
 nav button[aria-current=true]{color:var(--gold2);font-weight:700;background:rgba(242,196,109,.12)}
@@ -462,10 +462,11 @@ const ICONS={
  jars:'<path d="M7 4h10M8 4v3c-2 1-3 3-3 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-2-1-4-3-5V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  me:'<path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.3 3.4 4.5 7 4.5c2 0 3.6 1.2 5 3c1.4-1.8 3-3 5-3c3.6 0 5.8 3.8 4.4 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  stats:'<path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ notes:'<path d="M6 3h10l3 3v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h7M9 13h7M9 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  letter:'<rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8l9 6l9-6" fill="none" stroke="currentColor" stroke-width="2"/>'};
-const TABS=[['today','Сегодня'],['goals','Цели'],['me','Я'],['jars','Деньги'],['stats','Итоги'],['letter','Письмо']];
+const TABS=[['today','Сегодня'],['goals','Цели'],['notes','Дневник'],['me','Я'],['jars','Деньги'],['stats','Итоги'],['letter','Письмо']];
 const HERO={today:['Доброе утро!','Вот что важно сегодня'],goals:['Карта целей','Каждая цель — из маленьких шагов'],jars:['Деньги','Траты, бюджет на день и копилки на мечты'],stats:['Итоги','Смотри, сколько уже сделано'],letter:['Письмо себе','Откроется 31 декабря 2027'],me:['Это всё про тебя','Баланс, тренировки, челленджи и награды']};
-HERO.hist=['История','Каждый день и каждый месяц — подробно'];HERO.notes=['Мысли','Важное для себя — чтобы не потерялось'];HERO.six=['Точка Б','Полгода на одну большую перемену'];
+HERO.hist=['История','Каждый день и каждый месяц — подробно'];HERO.notes=['Мой дневник','Важное для себя — чтобы не потерялось'];HERO.six=['Точка Б','Полгода на одну большую перемену'];
 let tab=(location.hash||'').slice(1);if(!TABS.some(t=>t[0]===tab)&&tab!=='six'&&tab!=='notes'&&tab!=='hist')tab='today';
 const h=new Date().getHours();HERO.today[0]=h<5?'Доброй ночи':h<12?'Доброе утро!':h<18?'Добрый день!':'Добрый вечер!';
 
@@ -541,9 +542,9 @@ const NTG=[['💡','Идея'],['❤️','Чувства'],['🙏','Благод
 let NF='',NQ='',NED=null,NREC=null,NTAG='💡';
 function addNote(t,tg){S.notes=S.notes||[];S.notes.unshift({id:Date.now(),t,tg:tg||'📝',ts:Date.now(),pin:0});save()}
 const ntime=ts=>{const d=new Date(ts),k=d.toISOString().slice(0,10);return (k===TK?'сегодня':k===addDays(TK,-1)?'вчера':d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
-function notesCard(){const N=S.notes||[];return `<section class="card ncard"><h2>💭 Мысли <span class="tag">${N.length?N.length+' '+plur(N.length,'запись','записи','записей'):'важное для себя'}</span></h2>
- ${N[0]?`<div class="nlast"><small>${N[0].tg} ${ntime(N[0].ts)}</small><p>${esc(N[0].t.length>140?N[0].t.slice(0,140)+'…':N[0].t)}</p></div>`:'<p class="mute">Записывай или наговаривай то, что важно: идеи, чувства, озарения. Ничего не исчезнет.</p>'}
- <div class="row" style="gap:8px;margin-top:10px"><button class="pill" data-tab="notes" style="flex:2">✍️ Записать мысль</button>${N.length?`<button class="pill alt" data-tab="notes" style="flex:1">Все →</button>`:''}</div></section>`}
+function notesCard(){const N=S.notes||[];return `<section class="card ncard"><h2>📔 Дневник <span class="tag">${N.length?N.length+' '+plur(N.length,'запись','записи','записей'):'важное для себя'}</span></h2>
+ <p class="mute">Мысли, чувства, идеи — записывай или наговаривай. Всё хранится во вкладке «Дневник».</p>
+ <div class="row" style="gap:8px;margin-top:10px"><button class="pill" data-tab="notes" style="flex:2">✍️ Записать мысль</button>${N.length?`<button class="pill alt" data-tab="notes" style="flex:1">Открыть →</button>`:''}</div></section>`}
 
 const HM=[['sp','🏋️ Спорт','мин',30,'sum'],['st','👟 Шаги','шагов',8000,'avg'],['w','💧 Вода','стаканов',8,'avg'],['sl','🌙 Сон','ч',7,'avg'],['rd','📖 Чтение','страниц',20,'sum'],['md','☀️ Настроение','',4,'avg']];
 let HK='sp',HP=30,HSEL=null;
@@ -568,7 +569,7 @@ function vHist(){const M=HM.find(x=>x[0]===HK)||HM[0],[k,nm,u,goal,agg]=M,D=S.da
  ${sel?`<div class="hday"><b>${new Date(sel+'T12:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</b><p>🏋️ ${sd.sp||0} мин спорта${(sd.wk||[]).length?' — '+sd.wk.map(w=>esc(w[0])+' '+w[1]+' мин').join(', '):''}<br>👟 ${(sd.st||0).toLocaleString('ru-RU')} шагов · 💧 ${sd.w||0} стаканов · 🌙 ${String(sd.sl||0).replace('.',',')} ч сна · 📖 ${sd.rd||0} стр${sd.md?' · '+WX[sd.md-1]:''}</p></div>`:'<p class="mute" style="font-size:13px;margin-top:10px">Нажми на столбик или на день в списке — покажу всё, что было в этот день.</p>'}</section>
  <section class="card wide"><h2>${HP===365?'По месяцам':'По дням'}</h2>${list||'<p class="mute">Пока нет записей за этот период. Отмечай на главной — и здесь появится история.</p>'}</section>`}
 function vNotes(){const N=(S.notes||[]).filter(n=>(!NF||n.tg===NF)&&(!NQ||n.t.toLowerCase().includes(NQ.toLowerCase()))).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.ts-a.ts);const all=S.notes||[];
- return `<button class="mini m6back" data-tab="today">← Назад</button>
+ return `
  <section class="card nnew wide"><h2>${NED?'Изменить мысль':'Новая мысль'}</h2>
  <div class="chips ntg">${NTG.map(([e,n])=>`<button class="chip ${NTAG===e?'on':''}" data-ntag="${e}">${e} ${n}</button>`).join('')}</div>
  <textarea id="nta" rows="5" placeholder="Что важно запомнить? Можно надиктовать — нажми микрофон.">${NED?esc((all.find(n=>n.id===NED)||{}).t||''):''}</textarea>
@@ -713,12 +714,13 @@ const SEASON=(new URLSearchParams(location.search).get('season'))||['winter','wi
 document.body.classList.add(SEASON);
 /* === звёздное небо на фоне === */
 (function(){const c=$('#stars');if(!c)return;const x=c.getContext('2d');let W,H,st=[],sh=null;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function size(){const d=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*d;H=c.height=innerHeight*d;st=[];const n=Math.round(innerWidth*innerHeight/5200);
+ function size(){const d=1;W=c.width=innerWidth*d;H=c.height=innerHeight*d;st=[];const n=Math.round(innerWidth*innerHeight/5200);
   for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.1+.3)*d,p:Math.random()*6.3,s:.6+Math.random()*1.8,g:Math.random()<.12})}
  size();addEventListener('resize',size);
- function f(t){t/=1000;x.clearRect(0,0,W,H);
+ let last=0,busy=0;addEventListener('pointerdown',()=>busy=performance.now(),true);addEventListener('keydown',()=>busy=performance.now(),true);
+ function f(t){if(rm)return;requestAnimationFrame(f);if(document.hidden||t-last<42||t-busy<900||document.querySelector('#modal.on'))return;last=t;t/=1000;x.clearRect(0,0,W,H);
   for(const s of st){const a=.35+.65*Math.abs(Math.sin(t*s.s*.6+s.p));x.globalAlpha=a;x.fillStyle=s.g?'#ffe6a8':'#dfe6ff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
-  if(!f.sn){f.sn=[];const dd=Math.min(2,devicePixelRatio||1);for(let i=0;i<Math.round(innerWidth/(SEASON==='summer'?14:8));i++)f.sn.push({x:Math.random()*W,y:Math.random()*H,r:(1.2+Math.random()*2.6)*dd,v:(.4+Math.random()*1.1)*dd,w:Math.random()*6.3,rot:Math.random()*6.3,c:Math.random()})}
+  if(!f.sn){f.sn=[];const dd=1;for(let i=0;i<Math.round(innerWidth/(SEASON==='summer'?14:8));i++)f.sn.push({x:Math.random()*W,y:Math.random()*H,r:(1.2+Math.random()*2.6)*dd,v:(.4+Math.random()*1.1)*dd,w:Math.random()*6.3,rot:Math.random()*6.3,c:Math.random()})}
   for(const q of f.sn){const up=SEASON==='summer';q.y+=up?-q.v*.4:q.v*(SEASON==='winter'?1:.7);q.x+=Math.sin(t*.8+q.w)*(SEASON==='winter'?.5:1.1);q.rot+=.02;
    if(q.y>H+10){q.y=-10;q.x=Math.random()*W}if(q.y<-10){q.y=H+10;q.x=Math.random()*W}
    x.save();x.translate(q.x,q.y);x.rotate(q.rot);
@@ -729,7 +731,7 @@ document.body.classList.add(SEASON);
    x.restore()}
   if(!sh&&Math.random()<.004)sh={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};
   if(sh){sh.l+=14;const L=Math.min(sh.l,160),gx=sh.x-sh.l*1.2,gy=sh.y+sh.l*.55;const g=x.createLinearGradient(gx,gy,gx+L*1.2,gy-L*.55);g.addColorStop(0,'rgba(255,230,168,1)');g.addColorStop(1,'rgba(255,230,168,0)');x.globalAlpha=Math.max(0,1-sh.l/700);x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+L*1.2,gy-L*.55);x.stroke();if(sh.l>700)sh=null}
-  x.globalAlpha=1;if(!rm)requestAnimationFrame(f)}
+  x.globalAlpha=1}
  requestAnimationFrame(f)})();
 /* === небо желаний === */
 function skySvg(){
@@ -1271,7 +1273,7 @@ function coachCard(){const d=(S.days||{})[TK]||{},I=cycInfo(),v=(S.wheel||{}).v|
  const lo=WHEEL.filter(w=>v[w[0]]).sort((a,b)=>v[a[0]]-v[b[0]])[0];if(lo&&v[lo[0]]<=5)tips.push(WHEEL_TIP[lo[0]]);
  if(!tips.length)tips.push('Ты молодец. Сегодня можно просто продолжать в том же ритме.');
  return `<section class="card wish"><h2>Совет на сегодня</h2>${tips.slice(0,3).map(t=>`<p class="q" style="font-size:16px;margin:0 0 8px">✦ ${esc(t)}</p>`).join('')}${g?`<button class="mini" data-coach="${S.goals.indexOf(g)}" style="margin-top:6px;width:100%">☀ Добавить шаг в дела</button>`:''}</section>`}
-function vMe(){return `${coachCard()}${m6Cover()}${notesCard()}${wheelCard()}${S.noCyc?'':cycleCard()}${chalCard()}${workoutCard()}${medalsCard()}${appCard()}${themeCard()}`}
+function vMe(){return `${coachCard()}${m6Cover()}${wheelCard()}${S.noCyc?'':cycleCard()}${chalCard()}${workoutCard()}${medalsCard()}${appCard()}${themeCard()}`}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.cus){cusSheet(d.cus);e.stopImmediatePropagation();return}
  if(d.cusdel){const [k,i]=d.cusdel.split(':');if(k==='love'){S.myLove.splice(+i,1);Object.values(S.days||{}).forEach(D=>{if(D.lv)D.lv=D.lv.filter(x=>x!==4+ +i).map(x=>x>4+ +i?x-1:x)})}save();render();e.stopImmediatePropagation();return}
