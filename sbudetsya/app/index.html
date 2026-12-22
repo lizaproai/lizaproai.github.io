@@ -262,7 +262,7 @@ input[type=time]{color-scheme:dark}
  .sheet{border-radius:28px;max-height:80vh}
  .demo{margin-left:250px}
 }
-.wheel{position:relative;max-width:300px;margin:0 auto}.radar{width:100%;height:auto;display:block}
+.wheel{position:relative;max-width:300px;margin:0 auto}.wheelc .wheel{max-width:min(380px,100%)}@media(min-width:900px){.wheelc .wheel{max-width:560px}}.radar{width:100%;height:auto;display:block}
 .wavg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1}.wavg b{font:700 26px Unbounded;color:var(--gold2);text-shadow:0 0 12px #000}.wavg small{display:block;font-size:11px;color:var(--ink);margin-top:3px;text-shadow:0 0 6px #000}
 .wls{display:grid;gap:6px;margin-top:10px}.wl{display:grid;grid-template-columns:150px 1fr 26px;gap:10px;align-items:center;font-size:14px}.wl b{text-align:right;color:var(--gold2)}
 .wl input{width:100%;accent-color:var(--c);height:28px}
@@ -1206,7 +1206,7 @@ document.addEventListener('pointerup',()=>{if(wDrag==null)return;wDrag=null;S.wh
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wseg]');if(!b)return;const[i,v]=b.dataset.wseg.split(':').map(Number);const cur=(S.wheel.v||{})[WHEEL[i][0]];setPetal(i,cur===v?v-1:v);S.wheel.on=TK;haptic();save();setTimeout(render,400);e.stopImmediatePropagation()},true);
 function wheelCard(){const W=S.wheel||{},v=W.v||{},filled=WHEEL.filter(w=>v[w[0]]).length;
  const low=filled===WHEEL.length?WHEEL.map(w=>[w[0],v[w[0]]]).sort((a,b)=>a[1]-b[1])[0]:null;
- return `<section class="card"><h2>Колесо баланса <span class="tag">${W.on?'обновлено '+new Date(W.on+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'насколько ты довольна каждой сферой?'}</span></h2>
+ return `<section class="card wide wheelc"><h2>Колесо баланса <span class="tag">${W.on?'обновлено '+new Date(W.on+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):'насколько ты довольна каждой сферой?'}</span></h2>
  <div class="wheel">${radar(v)}</div><p class="tag" style="text-align:center;margin:2px 0 12px">Коснись лепестка и потяни — от центра к краю</p>
  <div class="wls">${WHEEL.map((w,i)=>`<div class="wl"><span>${w[1]} ${w[0]}</span><div class="wseg" style="--c:${w[2]}">${Array.from({length:10},(_,k)=>`<button data-wseg="${i}:${k+1}" class="${(v[w[0]]||0)>=k+1?'on':''}" aria-label="${w[0]}: ${k+1}"></button>`).join('')}</div><b data-wn="${i}">${v[w[0]]||'–'}</b></div>`).join('')}</div>
  ${low?`<div class="tip"><b>Подсказка:</b> меньше всего сейчас «${low[0]}». ${WHEEL_TIP[low[0]]}<button class="mini" data-wgoal="${low[0]}" style="margin-top:10px;width:100%">✨ Добавить цель в эту сферу</button></div>`:'<p class="tag" style="margin-top:10px">Отвечай честно — это только для тебя. Пересматривай раз в месяц и смотри, как колесо выравнивается.</p>'}</section>`}
@@ -1276,7 +1276,7 @@ function coachCard(){const d=(S.days||{})[TK]||{},I=cycInfo(),v=(S.wheel||{}).v|
  const g=S.goals.find(g=>g.steps.some(s=>!s[1]));if(g){const s=g.steps.find(s=>!s[1]);tips.push(`Твоя цель «${g.n}». Ближайший шаг — ${s[0].toLowerCase()}. Добавь его в дела на сегодня, чтобы не забыть.`)}
  const lo=WHEEL.filter(w=>v[w[0]]).sort((a,b)=>v[a[0]]-v[b[0]])[0];if(lo&&v[lo[0]]<=5)tips.push(WHEEL_TIP[lo[0]]);
  if(!tips.length)tips.push('Ты молодец. Сегодня можно просто продолжать в том же ритме.');
- return `<section class="card wish"><h2>Совет на сегодня</h2>${tips.slice(0,3).map(t=>`<p class="q" style="font-size:16px;margin:0 0 8px">✦ ${esc(t)}</p>`).join('')}${g?`<button class="mini" data-coach="${S.goals.indexOf(g)}" style="margin-top:6px;width:100%">☀ Добавить «${esc(g.steps.find(s=>!s[1])[0])}» в дела</button>`:''}</section>`}
+ return `<section class="card wish wide"><h2>Совет на сегодня</h2>${tips.slice(0,3).map(t=>`<p class="q" style="font-size:16px;margin:0 0 8px">✦ ${esc(t)}</p>`).join('')}${g?`<button class="mini" data-coach="${S.goals.indexOf(g)}" style="margin-top:6px;width:100%">☀ Добавить «${esc(g.steps.find(s=>!s[1])[0])}» в дела</button>`:''}</section>`}
 function vMe(){return `${coachCard()}${m6Cover()}${wheelCard()}${S.noCyc?'':cycleCard()}${chalCard()}${workoutCard()}${medalsCard()}${appCard()}${themeCard()}`}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.cus){cusSheet(d.cus);e.stopImmediatePropagation();return}
