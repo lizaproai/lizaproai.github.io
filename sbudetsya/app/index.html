@@ -243,7 +243,7 @@ input[type=time]{color-scheme:dark}
  .hero .moon{width:96px;height:96px;right:56px;top:34px;box-shadow:inset -20px 8px 0 0 #ffe6a8}
  main{padding:28px 0;max-width:1120px}
  main.cols{columns:2;column-gap:20px}
- main.cols>*{break-inside:avoid;margin:0 0 20px}.cols>section.card{display:inline-block;width:100%;vertical-align:top;margin:14px 0 20px!important}
+ main.cols>*{break-inside:avoid;margin:0 0 20px}@media(min-width:900px){body.winter .cols>section.card::before{top:0;opacity:.9;clip-path:inset(0 0 0 0 round 0 0 8px 8px)}}.cols>section.card{display:inline-block;width:100%;vertical-align:top;margin:14px 0 20px!important}
  main.cols>.wide{column-span:all}
  .sky svg{max-height:340px;margin:0 auto}
  .map{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -795,7 +795,7 @@ function schedule(){
  ${free.length?`${timed.length?'<div class="tag" style="margin:10px 0 2px">В течение дня</div>':''}${free.map(row).join('')}`:''}
  ${list.length?'':'<p class="mute">Пусто. Нажми «Надиктовать» и скажи, например: «завтра в 10 встреча с Лизой, купить цветы».</p>'}
  <form class="add" id="addTask"><input id="newTime" type="time" aria-label="Время" style="flex:0 0 108px"><input id="newTask" placeholder="Новое дело" autocomplete="off" maxlength="120"><button class="sq" aria-label="Добавить">+</button></form>
- ${SEL===TK&&list.some(t=>!t.done&&!t.main)?'<button class="light" id="light">😮‍💨 Нет сил — оставить только главное</button>':''}</section>`}
+ ${SEL===TK&&list.some(t=>!t.done&&!t.main)?'<button class="light" id="light">😮‍💨 Тяжёлый день? Оставить только главное</button>':''}</section>`}
 function shopping(){const L=(S.shop||[]).filter(x=>(x.day||TK)===SEL||(SEL===TK&&!x.d&&(x.day||TK)<TK));const SL=S.shopLog||{},top=Object.entries(SL).sort((a,b)=>b[1]-a[1]).slice(0,4).filter(x=>x[1]>1),mon=TX().filter(x=>x.shop&&(x.day||'').slice(0,7)===TK.slice(0,7)).reduce((a,x)=>a+rubOf(x),0);
  return `<section class="card shopc"><h2>Список покупок <span class="tag">${SEL===TK?'на сегодня':new Date(SEL+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}${L.filter(x=>!x.d).length?' · осталось '+L.filter(x=>!x.d).length:''}</span></h2>
  ${L.map((x,i)=>`<div class="task ${x.d?'done':''}"><button class="chk ${x.d?'on':''}" data-shop="${S.shop.indexOf(x)}">${x.d?'✓':''}</button><div class="txt">${esc(x.t)}</div><button class="ico" data-shdel="${S.shop.indexOf(x)}" aria-label="Удалить">×</button></div>`).join('')||'<p class="mute">Впиши, что купить, и нажми «+». Или голосом: «купить молоко и хлеб».</p>'}
