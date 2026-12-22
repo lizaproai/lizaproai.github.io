@@ -403,7 +403,7 @@ body.winter section.card::before{display:none!important}body.winter section.card
 <script>
 {
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
-const DEMO=!TG;const LOCAL=DEMO&&/[?&]my=1/.test(location.search);
+const DEMO=!TG;const LOCAL=false;
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let INST=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;});
 if(DEMO&&'serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
