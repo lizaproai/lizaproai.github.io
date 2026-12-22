@@ -246,7 +246,7 @@ input[type=time]{color-scheme:dark}
  .hero .moon{width:96px;height:96px;right:56px;top:34px;box-shadow:inset -20px 8px 0 0 #ffe6a8}
  main{padding:28px 0;max-width:1120px}
  main.cols{columns:2;column-gap:20px}
- main.cols>*{break-inside:avoid;margin:0 0 20px}@media(min-width:900px){body.winter .cols>section.card::before{top:0;opacity:.9;clip-path:inset(0 0 0 0 round 0 0 8px 8px)}}.cols>section.card:not(.wide){display:inline-block;width:100%;vertical-align:top;margin:14px 0 20px!important}
+ main.cols>*{break-inside:avoid;margin:0 0 20px}@media(min-width:900px){body.winter .cols>section.card::before{top:0;opacity:.9;clip-path:inset(0 0 0 0 round 0 0 8px 8px)}}.cols>section.card:not(.wide){display:block;break-inside:avoid;margin:0 0 20px!important}
  main.cols>.wide{column-span:all}
  .sky svg{max-height:340px;margin:0 auto}
  .map{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -978,7 +978,7 @@ function money(){recApply();const E=TX(),tdy=E.filter(x=>x.day===TK&&isExp(x)),m
  ${ACC.length?'':'<p class="mute" style="margin-bottom:8px">Добавь, где лежат деньги, — я буду вести баланс. Например: «Сбер 85000», «Наличные 300 долларов».</p>'}
  <form class="add" id="accf"><input id="acct" placeholder="Т-Банк 20 000" autocomplete="off" maxlength="40"><button class="sq" aria-label="Добавить счёт">+</button></form>
  ${ACC.length>1?'<p class="tag" style="margin-top:8px">Перевод: «перевела 5000 со Сбера на Т-Банк»</p>':''}</section>
- <section class="card wide"><h2>Последние операции <span class="tag">7 дней</span></h2>${last.length?last.map(op).join(''):'<p class="mute">Пока пусто. Напиши «кофе 350» в поле выше или нажми «Надиктовать».</p>'}</section>
+ <section class="card"><h2>Последние операции <span class="tag">7 дней</span></h2>${last.length?last.map(op).join(''):'<p class="mute">Пока пусто. Напиши «кофе 350» в поле выше или нажми «Надиктовать».</p>'}</section>
  <section class="card"><h2>Категории <span class="tag">${MONN[today.getMonth()]}</span></h2>${byC.length?byC.map(([c,i,a])=>{const lim=(S.cbud||{})[i];return `<div class="catr"><span>${c[0]} ${c[1]}</span><b>${rub(a)}${lim?` <span class="tag">из ${rub(lim)}</span>`:''}</b><div class="bar ${lim&&a>lim?'over':''}"><i style="width:${(lim?Math.min(1,a/lim):a/mx)*100}%"></i></div></div>`}).join(''):'<p class="mute">Здесь будет видно, куда уходят деньги.</p>'}
  <p class="tag">Лимит на категорию: «бюджет на кафе 15 000»</p></section>
  <section class="card"><h2>Регулярные платежи</h2>${(S.rec||[]).length?(S.rec).map((r,i)=>`<div class="task"><span class="cem">${r.ty==='inc'?(INC[r.c]||INC[5])[0]:CATS[r.c][0]}</span><div class="txt">${esc(r.t)}<div class="tag">каждое ${r.dom}-е число</div></div><b class="${r.ty==='inc'?'pos':''}">${r.ty==='inc'?'+':'−'}${fmtC(r.a,r.cur)}</b><button class="ico" data-recdel="${i}" aria-label="Удалить">×</button></div>`).join(''):'<p class="mute">Аренда, связь, подписки, зарплата — напиши «Аренда 45 000 каждый месяц 1 числа», и я буду записывать сама.</p>'}</section>
@@ -1097,7 +1097,7 @@ function m6Card(){const M=S.m6;
  <p class="mute" style="font-size:13px">Выполнено недель: ${done} из 24 · ответов на вопрос: ${Object.keys(M.ans||{}).length}</p>
  <div class="row" style="gap:8px;margin-top:8px"><button class="mini" data-m6="edit" style="flex:1">Изменить</button><button class="mini" data-m6="log" style="flex:1">Мои ответы</button><button class="mini" data-m6="x" style="flex:1">${fin?'Новые 6 месяцев':'Начать заново'}</button></div></section>`}
 function m6Today(){const M=S.m6;if(!M)return '';const I=m6Info();if(I.d>=182)return '';const a=(M.ans||{})[TK];
- return `<section class="card m6 m6t"><h2>🌗 Точка Б · день ${I.d+1} из 182</h2><p class="q" style="font-size:16px">${esc(M.b)}</p>${a?`<p class="mute">Сегодня: ${esc(a)} ✓</p>`:`<p class="mute">${M6Q}</p><button class="pill" data-tab="six" style="width:100%;margin-top:8px">Ответить</button>`}</section>`}
+ return `<section class="card m6 m6t wide"><h2>🌗 Точка Б · день ${I.d+1} из 182</h2><p class="q" style="font-size:16px">${esc(M.b)}</p>${a?`<p class="mute">Сегодня: ${esc(a)} ✓</p>`:`<p class="mute">${M6Q}</p><button class="pill" data-tab="six" style="width:100%;margin-top:8px">Ответить</button>`}</section>`}
 
 const EX6={'Здоровье':['Сплю по 6 часов, к обеду без сил, спорта нет, ем на бегу','Сплю 7,5 часов, 3 тренировки в неделю, минус 5 кг','3 раза в неделю тренировка по 30 минут в 7:00','Сколько ты спишь? Как ты себя чувствуешь к вечеру? Как ешь? Сколько двигаешься?'],
 'Тело и спорт':['Не могу пробежать и километра, задыхаюсь на лестнице','Пробегаю 5 км без остановки','Бег 3 раза в неделю, каждую неделю на 5 минут дольше','Что тело может сейчас? Что даётся тяжело? Что хочется уметь?'],
