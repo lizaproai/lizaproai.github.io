@@ -157,7 +157,7 @@ textarea:focus{border-color:rgba(242,196,109,.5)}
 /* меню */
 nav{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:3;pointer-events:none}
 nav .brand{display:none}
-nav .in{pointer-events:auto;max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:rgba(16,22,50,.78);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 40px -16px rgba(0,0,0,.9);padding:6px}
+nav .in{pointer-events:auto;max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:rgba(16,22,50,.78);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 40px -16px rgba(0,0,0,.9);padding:6px}
 nav button{background:none;border:0;padding:6px 2px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mute);border-radius:22px;position:relative}
 nav button svg{width:23px;height:23px}
 nav button[aria-current=true]{color:var(--gold2);font-weight:700;background:rgba(242,196,109,.12)}
@@ -380,7 +380,7 @@ body.winter section.card::before{display:none!important}body.winter section.card
 #curtain{position:fixed;inset:0;z-index:-2;pointer-events:none;clip-path:circle(0% at 100% 0%);will-change:clip-path}
 #zap{position:fixed;inset:0;z-index:45;pointer-events:none;display:none}#curtain.down{transition:clip-path 1.2s cubic-bezier(.55,0,.25,1);clip-path:circle(142% at 100% 0%)}#curtain[data-th=aurora]{background:radial-gradient(80% 50% at 85% 0%,rgba(255,170,230,.45),transparent 60%),radial-gradient(70% 50% at 0% 60%,rgba(80,255,220,.28),transparent 65%),linear-gradient(170deg,#3a1ec0 0%,#5b34e6 30%,#2d6cff 62%,#0fb7c6 100%)}#curtain[data-th=mulled]{background:radial-gradient(70% 50% at 90% 0%,rgba(255,214,140,.45),transparent 60%),radial-gradient(60% 50% at 0% 70%,rgba(255,120,120,.3),transparent 65%),linear-gradient(170deg,#4a0a2c 0%,#8c1640 35%,#c93a3a 70%,#ec8f35 100%)}#curtain[data-th=pine]{background:radial-gradient(70% 50% at 90% 0%,rgba(255,220,140,.35),transparent 60%),radial-gradient(60% 50% at 0% 70%,rgba(255,90,90,.18),transparent 65%),linear-gradient(170deg,#04261a 0%,#0b4f35 40%,#127a55 75%,#1aa57c 100%)}#curtain[data-th=lilac]{background:radial-gradient(70% 50% at 90% 0%,rgba(255,230,200,.4),transparent 60%),radial-gradient(60% 50% at 0% 70%,rgba(140,200,255,.3),transparent 65%),linear-gradient(170deg,#2f1466 0%,#6a33b8 38%,#a560d8 72%,#e8a0cf 100%)}#curtain[data-th=night]{background:radial-gradient(120% 80% at 80% -10%,#1d2a63 0%,transparent 55%),radial-gradient(90% 60% at -10% 110%,#1b1450 0%,transparent 60%),#0a0f24}
 #curtain.fade{transition:opacity .45s ease;transform:translateY(0);opacity:0}
-</style>
+.calh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.calh h2{margin:0;flex:0 1 auto;min-width:170px;text-align:center}.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calg>span{text-align:center;font-size:12px;color:var(--mute);padding-bottom:2px}.cd2{position:relative;min-height:58px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);padding:6px;text-align:left;display:flex;flex-direction:column;gap:3px;cursor:pointer;overflow:hidden;font:inherit}.cd2 b{font-size:14px}.cd2.past{opacity:.6}.cd2.tdy{border-color:var(--gold2)}.cd2.tdy b{color:var(--gold2)}.cd2.sel{background:rgba(242,196,109,.22);border-color:var(--gold2);opacity:1}.cd2 .ct{display:none;font-size:11.5px;line-height:1.25;background:rgba(143,125,255,.28);border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd2 .ct.main{background:rgba(242,196,109,.28)}.cd2 .ct.done{opacity:.5;text-decoration:line-through}.cd2 small{display:none;font-size:11px;color:var(--mute)}.cd2 em{position:absolute;right:6px;top:6px;font-style:normal;font-size:11px;min-width:18px;height:18px;border-radius:9px;background:var(--gold2);color:#1a1530;display:grid;place-items:center;font-weight:800}@media(min-width:900px){.cd2{min-height:112px}.cd2 .ct,.cd2 small{display:block}.cd2 em{display:none}}.calh .mini{flex:0 0 auto;width:auto;min-width:44px;padding:0 14px}.calh h2{flex:1}@media(max-width:899px){nav button{font-size:9.5px;letter-spacing:-.2px;padding:6px 0;white-space:nowrap;overflow:hidden}nav .in{padding-left:4px;padding-right:4px}.cd2{min-height:44px;padding:4px 5px}.cd2 em{top:auto;bottom:4px;right:4px;min-width:15px;height:15px;font-size:9.5px}}</style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -477,11 +477,12 @@ const ICONS={
  jars:'<path d="M7 4h10M8 4v3c-2 1-3 3-3 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-2-1-4-3-5V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  me:'<path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.3 3.4 4.5 7 4.5c2 0 3.6 1.2 5 3c1.4-1.8 3-3 5-3c3.6 0 5.8 3.8 4.4 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  stats:'<path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>',
  notes:'<path d="M6 3h10l3 3v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h7M9 13h7M9 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  letter:'<rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8l9 6l9-6" fill="none" stroke="currentColor" stroke-width="2"/>'};
-const TABS=[['today','Сегодня'],['goals','Цели'],['notes','Дневник'],['me','Я'],['jars','Деньги'],['stats','Итоги'],['letter','Письмо']];
+const TABS=[['today','Сегодня'],['cal','Календарь'],['goals','Цели'],['notes','Дневник'],['me','Я'],['jars','Деньги'],['stats','Итоги'],['letter','Письмо']];
 const HERO={today:['Доброе утро!','Вот что важно сегодня'],goals:['Карта целей','Каждая цель — из маленьких шагов'],jars:['Деньги','Траты, бюджет на день и копилки на мечты'],stats:['Итоги','Смотри, сколько уже сделано'],letter:['Письмо себе','Откроется 31 декабря 2027'],me:['Это всё про тебя','Баланс, тренировки, челленджи и награды']};
-HERO.hist=['История','Каждый день и каждый месяц — подробно'];HERO.notes=['Мой дневник','Важное для себя — чтобы не потерялось'];HERO.six=['Точка Б','Полгода на одну большую перемену'];
+HERO.cal=['Календарь','Все дела по дням — на месяц вперёд'];HERO.hist=['История','Каждый день и каждый месяц — подробно'];HERO.notes=['Мой дневник','Важное для себя — чтобы не потерялось'];HERO.six=['Точка Б','Полгода на одну большую перемену'];
 let tab=(location.hash||'').slice(1);if(!TABS.some(t=>t[0]===tab)&&tab!=='six'&&tab!=='notes'&&tab!=='hist')tab='today';
 const h=new Date().getHours();HERO.today[0]=h<5?'Доброй ночи':h<12?'Доброе утро!':h<18?'Добрый день!':'Добрый вечер!';
 
@@ -819,6 +820,15 @@ function shopping(){const L=(S.shop||[]).filter(x=>(x.day||TK)===SEL||(SEL===TK&
  ${L.some(x=>x.d)?'<button class="mini" id="shclr" style="margin-top:8px">Убрать купленное</button>':''}
  <form class="add" id="addShop"><input id="newShop" placeholder="Молоко, хлеб, яблоки…" autocomplete="off" maxlength="60"><button class="sq" aria-label="Добавить">+</button></form>
  ${mon||top.length?`<div class="shan">${mon?`<p>🧾 По списку покупок в этом месяце: <b>${rub(mon)}</b> — уже в разделе «Деньги»</p>`:''}${top.length?`<p>🔁 Чаще всего покупаешь: ${top.map(([n,c])=>`${esc(n)} ×${c}`).join(', ')}</p>`:''}</div>`:''}</section>`}
+
+let CALM=TK.slice(0,7);
+function vCal(){const [y,m]=CALM.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
+ const mn=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');const cells=[];for(let i=0;i<off;i++)cells.push('<i></i>');
+ for(let d=1;d<=days;d++){const k=CALM+'-'+String(d).padStart(2,'0'),L=S.tasks.filter(t=>(t.day||TK)===k).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
+  cells.push(`<button class="cd2 ${k===TK?'tdy':''} ${k===SEL?'sel':''} ${k<TK?'past':''}" data-sel="${k}"><b>${d}</b>${L.slice(0,3).map(t=>`<span class="ct ${t.done?'done':''} ${t.main?'main':''}">${t.tm?t.tm+' ':''}${esc(t.t)}</span>`).join('')}${L.length>3?`<small>+${L.length-3}</small>`:''}${L.length?`<em>${L.length}</em>`:''}</button>`)}
+ return `<section class="card wide calc"><div class="calh"><button class="mini" data-calm="-1" aria-label="Прошлый месяц">‹</button><h2>${mn[0].toUpperCase()+mn.slice(1)}</h2><button class="mini" data-calm="1" aria-label="Следующий месяц">›</button>${CALM!==TK.slice(0,7)?'<button class="mini" data-calm="0">Сегодня</button>':''}</div>
+ <div class="calg">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}${cells.join('')}</div><p class="mute" style="font-size:13px;margin:10px 0 0">Нажми на день — внизу откроются его дела, туда же можно добавить новое.</p></section>${schedule()}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-calm]');if(!b)return;e.stopImmediatePropagation();const v=+b.dataset.calm;if(!v){CALM=TK.slice(0,7);SEL=TK}else{const [y,m]=CALM.split('-').map(Number),d=new Date(y,m-1+v,1);CALM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}render()},true);
 function vToday(){
  return `${(()=>{const q=qDay();return `<section class="card wish wide"><h2>Цитата дня</h2><p class="q">«${esc(q[0].replace(/\.$/,''))}»</p><p class="mute qa">— ${esc(q[1])}</p></section>`})()}${m6Today()}${widgets()}${notesCard()}${schedule()}
  ${focusCard()}${supCard()}${loveCard()}
@@ -1334,11 +1344,11 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.id==='m6f'){e.preve
  if(f.id==='m6new'){e.preventDefault();e.stopImmediatePropagation();const F=new FormData(f),old=S.m6;S.m6={sp:F.get('sp')||'Здоровье',a:F.get('a').trim(),b:F.get('b').trim(),act:F.get('act').trim(),l:old&&old.l||'',st:old&&old.st||TK,wk:old&&old.wk||{},ans:old&&old.ans||{}};closeSheet();save();render();if(!old)celebrate('🌗','Путь к Точке Б начался','Через полгода ты будешь в Точке Б. Каждое утро — один маленький шаг.')}},true);
 document.addEventListener('submit',e=>{if(e.target.id!=='cycf')return;e.preventDefault();e.stopImmediatePropagation();const l=$('#cyl').value;if(!l||l>TK){toast('Выбери дату');return}S.cyc={last:l,len:+$('#cyn').value,per:5};haptic('medium');save();render()},true);
 
-const VIEWS={today:vToday,goals:vGoals,me:vMe,jars:vJars,stats:vStats,letter:vLetter,six:vSix,notes:vNotes,hist:vHist};
+const VIEWS={cal:vCal,today:vToday,goals:vGoals,me:vMe,jars:vJars,stats:vStats,letter:vLetter,six:vSix,notes:vNotes,hist:vHist};
 
 let lastTab='';
 function render(force){
- $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${k===tab}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${l}</button>`).join('');
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${k===tab}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${k==='cal'&&innerWidth<900?'Месяц':l}</button>`).join('');
  $('#title').textContent=HERO[tab][0];$('#sub').textContent=HERO[tab][1];
  if(!ACC.ok){$('#title').textContent='Сбудется';$('#sub').textContent='Планер на весь 2027 год';$('#view').innerHTML=paywall();return}
  medalCheck();$('#view').innerHTML=VIEWS[tab]();
