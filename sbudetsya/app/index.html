@@ -795,7 +795,7 @@ function schedule(){
  ${free.length?`${timed.length?'<div class="tag" style="margin:10px 0 2px">В течение дня</div>':''}${free.map(row).join('')}`:''}
  ${list.length?'':'<p class="mute">Пусто. Нажми «Надиктовать» и скажи, например: «завтра в 10 встреча с Лизой, купить цветы».</p>'}
  <form class="add" id="addTask"><input id="newTime" type="time" aria-label="Время" style="flex:0 0 108px"><input id="newTask" placeholder="Новое дело" autocomplete="off" maxlength="120"><button class="sq" aria-label="Добавить">+</button></form>
- ${SEL===TK&&list.some(t=>!t.done&&!t.main)?'<button class="light" id="light">😮‍💨 Тяжёлый день? Оставить только главное</button>':''}</section>`}
+ ${SEL===TK&&list.some(t=>!t.done&&!t.main)?'<button class="light" id="light">🌙 Перенести неважное на завтра</button><p class="mute" style="font-size:12.5px;text-align:center;margin:6px 0 0">Для тяжёлого дня: дела без ⭐ переедут на завтра, сегодня останется только главное</p>':''}</section>`}
 function shopping(){const L=(S.shop||[]).filter(x=>(x.day||TK)===SEL||(SEL===TK&&!x.d&&(x.day||TK)<TK));const SL=S.shopLog||{},top=Object.entries(SL).sort((a,b)=>b[1]-a[1]).slice(0,4).filter(x=>x[1]>1),mon=TX().filter(x=>x.shop&&(x.day||'').slice(0,7)===TK.slice(0,7)).reduce((a,x)=>a+rubOf(x),0);
  return `<section class="card shopc"><h2>Список покупок <span class="tag">${SEL===TK?'на сегодня':new Date(SEL+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}${L.filter(x=>!x.d).length?' · осталось '+L.filter(x=>!x.d).length:''}</span></h2>
  ${L.map((x,i)=>`<div class="task ${x.d?'done':''}"><button class="chk ${x.d?'on':''}" data-shop="${S.shop.indexOf(x)}">${x.d?'✓':''}</button><div class="txt">${esc(x.t)}</div><button class="ico" data-shdel="${S.shop.indexOf(x)}" aria-label="Удалить">×</button></div>`).join('')||'<p class="mute">Впиши, что купить, и нажми «+». Или голосом: «купить молоко и хлеб».</p>'}
@@ -823,7 +823,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   save();render();e.stopImmediatePropagation();return}
  if(d.shdel!==undefined){S.shop.splice(+d.shdel,1);save();render();e.stopImmediatePropagation();return}
  if(b.id==='shclr'){S.shop=S.shop.filter(x=>!(x.d&&((x.day||TK)===SEL)));save();render();return}
- if(b.id==='light'){const tm=addDays(TK,1);let n=0;S.tasks.forEach(t=>{if(!t.done&&!t.main&&dayTasks(TK).includes(t)){t.day=tm;n++}});save();render();sheet(`<h2>Лёгкий режим 🌙</h2><p>Перенесла ${n} неглавных дел на завтра. Сегодня — только самое важное и отдых. Это тоже план.</p><button class="pill" data-close>Спасибо</button>`);return}
+ if(b.id==='light'){const tm=addDays(TK,1);let n=0;S.tasks.forEach(t=>{if(!t.done&&!t.main&&dayTasks(TK).includes(t)){t.day=tm;n++}});save();render();sheet(`<h2>Готово 🌙</h2><p>Перенесла на завтра дел: ${n}. На сегодня остались только главные, со звёздочкой. Отдыхать — тоже план.</p><button class="pill" data-close>Спасибо</button>`);return}
 },true);
 document.addEventListener('submit',e=>{const f=e.target;
  if(f.id==='addTask'){e.preventDefault();e.stopImmediatePropagation();const t=($('#newTask').value||'').trim(),tm=$('#newTime').value;if(t){S.tasks.push({id:S.nid++,t,tm:tm||undefined,main:false,day:SEL,done:false});save();render();$('#newTask').focus()}}
@@ -1075,7 +1075,7 @@ const EX6={'Здоровье':['Сплю по 6 часов, к обеду без
 'Красота':['Ухода почти нет, хожу в том, что попалось под руку','Свой уход утром и вечером, собрана капсула из 20 вещей','Уход каждый день и одна вещь в неделю из списка капсулы','Как ты ухаживаешь за собой? Нравится ли тебе отражение? Что носишь?'],
 'Отдых':['Не отдыхаю, вечером листаю телефон до часу ночи','Телефон убран в 22:30, один день в неделю совсем без работы','Каждый вечер в 22:30 телефон заряжается в другой комнате','Когда ты последний раз отдыхала по-настоящему? Что съедает вечера?']};
 const MON6=[['🌑','Старт и сопротивление','Первые недели самые трудные: мозг тянет к старому. Цель — не идеально, а каждый день хоть чуть-чуть.'],
-['🌒','Около 66-го дня','Обычно где-то здесь новые действия начинают делаться почти сами, без усилия воли.'],
+['🌒','Привычка закрепляется','Примерно к 66-му дню новое действие становится привычкой: делаешь его почти на автомате, уже не заставляя себя.'],
 ['🌓','Первые результаты','Появляются перемены, которые видно и тебе, и другим. Перечитай Точку А — ты уже не там.'],
 ['🌔','Плато','Кажется, что ничего не меняется. Это нормально: новое закрепляется. Самое важное — не бросить именно сейчас.'],
 ['🌕','Новая норма','То, что было подвигом, стало обычной жизнью. Можно сделать действие недели чуть сложнее.'],
@@ -1109,7 +1109,7 @@ function vSix(){const M=S.m6;let h=`<button class="mini m6back" data-tab="goals"
  if(!M)return h+theory()+`<section class="card m6cta"><h2>Готова?</h2><p class="mute">5 коротких шагов: сфера, Точка А, Точка Б, действие недели и письмо себе. Займёт 5 минут.</p><button class="pill" data-m6="go" style="width:100%">🌗 Начать путь к Точке Б</button></section>`;
  const I=m6Info(),mo=MON6[I.m];
  if(I.d>=182)h+=`<section class="card m6cta"><h2>💌 Письмо из прошлого</h2><p class="q">${esc(M.l||'Ты прошла полгода. Это уже победа.')}</p><p class="mute">Сравни: была в Точке А — «${esc(M.a)}». Цель — «${esc(M.b)}». Где ты сейчас?</p></section>`;
- return h+m6Card()+`<section class="card"><h2>${mo[0]} Сейчас ${I.m+1}-й месяц: ${mo[1]}</h2><p>${mo[2]}</p></section>`+(M.l&&I.d<182?`<section class="card"><h2>💌 Письмо себе</h2><p class="mute">Запечатано до ${new Date(addDays(M.st,182)+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}. Осталось ${182-I.d} ${plur(182-I.d,'день','дня','дней')}.</p></section>`:'')+(TH6?theory()+'<button class="pill alt" data-m6="th" style="width:100%">Свернуть</button>':'<button class="pill alt" data-m6="th" style="width:100%">📖 Как это работает — перечитать</button>')}
+ return h+m6Card()+`<section class="card"><h2>${mo[0]} Месяц ${I.m+1} из 6 — ${mo[1].toLowerCase()}</h2><p>${mo[2]}</p></section>`+(M.l&&I.d<182?`<section class="card"><h2>💌 Письмо себе</h2><p class="mute">Запечатано до ${new Date(addDays(M.st,182)+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}. Осталось ${182-I.d} ${plur(182-I.d,'день','дня','дней')}.</p></section>`:'')+(TH6?theory()+'<button class="pill alt" data-m6="th" style="width:100%">Свернуть</button>':'<button class="pill alt" data-m6="th" style="width:100%">📖 Как это работает — перечитать</button>')}
 function m6Sheet(){const M=S.m6||{};
  sheet(`<h2>Моя Точка Б</h2><form id="m6new" class="m6form"><label>Сфера — одна, самая важная сейчас</label><div class="chips">${M6S.map(x=>`<label class="chip"><input type="radio" name="sp" value="${x}" ${(M.sp||'Здоровье')===x?'checked':''}>${x}</label>`).join('')}</div>
  <label>Точка А — где я сейчас (честно, как досье)</label><textarea name="a" rows="2" required placeholder="Что именно не нравится? Сколько сплю, зарабатываю, вешу, что терплю?">${esc(M.a||'')}</textarea>
