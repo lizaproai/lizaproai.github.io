@@ -286,7 +286,7 @@ main.read{columns:1!important;max-width:760px;margin-left:auto;margin-right:auto
 .moon{flex:none;filter:drop-shadow(0 0 18px rgba(242,196,109,.55));animation:wfloat 6s ease-in-out infinite}
 .m6hero{display:flex;gap:18px;align-items:center;background:radial-gradient(120% 140% at 10% 0%,rgba(242,196,109,.3),transparent 55%),linear-gradient(135deg,#2a1f5c,#14123a)!important;color:#fff;border:1px solid rgba(242,196,109,.4)!important}
 .m6hero h2{color:var(--gold2);font-size:26px;margin:0 0 6px}.m6hero p{color:#e9e6ff;margin:0 0 10px}
-.m6back{margin:0 0 12px}
+.m6back{margin:0 0 12px}.backb{position:sticky;top:10px;z-index:6;display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(16,22,56,.9);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,30,.3)}.backb:hover{background:rgba(40,48,100,.95)}
 .m6facts{display:grid;gap:10px}.m6facts div{display:flex;gap:14px;align-items:center;padding:12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}.m6facts b{font:800 30px Manrope;min-width:64px;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.m6facts span{font-size:14px;line-height:1.4}
 .m6steps>div{display:flex;gap:12px;margin:0 0 16px}.m6steps i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--grad);color:var(--btnink)}.m6steps p{margin:4px 0 0;font-size:14px;line-height:1.45}
 .m6bg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.m6bg span{font-size:12px;padding:5px 10px;border-radius:20px}.m6bg .bad{background:rgba(255,110,110,.18);color:#ffb3b3}.m6bg .good{background:rgba(114,228,198,.18);color:#9ff0da}
@@ -576,7 +576,7 @@ function vHist(){const M=HM.find(x=>x[0]===HK)||HM[0],[k,nm,u,goal,agg]=M,D=S.da
  const sel=HSEL&&HP!==365?HSEL:null,sd=sel?(D[sel]||{}):null;
  const list=(HP===365?bars.slice().reverse():bars.slice().reverse().filter(b=>b.v>0)).map(b=>{const dd=D[b.key]||{};const t=HP===365?new Date(b.key+'-15').toLocaleDateString('ru-RU',{month:'long',year:'numeric'}):new Date(b.key+'T12:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
   return `<div class="hli ${b.v>=goal&&HP!==365?'ok':''}" ${HP===365?`data-hmon="${b.key}"`:`data-hday="${b.key}"`}><b>${t}</b><span>${fmtv(b.v)} ${u}${HP===365&&b.n?` <small>· ${b.n} ${plur(b.n,'день','дня','дней')}${agg==='avg'?' · в среднем':''}</small>`:''}</span>${k==='sp'&&HP!==365&&(dd.wk||[]).length?`<small class="hwk">${dd.wk.map(w=>esc(w[0])+' '+w[1]+' мин').join(' · ')}</small>`:''}</div>`}).join('');
- return `<button class="mini m6back" data-tab="today">← Назад</button>
+ return `<button class="backb" data-back="today">← Назад</button>
  <section class="card wide"><div class="chips">${HM.map(([kk,n])=>`<button class="chip ${kk===HK?'on':''}" data-hk="${kk}">${n}</button>`).join('')}</div>
  <div class="chips" style="margin-top:8px">${[[7,'Неделя'],[30,'Месяц'],[365,'Год по месяцам']].map(([n,l])=>`<button class="chip ${HP===n?'on':''}" data-hp="${n}">${l}</button>`).join('')}</div></section>
  <section class="card wide"><h2>${nm} <span class="tag">${HP===7?'7 дней':HP===30?'30 дней':'12 месяцев'}${k!=='md'&&HP!==365?` · цель ${fmtv(goal)} ${u} в день`:''}</span></h2>${svg}
@@ -1137,7 +1137,7 @@ function wizard(){const st=W6.s,d=W6.d,ex=EX6[d.sp]||EX6['Здоровье'];con
  if(st===4)b=`<h2>Шаг 5 из 5 · Письмо себе</h2><p>Напиши пару слов себе, которая через полгода дойдёт до Точки Б. Письмо откроется в день 182.</p><textarea data-w6f="l" rows="4" placeholder="Привет, это я из декабря. Я знаю, что ты справилась…">${esc(d.l||'')}</textarea><div class="m6ab" style="margin-top:14px"><div><small>ТОЧКА А</small><p>${esc(d.a)}</p></div><i>→</i><div class="b"><small>ТОЧКА Б</small><p>${esc(d.b)}</p></div></div><p><b>Каждую неделю:</b> ${esc(d.act)}</p>`;
  return `<section class="card wz">${dots}${b}${nav()}</section>`}
 function w6check(){const e=$('#w6chk');if(!e||!W6)return;const v=W6.d.b||'';e.className='w6chk '+(v.length<4?'':/\d/.test(v)?'ok':'no');e.textContent=v.length<4?'':/\d/.test(v)?'✓ Измеримо — в день 182 ты точно поймёшь, дошла ли':'Добавь цифру: сколько, к какой сумме, сколько раз'}
-function vSix(){const M=S.m6;let h=`<button class="mini m6back" data-tab="goals">← К целям</button><section class="card m6hero wide">${moon(M?m6Info().d/182:.5,110)}<div><h2>${M?'Моя Точка Б':'Точка Б'}</h2><p>${M?`${esc(M.sp)} · ${m6Info().d>=182?'финиш!':'день '+(m6Info().d+1)+' из 182'}`:'Точка А — где ты сейчас. Точка Б — где хочешь быть через полгода. Ниже — как дойти от одной к другой, по шагам.'}</p>${M||W6?'':'<button class="pill" data-m6="go">Начать путь</button>'}</div></section>`;
+function vSix(){const M=S.m6;let h=`<button class="backb" data-back="goals">← Назад</button><section class="card m6hero wide">${moon(M?m6Info().d/182:.5,110)}<div><h2>${M?'Моя Точка Б':'Точка Б'}</h2><p>${M?`${esc(M.sp)} · ${m6Info().d>=182?'финиш!':'день '+(m6Info().d+1)+' из 182'}`:'Точка А — где ты сейчас. Точка Б — где хочешь быть через полгода. Ниже — как дойти от одной к другой, по шагам.'}</p>${M||W6?'':'<button class="pill" data-m6="go">Начать путь</button>'}</div></section>`;
  if(W6)return h+wizard();
  if(!M)return h+theory()+`<section class="card m6cta"><h2>Готова?</h2><p class="mute">5 коротких шагов: сфера, Точка А, Точка Б, действие недели и письмо себе. Займёт 5 минут.</p><button class="pill" data-m6="go" style="width:100%">🌗 Начать путь к Точке Б</button></section>`;
  const I=m6Info(),mo=MON6[I.m];
@@ -1175,7 +1175,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   haptic();render();setTimeout(w6check,0);if(!v.startsWith('tpl'))scrollTo(0,0);e.stopImmediatePropagation();return}
  if(d.bk==='save'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='sbudetsya-'+TK+'.json';a.click();toast('Копия сохранена');e.stopImmediatePropagation();return}
  if(d.bk==='load'){$('#bkf').click();e.stopImmediatePropagation();return}
- if(d.hist){HK=d.hist;HSEL=null;tab='hist';history.replaceState(null,'','#hist');render(true);scrollTo(0,0);e.stopImmediatePropagation();return}
+ if(d.hist){HK=d.hist;HSEL=null;goTab('hist');e.stopImmediatePropagation();return}
  if(d.hk){HK=d.hk;render();e.stopImmediatePropagation();return}
  if(d.hp){HP=+d.hp;HSEL=null;render();e.stopImmediatePropagation();return}
  if(d.ntag){NTAG=d.ntag;document.querySelectorAll('.ntg .chip').forEach(c=>c.classList.toggle('on',c.dataset.ntag===NTAG));e.stopImmediatePropagation();return}
@@ -1349,6 +1349,7 @@ const paywall=()=>`<section class="card empty wide"><div style="font-size:44px">
  ${S.goals.length?`<p style="margin:0 0 14px">На твоей карте уже ${S.goals.map(g=>esc((g.em||'')+' '+g.n)).join(', ')}</p>`:''}
  <button class="pill" data-buy="year" style="width:100%">Открыть год за ${ACC.price} ⭐</button><button class="pill alt" data-buy="gift" style="width:100%;margin-top:10px">🎁 Подарить другу</button><p class="tag" style="margin-top:12px">Около 990 ₽ за весь год. Есть подарочный код? Отправь его боту в чат.</p></section>`;
 
+let NAVD=0;const SCR={};function goTab(t){if(t===tab){scrollTo(0,0);return}SCR[tab]=scrollY;tab=t;NAVD++;history.pushState({t},'','#'+t);render(true);scrollTo(0,0)}
 function sheet(html,wide){$('#sheet').innerHTML=html;$('#sheet').classList.toggle('wide',!!wide);$('#modal').classList.add('on')}
 const closeSheet=()=>$('#modal').classList.remove('on');
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeSheet()});
@@ -1384,7 +1385,7 @@ async function buy(kind){
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab){tab=d.tab;history.replaceState(null,'','#'+tab);render();scrollTo(0,0);return}
+ if(d.tab){goTab(d.tab);return}
  if(d.buy){buy(d.buy);return}
  if(d.done){const t=S.tasks.find(x=>x.id==d.done);const _b=dayStars(TK);t.done=!t.done;t.doneOn=t.done?TK:undefined;S.doneLog[TK]=Math.max(0,(S.doneLog[TK]||0)+(t.done?1:-1));if(t.done){haptic('medium');toast('Готово! +1 к итогам дня')}save();render();if(t.done){burst(document.querySelector(`[data-done="${t.id}"]`));if(t.main)starCheck(_b)}return}
  if(d.main){const t=S.tasks.find(x=>x.id==d.main);t.main=!t.main;save();render();return}
@@ -1428,7 +1429,8 @@ document.addEventListener('submit',e=>{
  if(f.id==='gjarf'){const a=parseInt(val('#gjamt').replace(/\D/g,''));if(a){S.jars.push({n:S.goals[f.dataset.g].n,goal:a,have:0,log:[]});closeSheet();save();toast('Копилка создана — она во вкладке «Копилка»');render()}}
  if(f.id==='custom'){const a=parseInt(val('#camt').replace(/\D/g,''));if(a){closeSheet();add(S.jars[f.dataset.i],a)}}
 });
-addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(VIEWS[x]){tab=x;render()}});
+addEventListener('popstate',()=>{const x=location.hash.slice(1)||'today';if(VIEWS[x]){tab=x;NAVD=Math.max(0,NAVD-1);render(true);requestAnimationFrame(()=>scrollTo(0,SCR[x]||0))}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;e.stopImmediatePropagation();if(NAVD>0)history.back();else goTab(b.dataset.back||'today')},true);
 $('#date').textContent=today.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 
 async function load(){
