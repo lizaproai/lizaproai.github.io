@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>По шагам — планер, который собирает жизнь из хаоса</title>
+<meta name="description" content="Дела, деньги, цели, привычки и дневник — в одном месте. Планер маленьких шагов от Лизы.">
+<meta property="og:title" content="По шагам — планер, который собирает жизнь из хаоса">
+<meta property="og:description" content="Дела, деньги, цели, привычки и дневник — в одном месте. Открывается на телефоне и компьютере.">
+<meta property="og:image" content="https://lizaproai.github.io/sbudetsya/img/app/today.jpg">
+<meta name="theme-color" content="#1b1650">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f6f3ff;--mute:rgba(236,232,255,.72);--gold:#f6d48a;--gold2:#e9b45c;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#14113f;line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 72% 9%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 38% 62%,#fff 50%,transparent),radial-gradient(1px 1px at 88% 44%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 84%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 62% 78%,#fff 50%,transparent),radial-gradient(1px 1px at 94% 92%,#fff 50%,transparent),radial-gradient(1px 1px at 5% 50%,#fff 50%,transparent),
+ radial-gradient(60% 50% at 80% 0%,rgba(178,120,255,.45),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(40,170,230,.35),transparent 70%),linear-gradient(170deg,#2a1d78 0%,#1d2a8c 45%,#12205e 100%)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,64px)}
+h2{font-size:clamp(26px,4vw,42px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:10px}
+.gold{color:var(--gold)}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:linear-gradient(180deg,#ffe2a3,#e9b45c);color:#2a1d10;box-shadow:0 12px 34px rgba(233,180,92,.35)}
+.btn.alt{border:1px solid var(--line);background:rgba(255,255,255,.08)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.logo small{display:block;font-family:Manrope;font-weight:600;font-size:12px;color:var(--mute)}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:40px 0 70px}
+.eyebrow{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:14px;font-weight:700;margin-bottom:22px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:22px 0 30px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.phone{position:relative;border-radius:38px;padding:9px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08));box-shadow:0 30px 80px rgba(5,5,40,.55);max-width:330px;margin:0 auto}
+.phone img{display:block;width:100%;border-radius:30px;aspect-ratio:390/700;object-fit:cover;object-position:top}
+.hero .phones{position:relative;height:620px}
+.hero .phones .phone{position:absolute;width:62%}
+.hero .phones .p1{left:0;top:40px;transform:rotate(-5deg)}
+.hero .phones .p2{right:0;top:0;transform:rotate(4deg);z-index:1}
+section{padding:70px 0}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.pain{padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.pain b{display:block;font-size:18px;margin-bottom:6px}
+.pain span{color:var(--mute);font-size:15.5px}
+.punch{margin-top:30px;font-family:Unbounded;font-size:clamp(20px,2.6vw,28px);line-height:1.3}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.story .big{font-family:Unbounded;font-size:clamp(22px,3vw,34px);line-height:1.25;position:sticky;top:30px}
+.story .txt p{margin-bottom:16px;font-size:18px}
+.story .txt p.q{border-left:3px solid var(--gold2);padding:6px 0 6px 18px;font-size:20px;font-weight:700;color:var(--gold)}
+.sign{font-family:Unbounded;font-size:22px;margin-top:10px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.steps span{padding:9px 16px;border-radius:999px;background:rgba(246,212,138,.14);border:1px solid rgba(246,212,138,.35);font-weight:700;font-size:15px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:50px 0;border-top:1px solid var(--line)}
+.feat:nth-of-type(even) .pics{order:-1}
+.feat .tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.feat h3{font-size:clamp(22px,2.8vw,32px);margin-bottom:16px}
+.feat p{color:var(--mute);margin-bottom:12px}
+.feat ul{list-style:none;margin-top:14px}
+.feat li{padding:7px 0 7px 30px;position:relative}
+.feat li::before{content:"✦";position:absolute;left:4px;color:var(--gold)}
+.pics{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.pics .phone{width:260px;margin:0}
+.pics .phone+.phone{margin-top:60px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.why div{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.why .e{font-size:30px;margin-bottom:10px}
+.why b{display:block;font-size:17px;margin-bottom:6px}
+.why span{color:var(--mute);font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;counter-reset:n}
+.how div{padding:26px;border-radius:22px;background:var(--card);border:1px solid var(--line);counter-increment:n}
+.how div::before{content:counter(n);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--gold2);color:#2a1d10;font-family:Unbounded;font-weight:700;margin-bottom:14px}
+.final{text-align:center;padding:70px 30px;border-radius:36px;background:linear-gradient(160deg,rgba(178,120,255,.35),rgba(40,170,230,.22));border:1px solid var(--line)}
+.final p{color:var(--mute);max-width:560px;margin:16px auto 30px;font-size:18px}
+.final .cta{justify-content:center}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--gold);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:12px}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:none;transition:opacity .3s,transform .3s}.sticky.off{opacity:0;transform:translateY(20px);pointer-events:none}
+.sticky .btn{width:100%}
+@media(max-width:900px){
+ .hero,.story,.feat{grid-template-columns:1fr;gap:30px}
+ .hero{padding-top:10px}
+ .hero .phones{height:470px;max-width:420px;margin:0 auto;width:100%}
+ .story .big{position:static}
+ .feat:nth-of-type(even) .pics{order:0}
+ .pains,.how{grid-template-columns:1fr}
+ .why{grid-template-columns:1fr 1fr}
+ .pics .phone{width:46%}
+ .pics .phone+.phone{margin-top:40px}
+ .top .btn{display:none}
+ .sticky{display:block}
+ footer{padding-bottom:110px}
+ section{padding:50px 0}
+}
+@media(max-width:480px){.why{grid-template-columns:1fr}.btn{width:100%}}
+.acc{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold);font-size:1.18em;letter-spacing:0;line-height:1}
+.hl{font-style:italic;color:var(--gold);font-weight:700}
+.wq{margin:26px 0;padding:34px 34px 28px;border-radius:28px;background:#fff;color:#1d1856;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.15;box-shadow:0 20px 60px rgba(5,5,40,.35);position:relative}
+.wq::before{content:"“";position:absolute;top:-34px;left:22px;font-size:110px;color:var(--gold2);line-height:1}
+.wq small{display:block;margin-top:14px;font-family:Manrope,sans-serif;font-style:normal;font-weight:600;font-size:14px;color:#6b6796}
+.white{background:#fff;color:#1d1856;border-radius:36px;padding:60px 40px;text-align:center}
+.white .acc{color:#b07a1e}
+.story .me{display:block;width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:30px;margin-top:26px;box-shadow:0 24px 60px rgba(5,5,40,.5)}.pr{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:44px;border-radius:36px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(246,212,138,.45);box-shadow:0 30px 80px rgba(5,5,40,.45)}
+.sale{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(255,120,90,.2);border:1px solid rgba(255,140,110,.5);font-weight:800;font-size:15px;margin-bottom:18px}
+.pr ul{list-style:none}.pr li{padding:7px 0 7px 30px;position:relative}.pr li::before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:800}
+.prr{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;border-radius:28px;background:rgba(0,0,0,.2)}
+.pold{font-size:24px;color:var(--mute);text-decoration:line-through;text-decoration-color:#ff8a70;font-weight:700}
+.pnew{font-family:Unbounded;font-weight:700;font-size:clamp(46px,6vw,64px);color:var(--gold);line-height:1.1;margin:4px 0 18px}
+.tml{font-size:14px;color:var(--mute);margin-bottom:8px}
+.tm{display:flex;gap:8px;margin-bottom:24px}.tm div{min-width:64px;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid var(--line)}.tm b{display:block;font-family:Unbounded;font-size:26px;font-variant-numeric:tabular-nums}.tm span{font-size:12px;color:var(--mute)}
+.buy{width:100%;max-width:340px}
+.wish{text-align:center;padding:64px 40px}.wish p{max-width:640px;margin:0 auto 14px;font-size:19px;line-height:1.55;color:#3a3570}.wish .wt{font-family:Unbounded;font-weight:700;font-size:clamp(22px,3vw,32px);line-height:1.3;color:#1d1856}.wish .sg{font-family:Unbounded;font-weight:700;color:#1d1856}
+@media(max-width:900px){.pr{grid-template-columns:1fr;padding:24px}.prr{padding:24px 14px}.tm div{min-width:0;flex:1}.tm b{font-size:22px}.wish{padding:44px 22px}}
+.wq.sm{font-size:clamp(22px,2.6vw,28px)}
+.wq{padding:26px 28px 24px;font-size:clamp(24px,3vw,32px)}
+.wq::before{font-size:84px;top:-26px}
+.fnav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.fnav a{padding:10px 18px;border-radius:999px;border:1px solid rgba(246,212,138,.4);background:rgba(246,212,138,.1);text-decoration:none;font-weight:700;font-size:15px;transition:background .2s}
+.fnav a:hover{background:rgba(246,212,138,.25)}
+.feat{scroll-margin-top:20px}
+.why{grid-template-columns:1fr 1fr!important;gap:14px 30px!important}
+.why .wi{display:flex;gap:16px;align-items:flex-start;padding:0!important;background:none!important;border:0!important}
+.why .wi .e{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;margin:0;background:linear-gradient(160deg,rgba(246,212,138,.35),rgba(246,212,138,.1));border:1px solid rgba(246,212,138,.45)}
+.why .wi p{margin:4px 0 14px}
+@media(max-width:700px){.why{grid-template-columns:1fr!important}}
+.story .me{position:relative}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="#">По шагам ✦<small>планер для жизни без хаоса</small></a><a class="btn main" href="#price">Хочу планер</a></header>
+
+<div class="hero">
+ <div>
+  <h1>Из хаоса выходят не рывком. <em class="acc">а маленькими шагами.</em></h1>
+  <p class="lead">Дела, деньги, цели, привычки и личные мысли — в одном месте. Планер, который я сделала для себя, когда собирала свою жизнь заново.</p>
+  <div class="cta"><a class="btn main" href="#price">Хочу такой планер</a><a class="btn alt" href="app/" target="_blank" rel="noopener">Посмотреть изнутри →</a></div>
+  <p class="note">Демо открывается сразу, без регистрации</p>
+ </div>
+ <div class="phones"><div class="phone p1"><img src="img/app/money.jpg" alt="Вкладка Деньги"></div><div class="phone p2"><img src="img/app/today.jpg" alt="Главный экран планера"></div></div>
+</div>
+</div>
+
+<section><div class="wrap">
+ <h2>Если сейчас так —<br>ты <em class="acc">не одна</em></h2>
+ <div class="pains">
+  <div class="pain"><b>Просыпаешься уже уставшей</b><span>День ещё не начался, а в голове — список того, что ты не успела вчера.</span></div>
+  <div class="pain"><b>Деньги приходят и исчезают</b><span>Куда — непонятно. На важное опять не хватает, а долги никуда не деваются.</span></div>
+  <div class="pain"><b>Дела в пяти местах</b><span>В голове, в заметках, в чатах с самой собой. И всё равно что-то забываешь.</span></div>
+  <div class="pain"><b>Цели живут до февраля</b><span>В январе — большие планы. Через месяц уже не помнишь, какие.</span></div>
+  <div class="pain"><b>Жизнь проходит мимо</b><span>Ты всё время тушишь пожары, а до своего, важного, руки не доходят.</span></div>
+  <div class="pain"><b>Непонятно, за что хвататься</b><span>Всего так много, что не получается начать ни с чего.</span></div>
+ </div>
+ <p class="punch">Я знаю это состояние изнутри. <em class="acc">И знаю, как из него выйти.</em></p>
+</div></section>
+
+<section><div class="wrap"><div class="white"><p style="font-family:Unbounded;font-weight:700;font-size:clamp(22px,3vw,34px);line-height:1.3">Не нужно менять всю жизнь сразу.<br><em class="acc">Достаточно одного шага сегодня.</em></p></div></div></section>
+
+<section><div class="wrap story">
+ <p class="big">Привет, я Лиза ✦<br><span class="mute" style="font-size:.6em;font-family:Manrope;font-weight:600;display:block;margin-top:14px">Расскажу, откуда взялся этот планер</span><img class="me" src="img/liza.jpg" alt="Лиза" onerror="this.remove()"></p>
+ <div class="txt">
+  <p>Сейчас моя жизнь налажена: я путешествую, и в ней наконец спокойно. Но совсем недавно всё было иначе.</p>
+  <p>Я была по уши в долгах. По уши в депрессии. И не понимала, за что вообще ухватиться.</p>
+  <p>Тогда психолог сказал мне фразу, которая прошла через меня:</p>
+  <blockquote class="wq">«Из хаоса выходят через структуру»</blockquote>
+  <p>Не через мотивацию. Не через «возьми себя в руки». А через <em class="hl">маленькие шаги — каждый день, понемногу.</em></p>
+  <p>Я начала с обычного листочка. Записывала дела, траты, сколько спала, что ела. Потом были заметки, таблицы, приложения.</p>
+  <p>И жизнь потихоньку начала меняться:</p>
+  <div class="steps"><span>закрыла долги</span><span>наладила питание</span><span>появились интересы</span><span>ушёл хаос</span></div>
+  <p>Только всё это было разбросано по разным местам, и я бесконечно прыгала между ними. Мне захотелось собрать всё, что я и так делаю каждый день, в одно место. Сначала — просто для себя.</p>
+  <p>Так и родился планер «По шагам».</p>
+  <blockquote class="wq sm">Если он поможет кому-то навести порядок в какой-то части жизни — я буду по-настоящему рада.</blockquote>
+ </div>
+</div></section>
+
+<section id="inside"><div class="wrap">
+ <h2>Что <em class="acc">внутри</em></h2>
+ <p class="mute" style="max-width:620px;font-size:18px">Всё, что помогло мне выйти из хаоса:</p>
+
+ <div class="fnav"><a href="#f-today">Сегодня</a><a href="#f-cal">Дела и календарь</a><a href="#f-money">Деньги</a><a href="#f-goals">Цели</a><a href="#f-wheel">Колесо баланса</a><a href="#f-notes">Дневник</a><a href="#f-hist">Итоги и история</a><a href="#f-letter">Письмо себе</a></div>
+ <div class="feat" id="f-today">
+  <div><span class="tag">Сегодня</span><h3>Утро, которое начинается не с паники</h3>
+   <p>Открываешь — и сразу видишь, что важно сегодня. Без лишнего.</p>
+   <ul><li>Вода, шаги, сон, спорт, чтение — отмечаешь одним касанием</li><li>Настроение дня и привычки за неделю</li></ul></div>
+  <div class="pics"><div class="phone"><img src="img/app/today.jpg" alt="" loading="lazy"></div><div class="phone"><img src="img/app/day.jpg" alt="" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-cal">
+  <div><span class="tag">Дела и календарь</span><h3>Все дела — в одном месте, а не в голове</h3>
+   <ul><li>Расписание на день и календарь на весь месяц</li><li>Можно просто надиктовать: «завтра в 10 стоматолог, купить цветы» — и всё само встанет по местам</li><li>Тяжёлый день? Одна кнопка — и неважное переносится на завтра. Без чувства вины</li></ul></div>
+  <div class="pics"><div class="phone"><img src="img/app/cal.jpg" alt="" loading="lazy"></div><div class="phone"><img src="img/app/sched.jpg" alt="" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-money">
+  <div><span class="tag">Деньги</span><h3>Знаешь, сколько можно потратить сегодня</h3>
+   <p>То, с чего я сама начала выбираться из долгов.</p>
+   <ul><li>Бюджет на день — пересчитывается сам: потратила меньше, завтра можно больше</li><li>Пишешь как есть — «кофе 350», «зарплата 120 000» — планер поймёт</li><li>Счета, копилки на мечты, регулярные платежи</li><li>Можно спросить: «сколько я потратила на кафе в этом месяце?»</li></ul></div>
+  <div class="pics"><div class="phone"><img src="img/app/money.jpg" alt="" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-goals">
+  <div><span class="tag">Цели</span><h3>Большая цель — из маленьких понятных шагов</h3>
+   <ul><li>Карта целей: каждая цель разбита на шаги, и видно, сколько уже пройдено</li><li>«Точка Б» — полгода на одну большую перемену: где ты сейчас, где хочешь быть и что делать каждый месяц</li><li>Каждый день один простой вопрос: что я могу сделать сегодня, чтобы стать на миллиметр ближе?</li></ul></div>
+  <div class="pics"><div class="phone"><img src="img/app/goals.jpg" alt="" loading="lazy"></div><div class="phone"><img src="img/app/six.jpg" alt="" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-wheel">
+  <div><span class="tag">Колесо баланса</span><h3>Видно, какая часть жизни просела</h3>
+   <p>Здоровье, работа, деньги, отношения, отдых, развитие. Отмечаешь, как сейчас, — и планер подсказывает, с чего начать.</p></div>
+  <div class="pics"><div class="phone"><img src="img/app/wheel.jpg" alt="" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-notes">
+  <div><span class="tag">Дневник</span><h3>Место для своих мыслей</h3>
+   <p>Идеи, чувства, благодарности, важное. Отдельная вкладка, только для тебя. Можно надиктовать голосом, когда нет сил писать.</p></div>
+  <div class="pics"><div class="phone"><img src="img/app/notes.jpg" alt="" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-hist">
+  <div><span class="tag">Итоги и история</span><h3>Видишь, что ты не стоишь на месте</h3>
+   <p>Самое ценное, когда выбираешься из ямы, — увидеть, что движение есть. Каждый день, неделя и месяц сохраняются: сон, шаги, спорт, вода, настроение. </p><p>А ещё — <b style="color:var(--ink)">награды</b> за маленькие победы: неделя с нормой воды, 100 закрытых дел, режим сна. Новая награда выскакивает сама, с салютом, а все полученные можно посмотреть и отследить.</p></div>
+  <div class="pics"><div class="phone"><img src="img/app/medal.jpg" alt="Новая награда" loading="lazy"></div><div class="phone"><img src="img/app/medals.jpg" alt="Все награды" loading="lazy"></div></div>
+ </div>
+
+ <div class="feat" id="f-letter">
+  <div><span class="tag">Письмо себе</span><h3>Письмо, которое откроется 31 декабря 2027</h3>
+   <p>Напиши себе — о чём мечтаешь, чего боишься, что хочешь сказать себе через год. Письмо запечатывается и откроется только в конце года.</p></div>
+  <div class="pics"><div class="phone"><img src="img/app/letter.jpg" alt="" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Почему это <em class="acc">работает</em></h2>
+ <div class="why">
+  <div class="wi"><span class="e">🪜</span><p><b>Маленькие шаги</b><span>Не «изменить жизнь к понедельнику», а один понятный шаг на сегодня.</span></p></div>
+  <div class="wi"><span class="e">🫶</span><p><b>Без чувства вины</b><span>Пропустила неделю — просто открываешь и продолжаешь. Планер не ругает.</span></p></div>
+  <div class="wi"><span class="e">🧩</span><p><b>Всё в одном месте</b><span>Дела, деньги, цели и мысли не надо искать по пяти приложениям.</span></p></div>
+  <div class="wi"><span class="e">📈</span><p><b>Видно прогресс</b><span>Когда видишь, сколько уже сделано, руки не опускаются.</span></p></div>
+ </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+ <div class="pr">
+  <div class="prl">
+   <h2>Планер <em class="acc">«По шагам»</em></h2>
+   <ul>
+    <li>Сегодня, календарь и расписание</li>
+    <li>Деньги: бюджет на день, счета, копилки</li>
+    <li>Цели и «Точка Б» — полгода на одну перемену</li>
+    <li>Колесо баланса, привычки, вода, сон, шаги</li>
+    <li>Дневник и письмо себе на 31.12.2027</li>
+    <li>365 цитат — на каждый день года</li>
+    <li>На телефоне и компьютере, ничего не скачивать</li>
+   </ul>
+  </div>
+  <div class="prr">
+   <div class="pold" id="pold">2 590 ₽</div>
+   <div class="pnew" id="pnew">1 990 ₽</div>
+   <div class="tml" id="tml">До конца акции осталось</div>
+   <div class="tm" id="tm"><div><b id="td">00</b><span>дней</span></div><div><b id="th">00</b><span>часов</span></div><div><b id="tmi">00</b><span>минут</span></div><div><b id="ts">00</b><span>секунд</span></div></div>
+   <a class="btn main buy" id="buy" href="https://ig.me/m/petrova.liza.ai" target="_blank" rel="noopener">Забрать за 1 990 ₽</a>
+   <p class="note">Доступ на весь 2027 год. Оплата один раз, без подписки.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap"><div class="final">
+ <h2>Начни с <em class="acc">одного маленького</em> шага</h2>
+ <p>Не нужно менять всю жизнь сразу. Достаточно сегодня записать одно дело — и сделать его.</p>
+ <div class="cta"><a class="btn main" href="#price">Забрать планер</a><a class="btn alt" href="app/" target="_blank" rel="noopener">Посмотреть демо</a></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:800px">
+ <h2>Вопросы</h2>
+ <details><summary>Нужно что-то скачивать?</summary><p>Нет. Планер открывается по ссылке на телефоне и на компьютере. Его можно добавить на экран телефона, и он будет открываться как обычное приложение.</p></details>
+ <details><summary>Я никогда не вела планеры. Справлюсь?</summary><p>Да. Начни только с вкладки «Сегодня»: отметь воду, сон и одно дело. Всё остальное — когда захочется. Можно даже ничего не печатать, а просто надиктовать.</p></details>
+ <details><summary>А если я заброшу на неделю?</summary><p>Ничего страшного, так бывает у всех. Планер не ругает и не сгорает: просто открываешь и продолжаешь с того дня, где ты сейчас.</p></details>
+ <details><summary>Мои записи кто-то увидит?</summary><p>Дневник и письмо себе — это твоё личное пространство. Они никуда не публикуются и никому не отправляются.</p></details>
+ <details><summary>Можно посмотреть до покупки?</summary><p>Да — <a href="app/" target="_blank" rel="noopener">открой демо</a>. Там все вкладки уже заполнены примером, чтобы было видно, как всё работает. Твой планер откроется пустым и будет заполняться твоим.</p></details>
+ <details><summary>Сколько стоит?</summary><p>Сейчас — <b class="pv">1 990 ₽</b> вместо 2 590 ₽. Оплата один раз, доступ на весь 2027 год.</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="white wish">
+ <p class="wt">Пусть следующий год будет не про «надо», а про <em class="acc">«хочу»</em>.</p>
+ <p>Пусть в нём будет меньше хаоса и больше тишины внутри. Пусть долги закрываются, сон возвращается, а на своё — наконец находится время.</p>
+ <p>Пусть каждый маленький шаг складывается во что-то большое. И пусть всё, что ты задумала, получится.</p>
+ <p class="wt" style="margin-top:22px"><em class="acc">По шагам.</em> ✦</p>
+</div></div></section>
+<footer><div class="wrap">«По шагам» — планер для жизни без хаоса · <a href="https://instagram.com/petrova.liza.ai" target="_blank" rel="noopener">Instagram</a> · <a href="https://t.me/lizaproai" target="_blank" rel="noopener">Telegram-канал</a></div></footer>
+<div class="sticky off" id="stk"><a class="btn main" href="#price">Хочу планер</a></div>
+<script>const k=document.getElementById('stk'),c=document.querySelector('.hero .cta'),f=document.getElementById('price');addEventListener('scroll',()=>{const a=c.getBoundingClientRect().bottom<0,b=f.getBoundingClientRect().top<innerHeight;k.classList.toggle('off',!a||b)},{passive:true})</script>
+<script>(function(){const END=new Date('2026-12-24T23:59:59+03:00').getTime();const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,'0');
+function t(){let d=END-Date.now();if(d<=0){$('pold').style.display='none';$('pnew').textContent='2 590 ₽';$('tml').textContent='Акция закончилась';$('tm').style.display='none';$('buy').textContent='Забрать за 2 590 ₽';document.querySelectorAll('.sale').forEach(e=>e.style.display='none');document.querySelectorAll('.pv').forEach(e=>e.parentNode.innerHTML='2 590 ₽. Оплата один раз, доступ на весь 2027 год.');return}
+d=Math.floor(d/1000);$('td').textContent=z(Math.floor(d/86400));$('th').textContent=z(Math.floor(d%86400/3600));$('tmi').textContent=z(Math.floor(d%3600/60));$('ts').textContent=z(d%60);setTimeout(t,1000)}t()})()</script>
+</body>
+</html>
