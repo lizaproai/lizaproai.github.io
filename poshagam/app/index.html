@@ -673,6 +673,7 @@ function parsePhrase(txt){
  const out=[];let ctxDay=TK;
  const parts=txt.replace(/\s+(?:потом|затем|а ещё|а еще|и ещё|и еще)\s+/gi,', ').split(/[,.;!?\n]+/).map(s=>s.trim()).filter(s=>s.length>1);
  for(let p of parts){
+  {const nm=p.match(/^(?:и\s+)?(?:запиши\s+(?:в\s+дневник\s+)?)?(?:мысль|заметк[ау]|в\s+дневник)[\s:—-]+(.{2,})$/i);if(nm){const t=nm[1].trim();out.push({type:'note',t:t[0].toUpperCase()+t.slice(1),label:t});continue}}
   const low=p.toLowerCase();
   // день
   let day=null;
