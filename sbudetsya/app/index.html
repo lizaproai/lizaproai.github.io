@@ -1017,15 +1017,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* === темы === */
 const THEMES=[['aurora','Северное сияние','linear-gradient(135deg,#4a2fe0,#2f6bff 55%,#12c2c9)'],['mulled','Глинтвейн','linear-gradient(135deg,#7a1240,#c8343f 55%,#f0a13a)'],['pine','Ёлка','linear-gradient(135deg,#06301f,#0f6b46 55%,#1fae84)'],['lilac','Сирень','linear-gradient(135deg,#3f1d78,#8e4fd0 55%,#e59ad0)'],['night','Звёздная ночь','linear-gradient(135deg,#0a0f24,#1d2a63)']];
 
-function themeWipe(c,th){const W=innerWidth,H=innerHeight,M=Math.hypot(W,H)+40,D=1300;let z=document.getElementById('zap');if(!z){z=document.createElement('canvas');z.id='zap';document.body.appendChild(z)}z.width=W;z.height=H;z.style.display='block';const x=z.getContext('2d');
- const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const t0=performance.now();
+function themeWipe(c,th){const W=innerWidth,H=innerHeight,M=Math.hypot(W,H)+60,D=1500;let z=document.getElementById('zap');if(!z){z=document.createElement('canvas');z.id='zap';document.body.appendChild(z)}z.width=W;z.height=H;z.style.display='block';const x=z.getContext('2d');
+ const ease=t=>1-Math.pow(1-t,3)*(1-t*.0);const t0=performance.now();
  const bolt=(r,amp,step)=>{x.beginPath();for(let a=90;a<=180.01;a+=step){const rad=a*Math.PI/180,rr=r+(Math.random()-.5)*amp;const px=W+rr*Math.cos(rad),py=rr*Math.sin(rad);a===90?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()};
  function fr(now){const p=Math.min(1,(now-t0)/D),r=ease(p)*M;c.style.clipPath=`circle(${r}px at 100% 0%)`;x.clearRect(0,0,W,H);
-  if(p<1&&r>4){const fade=p<.85?1:(1-p)/.15;x.globalAlpha=fade;x.lineCap='round';x.lineJoin='round';
-   x.shadowColor='rgba(190,220,255,1)';x.shadowBlur=22;x.strokeStyle='rgba(200,225,255,.35)';x.lineWidth=10;bolt(r,6,4);
-   x.shadowBlur=12;x.strokeStyle='#eef6ff';x.lineWidth=2.2;bolt(r,16,2.2);
-   x.shadowBlur=0;x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1;bolt(r-6,22,3);
-   for(let i=0;i<3;i++){if(Math.random()<.55){const a=(90+Math.random()*90)*Math.PI/180;let px=W+r*Math.cos(a),py=r*Math.sin(a);x.beginPath();x.moveTo(px,py);for(let k=0;k<4;k++){px+=Math.cos(a)*(8+Math.random()*14)+(Math.random()-.5)*14;py+=Math.sin(a)*(8+Math.random()*14)+(Math.random()-.5)*14;x.lineTo(px,py)}x.strokeStyle='rgba(235,245,255,.8)';x.lineWidth=1.2;x.shadowBlur=10;x.stroke()}}
+  if(p<1&&r>4){const fade=p<.8?1:(1-p)/.2;x.globalAlpha=fade;const a0=Math.max(0,r-46),sp=r+14-a0,f=d=>Math.min(1,Math.max(0,(d-a0)/sp));
+   const g=x.createRadialGradient(W,0,a0,W,0,r+14);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(f(r-26),'rgba(255,255,255,.05)');g.addColorStop(f(r-12),'rgba(255,255,255,.22)');g.addColorStop(f(r-6),'rgba(255,255,255,.7)');g.addColorStop(f(r-3),'rgba(255,255,255,.98)');g.addColorStop(f(r-.5),'rgba(190,205,235,.75)');g.addColorStop(f(r+3),'rgba(20,24,60,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
+   x.fillStyle=g;x.fillRect(0,0,W,H);
+   const ig=x.createLinearGradient(W-r,0,W,r);ig.addColorStop(0,'rgba(255,170,220,.45)');ig.addColorStop(.5,'rgba(180,255,240,.4)');ig.addColorStop(1,'rgba(190,200,255,.45)');
+   x.strokeStyle=ig;x.lineWidth=3;x.beginPath();x.arc(W,0,Math.max(1,r-15),Math.PI/2,Math.PI);x.stroke();
+   const ang=(100+70*p)*Math.PI/180,sx=W+(r-5)*Math.cos(ang),sy=(r-5)*Math.sin(ang),sg=x.createRadialGradient(sx,sy,0,sx,sy,70);sg.addColorStop(0,'rgba(255,255,255,.75)');sg.addColorStop(.35,'rgba(255,255,255,.18)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fillRect(sx-70,sy-70,140,140);
    x.globalAlpha=1}
   if(p<1)requestAnimationFrame(fr);else{setTheme(th);requestAnimationFrame(()=>{c.style.clipPath='';c.className='';z.style.display='none';window.CUR=0})}}
  requestAnimationFrame(fr)}
