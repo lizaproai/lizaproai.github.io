@@ -34,14 +34,17 @@ button:active{transform:scale(.94)}
 /* шапка: северное сияние */
 .hero{padding:26px 22px 30px;position:relative;overflow:hidden;border-radius:0 0 32px 32px;background:linear-gradient(180deg,rgba(17,25,54,.2),rgba(17,25,54,.65));border-bottom:1px solid var(--line)}
 .hero .aur{position:absolute;inset:-40% -20% auto;height:180%;pointer-events:none;filter:blur(38px);opacity:.55}
-.hero .aur i{position:absolute;width:70%;height:38%;border-radius:50%;mix-blend-mode:screen;animation:aur 14s ease-in-out infinite alternate}
+.hero .aur i{position:absolute;width:70%;height:38%;border-radius:50%;mix-blend-mode:screen}
 .hero .aur i:nth-child(1){background:#2fd3a8;left:-5%;top:22%;transform:rotate(-14deg)}
 .hero .aur i:nth-child(2){background:#7b6cff;left:30%;top:12%;transform:rotate(10deg);animation-duration:18s;animation-delay:-5s}
 .hero .aur i:nth-child(3){background:#c77dff;left:55%;top:30%;width:45%;animation-duration:11s;animation-delay:-8s;opacity:.7}
 @keyframes aur{0%{translate:0 0;scale:1 1}50%{translate:6% 8%;scale:1.15 .8}100%{translate:-6% -4%;scale:.9 1.2}}
 .hero .moon{position:absolute;right:22px;top:20px;width:64px;height:64px;border-radius:50%;box-shadow:inset -14px 6px 0 0 #ffe6a8;filter:drop-shadow(0 0 18px rgba(255,230,168,.55));animation:moon 9s ease-in-out infinite;transform:rotate(-20deg)}
 @keyframes moon{50%{translate:0 -6px}}
-#fsb{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:18px;cursor:pointer;display:none}#fsb:hover{background:rgba(255,255,255,.16)}@media(max-width:899px){#fsb{display:none!important}}
+#thc{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.1);font-size:20px;cursor:pointer;transition:transform .3s}#thc:hover{transform:rotate(-12deg) scale(1.06)}#thc:active{transform:scale(.9)}
+::view-transition-old(root){animation:none}::view-transition-new(root){animation:thwipe 1.1s cubic-bezier(.65,0,.25,1)}@keyframes thwipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:899px){.hero .moon{right:70px!important}}@media(min-width:900px){.hero .moon{right:140px!important}}
+#fsb{position:absolute;top:14px;right:66px;z-index:3;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:18px;cursor:pointer;display:none}#fsb:hover{background:rgba(255,255,255,.16)}@media(max-width:899px){#fsb{display:none!important}}
 .hero .date{font-size:14px;color:var(--mute);position:relative}
 .hero .date::first-letter{text-transform:uppercase}
 .hero h1{font-size:clamp(24px,6.6vw,40px);margin:8px 0 6px;max-width:calc(100% - 70px);overflow-wrap:anywhere;position:relative;background:linear-gradient(90deg,#fff,#ffe6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -372,10 +375,10 @@ body.winter section.card:not(:first-child){margin-top:24px}
 <div class="app">
   <header class="hero">
     <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="moon" aria-hidden="true"></div>
-    <button id="fsb" title="Открыть на весь экран" aria-label="На весь экран">⛶</button><div class="date" id="date"></div>
+    <button id="thc" title="Сменить цвет" aria-label="Сменить цвет">🎨</button><button id="fsb" title="Открыть на весь экран" aria-label="На весь экран">⛶</button><div class="date" id="date"></div>
     <h1 id="title">Сбудется</h1>
     <p id="sub">Твой планер на 2027 год</p>
-    <div class="cd" id="cd"></div> <button class="cd" id="thb" style="cursor:pointer;font:inherit;font-size:13px">🎨 Цвет</button>
+    <div class="cd" id="cd"></div>
   </header>
   <main id="view"><div class="loading">Загружаю твой планер…</div></main>
 </div>
@@ -718,10 +721,10 @@ document.body.classList.add(SEASON);
   for(let i=0;i<n;i++)st.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.1+.3)*d,p:Math.random()*6.3,s:.6+Math.random()*1.8,g:Math.random()<.12})}
  size();addEventListener('resize',size);
  let last=0,busy=0;addEventListener('pointerdown',()=>busy=performance.now(),true);addEventListener('keydown',()=>busy=performance.now(),true);
- function f(t){if(rm)return;requestAnimationFrame(f);if(document.hidden||t-last<42||t-busy<900||document.querySelector('#modal.on'))return;last=t;t/=1000;x.clearRect(0,0,W,H);
+ function f(t){t=7;x.clearRect(0,0,W,H);
   for(const s of st){const a=.35+.65*Math.abs(Math.sin(t*s.s*.6+s.p));x.globalAlpha=a;x.fillStyle=s.g?'#ffe6a8':'#dfe6ff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
   if(!f.sn){f.sn=[];const dd=1;for(let i=0;i<Math.round(innerWidth/(SEASON==='summer'?14:8));i++)f.sn.push({x:Math.random()*W,y:Math.random()*H,r:(1.2+Math.random()*2.6)*dd,v:(.4+Math.random()*1.1)*dd,w:Math.random()*6.3,rot:Math.random()*6.3,c:Math.random()})}
-  for(const q of f.sn){const up=SEASON==='summer';q.y+=up?-q.v*.4:q.v*(SEASON==='winter'?1:.7);q.x+=Math.sin(t*.8+q.w)*(SEASON==='winter'?.5:1.1);q.rot+=.02;
+  if(0)for(const q of f.sn){const up=SEASON==='summer';q.y+=up?-q.v*.4:q.v*(SEASON==='winter'?1:.7);q.x+=Math.sin(t*.8+q.w)*(SEASON==='winter'?.5:1.1);q.rot+=.02;
    if(q.y>H+10){q.y=-10;q.x=Math.random()*W}if(q.y<-10){q.y=H+10;q.x=Math.random()*W}
    x.save();x.translate(q.x,q.y);x.rotate(q.rot);
    if(SEASON==='winter'){x.globalAlpha=.8;x.fillStyle='#fff';x.beginPath();x.arc(0,0,q.r,0,7);x.fill();if(q.r>3.4){x.strokeStyle='#fff';x.lineWidth=1;for(let k=0;k<3;k++){x.rotate(1.047);x.beginPath();x.moveTo(-q.r*2.2,0);x.lineTo(q.r*2.2,0);x.stroke()}}}
@@ -729,10 +732,10 @@ document.body.classList.add(SEASON);
    else if(SEASON==='summer'){x.globalAlpha=.4+.6*Math.abs(Math.sin(t*2+q.w));x.fillStyle='#ffe98a';x.shadowColor='#ffe98a';x.shadowBlur=12;x.beginPath();x.arc(0,0,q.r*.9,0,7);x.fill()}
    else{x.globalAlpha=.85;x.fillStyle=q.c<.33?'#ffb347':q.c<.66?'#e8653a':'#f4d35e';x.beginPath();x.ellipse(0,0,q.r*2.2,q.r*1.1,0,0,7);x.fill()}
    x.restore()}
-  if(!sh&&Math.random()<.004)sh={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};
+  if(0&&!sh&&Math.random()<.004)sh={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};
   if(sh){sh.l+=14;const L=Math.min(sh.l,160),gx=sh.x-sh.l*1.2,gy=sh.y+sh.l*.55;const g=x.createLinearGradient(gx,gy,gx+L*1.2,gy-L*.55);g.addColorStop(0,'rgba(255,230,168,1)');g.addColorStop(1,'rgba(255,230,168,0)');x.globalAlpha=Math.max(0,1-sh.l/700);x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+L*1.2,gy-L*.55);x.stroke();if(sh.l>700)sh=null}
   x.globalAlpha=1}
- requestAnimationFrame(f)})();
+ f(0);addEventListener('resize',()=>f(0))})();
 /* === небо желаний === */
 function skySvg(){
  const n=S.goals.length,W=400,H=230;let bg='';for(let i=0;i<60;i++){const a=(i*137.5)%400,b=(i*71.3+i*i*3)%H;bg+=`<circle cx="${a}" cy="${b}" r="${(i%3)*.4+.4}" fill="#cfd6ff" opacity="${.2+(i%5)*.1}"/>`}
@@ -995,6 +998,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.set){const k=d.set,L={st:['👟 Шаги','шагов',1000],sp:['🏋️ Спорт','минут',5],sl:['🌙 Сон','часов',.5],rd:['📖 Чтение','страниц',1]}[k];
   sheet(`<h2>${L[0]}</h2><p class="mute">Сколько ${L[1]} ${SEL===TK?'сегодня':'в этот день'}? Введи точное число.</p><form class="add" id="setf" data-f="${k}"><input id="setv" type="number" inputmode="decimal" step="${L[2]<1?'0.5':'1'}" min="0" value="${DAY(SEL)[k]||''}" placeholder="0" style="font-size:22px"><button class="sq" aria-label="Сохранить">✓</button></form><button class="pill alt" data-close>Отмена</button>`);setTimeout(()=>$('#setv')&&$('#setv').focus(),80);e.stopImmediatePropagation();return}
+ if(b.id==='thc'){const i=THEMES.findIndex(t=>t[0]===document.body.dataset.th),n=THEMES[(i+1)%THEMES.length][0];const go=()=>{setTheme(n);render()};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(go);else go();return}
  if(b.id==='thb'){const cur=document.body.dataset.th;sheet(`<h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div><button class="pill" data-close style="margin-top:14px">Готово</button>`);return}
  if(d.th){setTheme(d.th);if($('#modal').classList.contains('on'))$('#sheet').querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===d.th));render();e.stopImmediatePropagation();return}
 },true);
@@ -1404,7 +1408,7 @@ $('#date').textContent=today.toLocaleDateString('ru-RU',{weekday:'long',day:'num
 async function load(){
  if(LOCAL){let st={};try{st=JSON.parse(localStorage.getItem('sb_state')||'{}')}catch(e){}S={...empty(),...st};try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}loadRates();
   if(!S.goals.length&&!S.tasks.length&&!location.hash)tab='goals';render();if(!localStorage.getItem('sb_hi')){localStorage.setItem('sb_hi','1');setTimeout(()=>toast('Это твой планер — всё сохраняется на этом телефоне'),600)}return}
- if(DEMO){S=demoSeed();document.body.insertAdjacentHTML('afterbegin','<div class="demo">Это пример: Япония, траты, дела — выдуманные, чтобы показать, как всё работает. У покупателя планер открывается пустым и заполняется своим</div>');render();return}
+ if(DEMO){S=demoSeed();if(!/[?&]reel=1/.test(location.search))document.body.insertAdjacentHTML('afterbegin','<div class="demo">Это пример: Япония, траты, дела — выдуманные, чтобы показать, как всё работает. У покупателя планер открывается пустым и заполняется своим</div>');render();return}
  try{const r=await api('GET','/api/state');S={...empty(),...r.state};ACC=r.access;BOT=r.bot;loadRates();LETTER_DATE=r.letterDate||LETTER_DATE;
   if(!S.goals.length&&!S.tasks.length&&!location.hash)tab='goals';render()}
  catch(e){$('#view').innerHTML='<div class="loading">Не получилось загрузить планер. Закрой и открой ещё раз.</div>'}
