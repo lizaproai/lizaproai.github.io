@@ -1597,7 +1597,7 @@ function magicIntro(opt){opt=opt||{};
      const am=(a0+a1)/2;x.globalAlpha=E(wheel*1.6-.5);x.fillStyle='#fff3d6';x.font=`600 ${Math.max(11,R*.105)}px Manrope,system-ui,sans-serif`;x.fillText(SEC[i],cx+Math.cos(am)*R*.64,cy+Math.sin(am)*R*.64);x.globalAlpha=1}
     x.fillStyle=`rgba(255,243,214,${wheel})`;x.beginPath();x.arc(cx,cy,R*.05,0,7);x.fill()}}
   const sp=E((t-2.4)/1.6);if(sp>0&&sp<1){x.fillStyle='#fff3d6';x.globalAlpha=(1-sp)*.9;for(const k of sparks){const d=R*(1+sp*k.v*1.6);x.fillRect(cx+Math.cos(k.a)*d-k.s/2,cy+Math.sin(k.a)*d-k.s/2,k.s,k.s)}x.globalAlpha=1}
-  if(title>0){x.textAlign='center';x.textBaseline='middle';x.globalAlpha=title;x.fillStyle='#fff';x.font=`600 ${Math.min(34,W*.064)}px Unbounded,Manrope,sans-serif`;x.fillText(S.name?`${S.name}, это твой 2027`:'Это твой 2027',cx,cy+R*1.35+14*(1-title));
+  if(title>0){x.textAlign='center';x.textBaseline='middle';x.globalAlpha=title;x.fillStyle='#fff';x.font=`600 ${Math.min(34,W*.064)}px Unbounded,Manrope,sans-serif`;x.fillText(S.name&&!/[?&]reel=1/.test(location.search)?`${S.name}, это твой 2027`:'Это твой 2027',cx,cy+R*1.35+14*(1-title));
    x.fillStyle=`rgb(${GOLD})`;x.font=`italic 500 ${Math.min(26,W*.06)}px "Cormorant Garamond",Georgia,serif`;x.fillText('по шагам ✦',cx,cy+R*1.35+42+14*(1-title));x.globalAlpha=1}
   if(t>(opt.hold?999:6.6))finish();
   if(opt.hold&&t>6.6){x.globalAlpha=.35;x.fillStyle='#fff';x.font='400 26px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('✕',W-40,40);x.globalAlpha=1}
