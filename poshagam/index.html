@@ -140,6 +140,21 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 .usd{font-size:.42em;-webkit-text-fill-color:var(--mute);color:var(--mute);filter:none;font-family:Manrope;font-weight:700;vertical-align:middle;margin-left:8px}
 .pays{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.pays span{font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.1);color:#e9ecff}
 .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}.vs div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}.vs b{display:block;font-size:17px;margin-bottom:6px}.vs span{color:var(--mute);font-size:15px}
+.qz{max-width:760px;margin:0 auto;background:rgba(255,255,255,.06);border:1px solid rgba(242,196,109,.35);border-radius:28px;padding:clamp(22px,4vw,40px);text-align:center}
+.qzk{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.qz h3{font-family:Unbounded;font-size:clamp(18px,2.4vw,24px);margin:6px 0 4px}
+.qzd{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.qzd i{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.18)}.qzd i.on{background:var(--gold)}
+.qzc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
+.qzc button{font:600 15px Manrope,sans-serif;color:#eef;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px;cursor:pointer}
+.qzc button.on{background:var(--gold);color:#1a1530;border-color:transparent;font-weight:800}
+.qzs{font-weight:800;margin:18px 0 8px;color:#dfe3ff}
+.qzf{display:flex;gap:8px;max-width:460px;margin:0 auto}.qzf input,.qzi{flex:1;font:16px Manrope,sans-serif;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,40,.5);color:#fff;min-width:0}
+.qzi{display:block;width:100%;max-width:460px;margin:12px auto 18px;box-sizing:border-box}
+.qzf button{width:48px;border:0;border-radius:14px;background:var(--gold);color:#1a1530;font-size:22px;font-weight:800;cursor:pointer}
+.qz .btn[disabled]{opacity:.45;pointer-events:none}
+.qzw{font-family:Unbounded;font-weight:700;color:var(--gold);font-size:clamp(18px,2.6vw,26px);margin:4px 0 16px}
+.qzg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 18px}.qzg div{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;text-align:left}.qzg span{font-size:26px}
+.qzr .btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:380px;margin:0 auto;box-sizing:border-box}.qz button.btn{color:#fff;font:inherit;font-weight:700;cursor:pointer}.qz button.btn.main{color:#1a1530}
 </style>
 </head>
 <body>
@@ -151,12 +166,38 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
   <h1>Из хаоса выходят не рывком. <em class="acc">а маленькими шагами.</em></h1>
   <p class="lead">Дела, деньги, цели, привычки и личные мысли — в одном месте. Планер, который я сделала для себя, когда собирала свою жизнь заново.</p>
   <div class="cta"><a class="btn main" href="#price">Хочу такой планер</a><a class="btn alt" href="app/" target="_blank" rel="noopener">Посмотреть изнутри →</a></div>
-  <p class="note">Демо открывается сразу, без регистрации</p>
+  <p class="note">Демо открывается сразу, без регистрации · <a href="#quiz" style="color:var(--gold)">Не знаешь, чего хочешь? Пройди тест →</a></p>
  </div>
  <div class="phones"><div class="phone p1"><img src="img/app/money.jpg" alt="Вкладка Деньги"></div><div class="phone p2"><video class="hv" src="img/reel.mp4" poster="img/reel.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Как выглядит планер"></video></div></div>
 </div>
 </div>
 
+
+<section id="quiz"><div class="wrap"><div class="qz">
+ <p class="qzk">Тест на 1 минуту</p>
+ <h2>Чего ты <em class="acc">на самом деле</em> хочешь в 2027?</h2>
+ <p class="mute" style="margin:6px 0 18px">Многие не знают, чего хотят, — и это нормально. Ответь на три вопроса, и увидишь свой 2027 одной картой.</p>
+ <div id="qzb"></div>
+</div></div></section>
+<script>(function(){
+const P=[['😮‍💨','Устаю, плохо сплю, нет сил','Здоровье','💪'],['💸','Не хватает денег, есть долги','Деньги','💰'],['💼','Работа не радует, хочу своё','Работа','💼'],['💔','Одиноко или в отношениях не то','Отношения','❤️'],['🏚️','Дома хаос, хочу свой угол','Дом','🏡'],['🐢','Стою на месте, хочу расти','Развитие','🎓'],['🧳','Давно никуда не выбиралась','Путешествия','✈️'],['🌪️','Тревожно, нет покоя внутри','Спокойствие','🌿'],['🪞','Не нравлюсь себе в зеркале','Красота','💅']];
+const H={'Здоровье':['Высыпаться','Спорт 3 раза в неделю','Минус 5 кг'],'Деньги':['Закрыть долги','Подушка безопасности','Доход ×1,5'],'Работа':['Новая работа','Своё дело','Повышение'],'Отношения':['Встретить своего человека','Больше времени с близкими','Новые друзья'],'Дом':['Своя квартира','Ремонт','Порядок дома'],'Развитие':['Выучить язык','Новая профессия','Читать 20 книг'],'Путешествия':['Отпуск на море','Страна мечты','Путешествие с мамой'],'Спокойствие':['Меньше тревожиться','Отдыхать без вины','Научиться говорить «нет»'],'Красота':['Уход за собой','Новый образ','Полюбить своё тело']};
+const PH={'Путешествия':'Например: Португалия','Деньги':'Например: закрыть кредитку','Работа':'Например: свой кабинет','Здоровье':'Например: пробежать 10 км','Отношения':'Например: свадьба','Дом':'Например: переехать','Развитие':'Например: испанский','Спокойствие':'Например: перестать себя ругать','Красота':'Например: сделать зубы'};
+let st=1,sp=[],g=[],who='';const b=document.getElementById('qzb');const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dots=()=>`<div class="qzd">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+function draw(){let h='';
+ if(st===1)h=`${dots()}<h3>Где сейчас больнее всего?</h3><p class="mute">Выбери до трёх.</p><div class="qzc">${P.map((q,i)=>`<button class="${sp.includes(q[2])?'on':''}" data-p="${i}">${q[0]} ${q[1]}</button>`).join('')}</div><button class="btn main" data-n="2" ${sp.length?'':'disabled'}>Дальше</button>`;
+ if(st===2)h=`${dots()}<h3>31 декабря 2027. Ты счастлива.<br>Что уже случилось?</h3><p class="mute">Напиши своими словами или выбери подсказку. До пяти целей.</p>${sp.map((s,si)=>{const q=P.find(x=>x[2]===s);return `<p class="qzs">${q[3]} ${s}</p><form class="qzf" data-s="${si}"><input placeholder="${PH[s]}" maxlength="60"><button aria-label="Добавить">+</button></form><div class="qzc">${g.filter(x=>x.s===s&&x.own).map(x=>`<button class="on" data-x="${e(x.n)}">✦ ${e(x.n)} ✕</button>`).join('')}${H[s].map(n=>`<button class="${g.some(x=>x.n===n)?'on':''}" data-h="${e(n)}" data-hs="${s}">${n}</button>`).join('')}</div>`}).join('')}<button class="btn main" data-n="3" ${g.length?'':'disabled'}>Дальше</button>`;
+ if(st===3)h=`${dots()}<h3>Какой ты хочешь быть в конце 2027?</h3><p class="mute">Три слова о себе.</p><input id="qzw" class="qzi" maxlength="60" placeholder="спокойная, сильная, свободная" value="${e(who)}"><button class="btn main" data-n="4">Посмотреть мой 2027</button>`;
+ if(st===4)h=`<div class="qzr"><p class="qzk">Твой 2027</p>${who?`<p class="qzw">${e(who)}</p>`:''}<div class="qzg">${g.map(x=>{const q=P.find(y=>y[2]===x.s);return `<div><span>${q[3]}</span><b>${e(x.n)}</b></div>`}).join('')}</div><p>В планере «По шагам» каждая цель разложится на маленькие шаги, а бот будет каждый день напоминать о них — утром дела, вечером что получилось.</p><a class="btn main" href="#price">Хочу свой 2027 в планер</a><button class="btn alt" data-n="1" style="margin-top:10px">Пройти заново</button></div>`;
+ b.innerHTML=h}
+b.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.p!==undefined){const s=P[+d.p][2],k=sp.indexOf(s);if(k>=0){sp.splice(k,1);g=g.filter(x=>x.s!==s)}else if(sp.length<3)sp.push(s);draw();return}
+ if(d.h!==undefined){const k=g.findIndex(x=>x.n===d.h);if(k>=0)g.splice(k,1);else if(g.length<5)g.push({n:d.h,s:d.hs});draw();return}
+ if(d.x!==undefined){g=g.filter(x=>!(x.own&&e(x.n)===d.x));draw();return}
+ if(d.n){if(st===3)who=(document.getElementById('qzw').value||'').trim();if(d.n==='1'){sp=[];g=[];who=''}st=+d.n;draw();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}});
+b.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,i=f.querySelector('input'),v=i.value.trim();if(!v||g.length>=5)return;g.push({n:v[0].toUpperCase()+v.slice(1),s:sp[+f.dataset.s],own:1});draw()});
+draw()})()</script>
 <section><div class="wrap">
  <h2>Если сейчас так —<br>ты <em class="acc">не одна</em></h2>
  <div class="pains">
