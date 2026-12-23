@@ -184,6 +184,16 @@ nav button[aria-current=true] svg{filter:drop-shadow(0 0 8px rgba(242,196,109,.8
 .vo .res div{background:var(--solid);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;animation:up .5s cubic-bezier(.2,.9,.3,1.3) both}
 .vo .res b{font-size:12px;color:var(--btnink);background:var(--grad);border-radius:99px;padding:3px 9px;flex:none}
 .vo .res b.j{background:var(--aur)}
+.vo .res .vtb{font-size:12px;font-weight:600;font-family:inherit;color:var(--btnink);background:var(--grad);border:0;border-radius:99px;padding:5px 10px;flex:none;cursor:pointer}
+.vo .res .vtb.j{background:var(--aur)}
+.vo .res .vtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vo .res .vtx small{font-size:11px;opacity:.6}
+.vo .res .vte{outline:none;border-bottom:1px dashed rgba(255,255,255,.3);padding-bottom:2px;word-break:break-word}
+.vo .res .vte:focus{border-bottom-color:var(--gold,#f2c46d)}
+.vo .res .vtd{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:inherit;font-size:13px;cursor:pointer}
+.vo .vofull{width:100%;max-width:480px;margin-top:12px;font-size:14px;opacity:.9}
+.vo .vofull summary{cursor:pointer;padding:6px 0;opacity:.8}
+.vo .vofull textarea{width:100%;min-height:90px;margin-top:6px;border-radius:14px;padding:10px 12px;background:var(--solid);color:inherit;border:1px solid var(--line);font:inherit;resize:vertical}
 .vo .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:22px}
 .drop{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9;background:#ffe6a8;box-shadow:0 0 10px #f2c46d}
 .demo{position:relative;z-index:2;background:rgba(143,125,255,.18);border-bottom:1px solid var(--line);color:#d9d3ff;text-align:center;font-size:13px;font-weight:600;padding:7px 10px}
@@ -663,24 +673,42 @@ function voDone(){
  if(vo.rec){try{vo.rec.onend=null;vo.rec.stop()}catch(e){}vo.rec=null}
  const items=parsePhrase(txt);
  if(!items.length){toast('Ничего не расслышала — попробуй ещё раз');return}
- vo.parsed=items;vo.target=1;haptic('heavy');
- $('#voBody').innerHTML=`<h2>Вот что я поняла</h2><div class="res">${items.map((it,i)=>`<div style="animation-delay:${i*.09}s"><b class="${it.type==='task'||it.type==='shop'?'':'j'}">${it.main?'★ важное':TYPEL[it.type]}</b><span>${esc(it.label)}</span></div>`).join('')}</div><div class="acts"><button class="pill alt" id="voAgain">Ещё раз</button><button class="pill" id="voApply">Добавить</button></div>`}
+ vo.parsed=items;vo.txt=txt;vo.target=1;haptic('heavy');voRender(true)}
+const VOED=['task','shop','note'];
+function voPre(it){if(it.type!=='task')return '';const dl=it.day===TK||!it.day?'':it.day===addDays(TK,1)?'завтра':new Date(it.day+'T12:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'});return [dl,it.tm].filter(Boolean).join(' · ')}
+function voSync(){document.querySelectorAll('[data-ve]').forEach(e=>{const it=vo.parsed[+e.dataset.ve];if(it){const t=e.textContent.trim();if(t){it.t=t[0].toUpperCase()+t.slice(1);it.label=t}}})}
+function voRender(anim){
+ const items=vo.parsed;
+ $('#voBody').innerHTML=`<h2>Вот что я поняла</h2><p class="hint" style="margin:-6px 0 12px">Нажми на текст, чтобы исправить. На ярлык — чтобы поменять раздел.</p><div class="res">${items.map((it,i)=>{const ed=VOED.includes(it.type);const pre=voPre(it);
+  return `<div style="${anim?`animation-delay:${i*.07}s`:'animation:none'}"><button class="vtb ${it.type==='task'||it.type==='shop'?'':'j'}" ${ed?`data-vt="${i}"`:''}>${it.main?'★ важное':TYPEL[it.type]}${ed?' ↻':''}</button><span class="vtx">${pre?`<small>${esc(pre)}</small>`:''}${ed?`<span class="vte" contenteditable="true" data-ve="${i}">${esc(it.t||it.label)}</span>`:esc(it.label)}</span><button class="vtd" data-vd="${i}" aria-label="Убрать">✕</button></div>`}).join('')||'<p class="hint">Пусто — надиктуй ещё раз или поправь текст ниже</p>'}</div>
+ <details class="vofull"><summary>Исправить весь текст</summary><textarea id="voFix">${esc(vo.txt||'')}</textarea><button class="pill alt" id="voReparse" style="width:100%;margin-top:8px">Разобрать заново</button></details>
+ <div class="acts"><button class="pill alt" id="voAgain">Ещё раз</button><button class="pill" id="voApply"${items.length?'':' disabled'}>Добавить</button></div>`}
+document.addEventListener('click',e=>{if(!vo||!vo.parsed)return;const b=e.target.closest('[data-vt],[data-vd],#voReparse');if(!b||!b.closest('#vo'))return;
+ voSync();
+ if(b.id==='voReparse'){const t=$('#voFix').value.trim();const it=parsePhrase(t);vo.txt=t;vo.parsed=it;voRender(true);return}
+ if(b.dataset.vd!==undefined){vo.parsed.splice(+b.dataset.vd,1);voRender(false);return}
+ const it=vo.parsed[+b.dataset.vt];const nt=VOED[(VOED.indexOf(it.type)+1)%VOED.length];it.type=nt;it.main=false;if(nt==='task'&&!it.day)it.day=TK;if(nt==='shop'&&!it.day)it.day=TK;voRender(false)},true);
 const NUMW={'один':1,'одну':1,'одна':1,'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10,'полчаса':0.5,'полтора':1.5};
 const num=w=>{if(!w)return NaN;w=w.toLowerCase().replace(',','.');return NUMW[w]!==undefined?NUMW[w]:parseFloat(w)};
 const WD=['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'];
 function parsePhrase(txt){
  {const n=txt.trim().match(/^(?:запиши\s+|запомни\s+)?(?:мысль|заметк[ау]|мысли)[\s,:—-]+([\s\S]{2,})$/i);if(n){const t=n[1].trim().replace(/,\s*$/,'');return [{type:'note',t:t[0].toUpperCase()+t.slice(1),label:t}]}}
  const out=[];let ctxDay=TK;
- const parts=txt.replace(/\s+(?:потом|затем|а ещё|а еще|и ещё|и еще)\s+/gi,', ').split(/[,.;!?\n]+/).map(s=>s.trim()).filter(s=>s.length>1);
+ const parts=txt.replace(/\s+(?:потом|затем|а ещё|а еще|и ещё|и еще)\s+/gi,', ').replace(/\s+(?=(?:и\s+|а\s+)?(?:(?:мне|нам)\s+)?(?:нужно|надо|купить|докупить|завтра|послезавтра)(?:\s|$))/gi,', ').replace(/(?<![:—–-])\s+(?=(?:и\s+|а\s+)?(?:я\s+)?(?:хочу|хотела|планирую)\s)/gi,', ').replace(/,\s*(?:и\s+|а\s+)?(?:мне|нам)\s*,/gi,',').split(/[,.;!?\n]+/).map(s=>s.trim()).filter(s=>s.length>1);
  for(let p of parts){
   {const nm=p.match(/^(?:и\s+)?(?:запиши\s+(?:в\s+дневник\s+)?)?(?:мысль|заметк[ау]|в\s+дневник)[\s:—-]+(.{2,})$/i);if(nm){const t=nm[1].trim();out.push({type:'note',t:t[0].toUpperCase()+t.slice(1),label:t});continue}}
   const low=p.toLowerCase();
+  let intent=false;
+  p=p.replace(/\s+и$/i,'').replace(/^(?:и\s+|а\s+)?(?:я\s+)?(?:(?:мне|нам)\s+)?(?:хочу|хотела|планирую|нужно|надо)(?:\s+|$)/i,()=>{intent=true;return ''}).replace(/^у\s+меня\s+/i,'').trim();
+  if(p.length<2)continue;
   // день
   let day=null;
   p=p.replace(/^(?:и\s+)?(сегодня|завтра|послезавтра)\s*/i,(m,w)=>{day=w.toLowerCase()==='сегодня'?TK:addDays(TK,w.toLowerCase()==='завтра'?1:2);return ''});
   p=p.replace(/\s*(?:во?|на)\s+(понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)(?=\s|$)/i,(m,w)=>{const t=WD.indexOf(w.toLowerCase());let n=(t-today.getDay()+7)%7||7;day=addDays(TK,n);return ''});
+  p=p.replace(/(?:^|\s+)(сегодня|завтра|послезавтра)(?=\s|$)/i,(m,w)=>{day=w.toLowerCase()==='сегодня'?TK:addDays(TK,w.toLowerCase()==='завтра'?1:2);return ''}).replace(/^у\s+меня\s+/i,'').trim();
   if(day)ctxDay=day;
   const L=p.toLowerCase();
+  if(!intent){
   // вода
   let m=L.match(/(?:(\d+|[а-я]+)\s+)?стакан\S*\s+вод/)||L.match(/выпил\S*\s+(?:(\d+|[а-я]+)\s+)?(?:стакан\S*\s+)?вод/)||L.match(/вод\S*\s*\+?\s*(\d+)/);
   if(m){const n=num(m[1])||1;out.push({type:'w',n,label:`+${n} ${n===1?'стакан':n<5?'стакана':'стаканов'} воды`});continue}
@@ -701,18 +729,27 @@ function parsePhrase(txt){
   if(/(потратил|заплатил|отдал\S*\s+\d|получил\S*\s|зарплат|аванс|преми|кэшб|кешб|перев[её]л\S*\s+\d|бюджет|курс\s|₽|руб|евро|доллар|долл|каждый месяц|ежемесячно)/i.test(L)||/^[а-яё][а-яё\s\-]*\s\d[\d\s]*(?:тыс\S*)?$/i.test(L.trim())){const r=parseMoney(p);if(r){out.push({type:'money',r,label:r.label});continue}}
   // покупки
   m=p.match(/^(?:купить|купи|докупить|взять)\s+(.+)$/i);
-  if(m&&!/\s(?:в|к)\s+\d/.test(p)){m[1].split(/\s+и\s+/).map(x=>x.trim()).filter(Boolean).forEach(x=>out.push({type:'shop',t:x[0].toUpperCase()+x.slice(1),day:ctxDay,label:x}));continue}
+  if(m&&!/\s(?:в|к)\s+\d/.test(p)){shopSplit(m[1]).forEach(x=>out.push({type:'shop',t:x[0].toUpperCase()+x.slice(1),day:ctxDay,label:x}));continue}
   // привычки
   const hb=S.habits.find(h=>{const w=h.n.toLowerCase().split(/\s+/).find(w=>w.length>3&&!/^\d/.test(w));return w&&L.includes(w.slice(0,5))&&/(сделал|был|выполнил|отметь|готово|прочитал|без)/.test(L)});
   if(hb){out.push({type:'hab',h:hb,label:`привычка «${hb.n}» ✓`});continue}
+  }
+  if(intent){const sm=p.match(/^(?:купить|купи|докупить|взять)\s+(.+)$/i);if(sm){shopSplit(sm[1]).forEach(x=>out.push({type:'shop',t:x[0].toUpperCase()+x.slice(1),day:ctxDay,label:x}));continue}}
   // дело
   let main=false;p=p.replace(/^(?:важно|главное|обязательно)\s*[—–:-]?\s*/i,()=>{main=true;return ''});
   let tm;p=p.replace(/(?:^|\s)(?:в|к)\s+(\d{1,2})(?:[:.\s](\d{2}))?(?:\s*(утра|дня|вечера))?(?=\s|$)/i,(x,hh,mm,pd)=>{hh=+hh;if(pd&&/дня|вечера/i.test(pd)&&hh<12)hh+=12;if(hh>23)return x;tm=String(hh).padStart(2,'0')+':'+(mm||'00');return ' '}).replace(/\s+/g,' ').trim();
   if(p.length<2)continue;const t=p[0].toUpperCase()+p.slice(1);const dl=ctxDay===TK?'':ctxDay===addDays(TK,1)?'завтра · ':new Date(ctxDay+'T12:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric'})+' · ';
   out.push({type:'task',t,tm,main,day:ctxDay,label:dl+(tm?tm+' · ':'')+t})}
  return out}
+function shopSplit(s){
+ const parts=s.split(/\s*(?:,|\s+и\s+)\s*/).map(x=>x.trim()).filter(Boolean),out=[];
+ for(const part of parts){const w=part.split(/\s+/);
+  if(w.length<2||/\s(?:для|в|на|с|из|без|по|от)\s/i.test(' '+part+' ')||w.some(x=>/^\d/.test(x))){out.push(part);continue}
+  let cur='';for(const x of w){cur=cur?cur+' '+x:x;if(!/(?:ое|ый|ий|ая|ой|яя|ые|ие|ей|ого)$/i.test(x)){out.push(cur);cur=''}}if(cur)out.push(cur)}
+ return out}
 const TYPEL={note:'💭 мысль',task:'дело',shop:'покупки',w:'вода',st:'шаги',sl:'сон',rd:'чтение',sp:'спорт',jar:'копилка',hab:'привычка',money:'деньги'};
 function voApply(){
+ voSync();
  const before=dayStars(TK);let toDay=null;
  for(const it of vo.parsed||[]){const D=DAY(TK);
   if(it.type==='note'){addNote(it.t,'📝');continue}
