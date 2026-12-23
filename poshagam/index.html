@@ -364,7 +364,7 @@ document.getElementById('tryb').onclick=go;document.getElementById('trys').oncli
   <div class="prr">
    <div class="pold" id="pold">2 590 ₽ <small>($33)</small></div>
    <div class="pnew" id="pnew">1 990 ₽<span class="usd">($25)</span></div>
-   <div class="tml" id="tml">До конца акции осталось</div>
+   <div class="tml" id="tml">Твоя скидка действует ещё</div>
    <div class="tm" id="tm"><div><b id="td">00</b><span>дней</span></div><div><b id="th">00</b><span>часов</span></div><div><b id="tmi">00</b><span>минут</span></div><div><b id="ts">00</b><span>секунд</span></div></div>
    <a class="btn main buy" id="buy" href="https://web.tribute.tg/p/PeW" target="_blank" rel="noopener">Забрать за 1 990 ₽</a>
    <p class="note">Доступ на весь 2027 год. Оплата один раз, без подписки.</p>
@@ -408,8 +408,8 @@ document.getElementById('tryb').onclick=go;document.getElementById('trys').oncli
 <footer><div class="wrap">«По шагам» — планер для жизни без хаоса · <a href="https://instagram.com/petrova.liza.ai" target="_blank" rel="noopener">Instagram</a> · <a href="https://t.me/lizaproai" target="_blank" rel="noopener">Telegram-канал</a></div></footer>
 <div class="sticky off" id="stk"><a class="btn main" id="stkb" href="#price">Планер «По шагам» · 1 990 ₽ →</a></div>
 <script>const k=document.getElementById('stk'),c=document.querySelector('.hero .cta'),f=document.getElementById('price');addEventListener('scroll',()=>{const a=c.getBoundingClientRect().bottom<0,b=f.getBoundingClientRect().top<innerHeight;k.classList.toggle('off',!a||b)},{passive:true})</script>
-<script>(function(){const END=new Date('2026-12-24T23:59:59+03:00').getTime();const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,'0');
-function t(){let d=END-Date.now();if(d<=0){$('pold').style.display='none';$('pnew').innerHTML='2 590 ₽<span class="usd">($33)</span>';$('tml').textContent='Акция закончилась';$('tm').style.display='none';$('buy').textContent='Забрать за 2 590 ₽';$('stkb').textContent='Планер «По шагам» · 2 590 ₽ →';document.querySelectorAll('.sale').forEach(e=>e.style.display='none');document.querySelectorAll('.pv').forEach(e=>e.parentNode.innerHTML='2 590 ₽. Оплата один раз, доступ на весь 2027 год.');return}
+<script>(function(){const FULL='';let END=+localStorage.getItem('ps_end');if(!END){END=Date.now()+48*3600*1000;try{localStorage.setItem('ps_end',END)}catch(e){}}const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,'0');
+function t(){let d=END-Date.now();if(d<=0){$('pold').style.display='none';$('pnew').innerHTML='2 590 ₽<span class="usd">($33)</span>';$('tml').textContent='Твоя скидка закончилась';if(FULL)$('buy').href=FULL;$('tm').style.display='none';$('buy').textContent='Забрать за 2 590 ₽';$('stkb').textContent='Планер «По шагам» · 2 590 ₽ →';document.querySelectorAll('.sale').forEach(e=>e.style.display='none');document.querySelectorAll('.pv').forEach(e=>e.parentNode.innerHTML='2 590 ₽. Оплата один раз, доступ на весь 2027 год.');return}
 d=Math.floor(d/1000);$('td').textContent=z(Math.floor(d/86400));$('th').textContent=z(Math.floor(d%86400/3600));$('tmi').textContent=z(Math.floor(d%3600/60));$('ts').textContent=z(d%60);setTimeout(t,1000)}t()})()</script>
 </body>
 </html>
