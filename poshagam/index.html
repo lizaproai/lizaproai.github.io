@@ -155,11 +155,12 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 .qzw{font-family:Unbounded;font-weight:700;color:var(--gold);font-size:clamp(18px,2.6vw,26px);margin:4px 0 16px}
 .qzg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 18px}.qzg div{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;text-align:left}.qzg span{font-size:26px}
 .qzr .btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:380px;margin:0 auto;box-sizing:border-box}.qz button.btn{color:#fff;font:inherit;font-weight:700;cursor:pointer}.qz button.btn.main{color:#1a1530}
+.bought{font-size:14px;font-weight:700;color:#dfe3ff;text-decoration:none;opacity:.85}@media(max-width:600px){.bought{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="logo" href="#">По шагам ✦<small>планер для жизни без хаоса</small></a><a class="btn main" href="#price">Хочу планер</a></header>
+<header class="top"><a class="logo" href="#">По шагам ✦<small>планер для жизни без хаоса</small></a><span style="display:flex;gap:10px;align-items:center"><a class="bought" href="https://t.me/po_shagam1_bot" target="_blank" rel="noopener">Уже купила? Открыть</a><a class="btn main" href="#price">Хочу планер</a></span></header>
 
 <div class="hero">
  <div>
@@ -308,6 +309,34 @@ draw()})()</script>
  </div>
 </div></section>
 
+
+<section id="try"><div class="wrap"><div class="qz">
+ <p class="qzk">Попробуй без регистрации</p>
+ <h2>Одна фраза — <em class="acc">всё по местам</em></h2>
+ <p class="mute" style="margin:6px 0 16px">Напиши или продиктуй через микрофон клавиатуры, как говоришь подруге. Планер сам разложит по делам, покупкам, трекерам и тратам.</p>
+ <div class="qzc" id="trys"><button data-t="Завтра в 10 встреча с Катей, купить продукты и цветы">Завтра в 10 встреча с Катей…</button><button data-t="Выпила два стакана воды, прошла 8000 шагов, спала 7 часов">Выпила два стакана воды…</button><button data-t="Кофе 350, такси 600, мысль: хочу больше гулять">Кофе 350, такси 600…</button></div>
+ <textarea id="tryi" class="qzi" rows="3" style="resize:vertical">Завтра в 10 встреча с Катей, купить продукты и цветы, выпила два стакана воды, прошла 8000 шагов, кофе 350</textarea>
+ <button class="btn main" id="tryb" style="max-width:380px;width:100%">Разобрать фразу</button>
+ <div class="qzg" id="tryo" style="margin-top:18px"></div>
+ <p class="note">Это пример, ничего не сохраняется. В планере каждую запись можно поправить руками перед добавлением.</p>
+ <iframe id="tryf" src="app/?reel=1&amp;embed=1" title="" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" loading="lazy"></iframe>
+</div></div></section>
+<script>(function(){const L={task:['📝','Дело'],shop:['🛒','Покупки'],note:['💭','Мысль'],w:['💧','Вода'],st:['👟','Шаги'],sl:['🌙','Сон'],sp:['🏋️','Спорт'],rd:['📖','Чтение'],money:['💰','Деньги'],hab:['🔁','Привычка']};
+const e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const o=document.getElementById('tryo'),i=document.getElementById('tryi');
+function go(){const f=document.getElementById('tryf');let r=null;try{r=f.contentWindow.parsePhrase(i.value)}catch(x){}
+ if(!r){o.innerHTML='<p class="mute">Секунду, планер загружается…</p>';setTimeout(go,700);return}
+ o.innerHTML=r.length?r.map(x=>{const l=L[x.type]||['✦','Запись'];return `<div><span>${l[0]}</span><b>${e((t=>t.charAt(0).toUpperCase()+t.slice(1))(String(x.label||x.t||'')))}<br><small style="color:var(--gold);font-weight:700">${l[1]}</small></b></div>`}).join(''):'<p class="mute">Не получилось разобрать — попробуй сказать проще.</p>'}
+document.getElementById('tryb').onclick=go;document.getElementById('trys').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;i.value=b.dataset.t;go()};})()</script>
+
+<section><div class="wrap">
+ <h2>У каждой <em class="acc">свой ритм</em></h2>
+ <div class="vs">
+  <div><b>😮‍💨 «Нет сил»</b><span>Одна кнопка — и всё неважное переезжает на завтра. Остаётся только главное. Планер не ругает.</span></div>
+  <div><b>📖 «Прочитала 8 страниц»</b><span>Страницы попадают в трекер чтения. Даже десять минут с книгой видны в итогах дня.</span></div>
+  <div><b>🚕 «Такси 600»</b><span>Трата сразу в «Деньгах», и видно, сколько ещё можно потратить сегодня.</span></div>
+  <div><b>🌙 Вечер</b><span>Бот спрашивает, что получилось. Отмечаешь сделанное прямо в чате — без открытия планера.</span></div>
+ </div>
+</div></section>
 <section><div class="wrap">
  <h2>Чем «По шагам» <em class="acc">удобнее</em></h2>
  <div class="vs">
@@ -360,6 +389,8 @@ draw()})()</script>
  <details><summary>А если я заброшу на неделю?</summary><p>Ничего страшного, так бывает у всех. Планер не ругает и не сгорает: просто открываешь и продолжаешь с того дня, где ты сейчас.</p></details>
  <details><summary>Мои записи кто-то увидит?</summary><p>Дневник и письмо себе — это твоё личное пространство. Они никуда не публикуются и никому не отправляются.</p></details>
  <details><summary>Можно посмотреть до покупки?</summary><p>Да — <a href="app/" target="_blank" rel="noopener">открой демо</a>. Там все вкладки уже заполнены примером, чтобы было видно, как всё работает. Твой планер откроется пустым и будет заполняться твоим.</p></details>
+ <details><summary>Оплата не открывается</summary><p>Если ты открыла сайт из Instagram, нажми «…» вверху и выбери «Открыть в браузере» (Safari или Chrome) — и оплати там. Если деньги уже списались, не плати второй раз: напиши в бот @po_shagam1_bot или в мой канал <a href="https://t.me/lizaproai" target="_blank" rel="noopener">@lizaproai</a>, разберёмся. Данные карты и коды никому не присылай.</p></details>
+ <details><summary>Я уже купила. Где планер?</summary><p>Открой бот <a href="https://t.me/po_shagam1_bot" target="_blank" rel="noopener">@po_shagam1_bot</a> с того же аккаунта Telegram, с которого платила, и нажми «Планер». Бот сам напишет тебе после оплаты.</p></details>
  <details><summary>Сколько стоит?</summary><p>Сейчас — <b class="pv">1 990 ₽ ($25)</b> вместо 2 590 ₽ ($33). Оплата один раз, доступ на весь 2027 год.</p></details>
 </div></section>
 
