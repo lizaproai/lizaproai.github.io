@@ -1063,7 +1063,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.set){const k=d.set,L={st:['👟 Шаги','шагов',1000],sp:['🏋️ Спорт','минут',5],sl:['🌙 Сон','часов',.5],rd:['📖 Чтение','страниц',1]}[k];
   sheet(`<h2>${L[0]}</h2><p class="mute">Сколько ${L[1]} ${SEL===TK?'сегодня':'в этот день'}? Введи точное число.</p><form class="add" id="setf" data-f="${k}"><input id="setv" type="number" inputmode="decimal" step="${L[2]<1?'0.5':'1'}" min="0" value="${DAY(SEL)[k]||''}" placeholder="0" style="font-size:22px"><button class="sq" aria-label="Сохранить">✓</button></form><button class="pill alt" data-close>Отмена</button>`);setTimeout(()=>$('#setv')&&$('#setv').focus(),80);e.stopImmediatePropagation();return}
  if(d.askname){askName();return}
- if(d.tribute){const u='https://web.tribute.tg/p/PeW';if(TG&&TG.openLink)TG.openLink(u);else open(u,'_blank');return}
+ if(d.tribute){const u='https://web.tribute.tg/p/Pm0';if(TG&&TG.openLink)TG.openLink(u);else open(u,'_blank');return}
  if(d.intro){scrollTo(0,0);magicIntro({hold:false});return}
  if(b.id==='thc'){if(window.CUR)return;const i=THEMES.findIndex(t=>t[0]===document.body.dataset.th),T=THEMES[(i+1)%THEMES.length];let c=document.getElementById('curtain');if(!c){c=document.createElement('div');c.id='curtain';document.body.prepend(c)}window.CUR=1;c.className='';c.dataset.th=T[0];themeWipe(c,T[0]);return}
  if(b.id==='thb'){const cur=document.body.dataset.th;sheet(`<h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div><button class="pill" data-close style="margin-top:14px">Готово</button>`);return}
