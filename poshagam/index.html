@@ -136,7 +136,11 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 .why .wi p{margin:4px 0 14px}
 @media(max-width:700px){.why{grid-template-columns:1fr!important}}
 .story .me{position:relative}
-.wsm{display:inline-block;padding:22px 30px!important;border-radius:24px!important;max-width:620px}@media(max-width:900px){.wsm{padding:18px 20px!important}}.pnew{background:linear-gradient(90deg,#fff1b8,#ffc861 45%,#ff8f6b);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 18px rgba(255,190,90,.55));font-size:clamp(56px,7vw,76px)!important}.pold{font-size:22px}</style>
+.wsm{display:inline-block;padding:22px 30px!important;border-radius:24px!important;max-width:620px}@media(max-width:900px){.wsm{padding:18px 20px!important}}.pnew{background:linear-gradient(90deg,#fff1b8,#ffc861 45%,#ff8f6b);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 18px rgba(255,190,90,.55));font-size:clamp(56px,7vw,76px)!important}.pold{font-size:22px}.phone video.hv{display:block;width:100%;border-radius:30px;aspect-ratio:390/700;object-fit:cover;object-position:center 40%;background:#0b0f26}
+.usd{font-size:.42em;-webkit-text-fill-color:var(--mute);color:var(--mute);filter:none;font-family:Manrope;font-weight:700;vertical-align:middle;margin-left:8px}
+.pays{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.pays span{font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.1);color:#e9ecff}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}.vs div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}.vs b{display:block;font-size:17px;margin-bottom:6px}.vs span{color:var(--mute);font-size:15px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -149,7 +153,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
   <div class="cta"><a class="btn main" href="#price">Хочу такой планер</a><a class="btn alt" href="app/" target="_blank" rel="noopener">Посмотреть изнутри →</a></div>
   <p class="note">Демо открывается сразу, без регистрации</p>
  </div>
- <div class="phones"><div class="phone p1"><img src="img/app/money.jpg" alt="Вкладка Деньги"></div><div class="phone p2"><img src="img/app/today.jpg" alt="Главный экран планера"></div></div>
+ <div class="phones"><div class="phone p1"><img src="img/app/money.jpg" alt="Вкладка Деньги"></div><div class="phone p2"><video class="hv" src="img/reel.mp4" poster="img/reel.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Как выглядит планер"></video></div></div>
 </div>
 </div>
 
@@ -263,6 +267,16 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
  </div>
 </div></section>
 
+<section><div class="wrap">
+ <h2>Чем «По шагам» <em class="acc">удобнее</em></h2>
+ <div class="vs">
+  <div><b>🔔 Сам напоминает</b><span>Утром — дела на день, вечером — что получилось. Каждый день новая подсказка: вода, деньги, дневник, цели.</span></div>
+  <div><b>🎙 Одна фраза — всё по местам</b><span>«Купить молоко, завтра встреча с юристом, прошла 5000 шагов» — планер сам разложит по делам, покупкам и трекерам. Всё можно поправить руками.</span></div>
+  <div><b>📱 Телефон и компьютер вместе</b><span>Записи синхронизируются. Ничего не нужно скачивать, переносить файлы или делать копии.</span></div>
+  <div><b>📊 Итоги без усилий</b><span>Каждый понедельник — итоги недели, первого числа — итоги месяца. Прямо в Telegram.</span></div>
+ </div>
+</div></section>
+
 <section id="price"><div class="wrap">
  <div class="pr">
   <div class="prl">
@@ -278,12 +292,14 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
    </ul>
   </div>
   <div class="prr">
-   <div class="pold" id="pold">2 590 ₽</div>
-   <div class="pnew" id="pnew">1 990 ₽</div>
+   <div class="pold" id="pold">2 590 ₽ <small>($33)</small></div>
+   <div class="pnew" id="pnew">1 990 ₽<span class="usd">($25)</span></div>
    <div class="tml" id="tml">До конца акции осталось</div>
    <div class="tm" id="tm"><div><b id="td">00</b><span>дней</span></div><div><b id="th">00</b><span>часов</span></div><div><b id="tmi">00</b><span>минут</span></div><div><b id="ts">00</b><span>секунд</span></div></div>
    <a class="btn main buy" id="buy" href="https://web.tribute.tg/p/PeW" target="_blank" rel="noopener">Забрать за 1 990 ₽</a>
    <p class="note">Доступ на весь 2027 год. Оплата один раз, без подписки.</p>
+   <div class="pays"><span>СБП</span><span>МИР</span><span>VISA</span><span>MASTERCARD</span></div>
+   <p class="note" style="margin-top:8px">Из России — картой любого банка или по СБП. Из другой страны — Visa или Mastercard в долларах или евро.</p>
   </div>
  </div>
 </div></section>
@@ -296,12 +312,14 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 
 <section id="faq"><div class="wrap" style="max-width:800px">
  <h2>Вопросы</h2>
- <details><summary>Нужно что-то скачивать?</summary><p>Нет. Планер открывается по ссылке на телефоне и на компьютере. Его можно добавить на экран телефона, и он будет открываться как обычное приложение.</p></details>
+ <details><summary>Нужно что-то скачивать?</summary><p>Нет. Планер живёт в Telegram: после оплаты открываешь бота и нажимаешь «Планер». Работает на телефоне и на компьютере, ничего не нужно устанавливать.</p></details>
+ <details><summary>Где хранятся мои записи?</summary><p>В твоём личном планере на сервере. Записала на телефоне — увидишь на компьютере, и наоборот. Сменишь телефон или почистишь браузер — ничего не пропадёт.</p></details>
+ <details><summary>Как оплатить из России или другой страны?</summary><p>Оплата проходит через Tribute. Из России — по СБП или картой любого банка, включая МИР. Из другой страны — картой Visa или Mastercard в долларах или евро. После оплаты доступ открывается сам, бот напишет тебе.</p></details>
  <details><summary>Я никогда не вела планеры. Справлюсь?</summary><p>Да. Начни только с вкладки «Сегодня»: отметь воду, сон и одно дело. Всё остальное — когда захочется. Можно даже ничего не печатать, а просто надиктовать.</p></details>
  <details><summary>А если я заброшу на неделю?</summary><p>Ничего страшного, так бывает у всех. Планер не ругает и не сгорает: просто открываешь и продолжаешь с того дня, где ты сейчас.</p></details>
  <details><summary>Мои записи кто-то увидит?</summary><p>Дневник и письмо себе — это твоё личное пространство. Они никуда не публикуются и никому не отправляются.</p></details>
  <details><summary>Можно посмотреть до покупки?</summary><p>Да — <a href="app/" target="_blank" rel="noopener">открой демо</a>. Там все вкладки уже заполнены примером, чтобы было видно, как всё работает. Твой планер откроется пустым и будет заполняться твоим.</p></details>
- <details><summary>Сколько стоит?</summary><p>Сейчас — <b class="pv">1 990 ₽</b> вместо 2 590 ₽. Оплата один раз, доступ на весь 2027 год.</p></details>
+ <details><summary>Сколько стоит?</summary><p>Сейчас — <b class="pv">1 990 ₽ ($25)</b> вместо 2 590 ₽ ($33). Оплата один раз, доступ на весь 2027 год.</p></details>
 </div></section>
 
 <section><div class="wrap"><div class="white wish">
@@ -314,7 +332,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center}
 <div class="sticky off" id="stk"><a class="btn main" href="#price">Хочу планер</a></div>
 <script>const k=document.getElementById('stk'),c=document.querySelector('.hero .cta'),f=document.getElementById('price');addEventListener('scroll',()=>{const a=c.getBoundingClientRect().bottom<0,b=f.getBoundingClientRect().top<innerHeight;k.classList.toggle('off',!a||b)},{passive:true})</script>
 <script>(function(){const END=new Date('2026-12-24T23:59:59+03:00').getTime();const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,'0');
-function t(){let d=END-Date.now();if(d<=0){$('pold').style.display='none';$('pnew').textContent='2 590 ₽';$('tml').textContent='Акция закончилась';$('tm').style.display='none';$('buy').textContent='Забрать за 2 590 ₽';document.querySelectorAll('.sale').forEach(e=>e.style.display='none');document.querySelectorAll('.pv').forEach(e=>e.parentNode.innerHTML='2 590 ₽. Оплата один раз, доступ на весь 2027 год.');return}
+function t(){let d=END-Date.now();if(d<=0){$('pold').style.display='none';$('pnew').innerHTML='2 590 ₽<span class="usd">($33)</span>';$('tml').textContent='Акция закончилась';$('tm').style.display='none';$('buy').textContent='Забрать за 2 590 ₽';document.querySelectorAll('.sale').forEach(e=>e.style.display='none');document.querySelectorAll('.pv').forEach(e=>e.parentNode.innerHTML='2 590 ₽. Оплата один раз, доступ на весь 2027 год.');return}
 d=Math.floor(d/1000);$('td').textContent=z(Math.floor(d/86400));$('th').textContent=z(Math.floor(d%86400/3600));$('tmi').textContent=z(Math.floor(d%3600/60));$('ts').textContent=z(d%60);setTimeout(t,1000)}t()})()</script>
 </body>
 </html>
