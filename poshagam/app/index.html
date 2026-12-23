@@ -869,7 +869,7 @@ function vCal(){const [y,m]=CALM.split('-').map(Number),first=new Date(y,m-1,1),
  for(let d=1;d<=days;d++){const k=CALM+'-'+String(d).padStart(2,'0'),L=S.tasks.filter(t=>(t.day||TK)===k).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
   cells.push(`<button class="cd2 ${k===TK?'tdy':''} ${k===SEL?'sel':''} ${k<TK?'past':''}" data-sel="${k}"><b>${d}</b>${L.slice(0,3).map(t=>`<span class="ct ${t.done?'done':''} ${t.main?'main':''}">${t.tm?t.tm+' ':''}${esc(t.t)}</span>`).join('')}${L.length>3?`<small>+${L.length-3}</small>`:''}${L.length?`<em>${L.length}</em>`:''}</button>`)}
  return `<section class="card wide calc"><div class="calh"><button class="mini" data-calm="-1" aria-label="Прошлый месяц">‹</button><h2>${mn[0].toUpperCase()+mn.slice(1)}</h2><button class="mini" data-calm="1" aria-label="Следующий месяц">›</button>${CALM!==TK.slice(0,7)?'<button class="mini" data-calm="0">Сегодня</button>':''}</div>
- <div class="calg">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}${cells.join('')}</div><p class="mute" style="font-size:13px;margin:10px 0 0">Нажми на день — внизу откроются его дела, туда же можно добавить новое.</p></section>${schedule()}`}
+ <div class="calg">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}${cells.join('')}</div><label class="mini" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;cursor:pointer">📥 Перенести из Google / Apple / Яндекс календаря<input type="file" accept=".ics,text/calendar" id="icsf" style="display:none"></label><p class="mute" style="font-size:13px;margin:10px 0 0">Нажми на день — внизу откроются его дела, туда же можно добавить новое.</p></section>${schedule()}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-calm]');if(!b)return;e.stopImmediatePropagation();const v=+b.dataset.calm;if(!v){CALM=TK.slice(0,7);SEL=TK}else{const [y,m]=CALM.split('-').map(Number),d=new Date(y,m-1+v,1);CALM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}render()},true);
 function vToday(){
  return `${(()=>{const q=qDay();return `<section class="card wish wide"><h2>Цитата дня</h2><p class="q">«${esc(q[0].replace(/\.$/,''))}»</p><p class="mute qa">— ${esc(q[1])}</p></section>`})()}${m6Today()}${widgets()}${notesCard()}${schedule()}
@@ -1536,6 +1536,19 @@ window.qzSave=()=>{for(const o of QZ.own){if(!S.goals.some(g=>g.n===o.n))S.goals
  for(const n of QZ.g){if(S.goals.some(g=>g.n===n))continue;const c=CAT.find(x=>x[1]===n);S.goals.push({n:c[1],sp:c[2],em:c[0],steps:c[3].map(x=>[x,0])})}
  if(QZ.dream&&!S.goals.some(g=>g.n===QZ.dream))S.goals.push({n:QZ.dream.slice(0,60),sp:'Внутреннее',em:'✨',steps:(STEPT['Внутреннее']||['Сделать первый шаг']).map(x=>[x,0])});
  if(QZ.who)S.who=QZ.who;S.quiz=1;save();closeSheet();tab='goals';history.replaceState(null,'','#goals');render(true);scrollTo(0,0);try{burst(document.querySelector('.goal'))}catch(e){}toast('Твой 2027 на карте целей ✦')};
+
+// Импорт календаря .ics (Google, Apple, Яндекс): события на 90 дней вперёд, простые повторы
+function icsImport(txt){
+ const un=txt.replace(/\r?\n[ \t]/g,'');const evs=un.split('BEGIN:VEVENT').slice(1).map(b=>{const g=k=>{const m=b.match(new RegExp('^'+k+'(;[^:\\n]*)?:(.*)$','m'));return m?m[2].trim():''};return{sum:g('SUMMARY').replace(/\\([,;n])/g,(x,c)=>c==='n'?' ':c),st:g('DTSTART'),rr:g('RRULE'),utc:/Z$/.test(g('DTSTART'))}});
+ const pd=v=>{const m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);if(!m)return null;let d;if(m[4]&&/Z$/.test(v))d=new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]));else d=new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0));return{d,tm:m[4]?null:undefined}};
+ const loc=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const end=addDays(TK,90);let n=0;
+ for(const e of evs){if(!e.sum||!e.st)continue;const p=pd(e.st);if(!p)continue;const hasT=/T\d{4}/.test(e.st);const tm=hasT?String(p.d.getHours()).padStart(2,'0')+':'+String(p.d.getMinutes()).padStart(2,'0'):undefined;
+  const dates=[];const k0=loc(p.d);const fr=(e.rr.match(/FREQ=(\w+)/)||[])[1];const until=(e.rr.match(/UNTIL=(\d{8})/)||[])[1];const cnt=+((e.rr.match(/COUNT=(\d+)/)||[])[1]||0);const iv=+((e.rr.match(/INTERVAL=(\d+)/)||[])[1]||1);
+  if(!fr)dates.push(k0);else{const step={DAILY:1,WEEKLY:7}[fr];if(step){let k=k0,i=0;const lim=until?until.slice(0,4)+'-'+until.slice(4,6)+'-'+until.slice(6,8):end;while(k<=end&&k<=lim&&(!cnt||i<cnt)&&i<400){dates.push(k);k=addDays(k,step*iv);i++}}else dates.push(k0)}
+  for(const k of dates){if(k<TK||k>end)continue;if(S.tasks.some(t=>t.t===e.sum&&t.day===k&&(t.tm||'')===(tm||'')))continue;S.tasks.push({id:S.nid++,t:e.sum.slice(0,120),tm,main:false,day:k,done:false,cal:1});n++}}
+ save();render();toast(n?`Перенесла событий: ${n}`:'Новых событий на ближайшие 3 месяца нет')}
+document.addEventListener('change',e=>{if(e.target.id!=='icsf')return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>icsImport(String(r.result||''));r.readAsText(f);e.target.value=''});
 function magicIntro(opt){opt=opt||{};
  let cv=document.getElementById('mgi');if(cv&&cv.dataset.run)return;
  if(!cv){cv=document.createElement('canvas');cv.id='mgi';document.body.appendChild(cv)}
