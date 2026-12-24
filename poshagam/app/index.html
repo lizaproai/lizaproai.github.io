@@ -1403,14 +1403,14 @@ let lastTab='';
 function render(force){ensure6();
  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${k===tab}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${k==='cal'&&innerWidth<900?'Месяц':l}</button>`).join('');
  $('#title').textContent=tab==='today'?greet():HERO[tab][0];$('#sub').textContent=HERO[tab][1];
- if(!ACC.ok||/[?&]paywall=1/.test(location.search)){$('#title').textContent='По шагам';$('#sub').textContent='Планер на весь 2027 год';$('#view').innerHTML=paywall();return}
+ if(!ACC.ok||/[?&]paywall=1/.test(location.search)){$('#title').textContent='По шагам';$('#sub').textContent='Планер на 2027 и дальше';$('#view').innerHTML=paywall();return}
  medalCheck();$('#view').innerHTML=VIEWS[tab]();
  countdown();const v=$('#view');v.classList.add('cols');v.classList.toggle('read',tab==='six'||tab==='notes'||tab==='hist');v.classList.remove('enter');if(force||lastTab!==tab){void v.offsetWidth;v.classList.add('enter')}lastTab=tab;
  $('#fab').classList.toggle('hide',tab==='letter'||tab==='six'||tab==='notes'||tab==='hist'||!ACC.ok);if(tab!=='notes')nStopRec();
 }
 const paywall=()=>`<section class="card empty wide"><div style="font-size:44px">🥂</div><h2 style="margin:6px 0 8px">Твой 2027 начинается здесь</h2><p class="mute" style="margin:0 0 14px">Карта целей, дела на каждый день, привычки, вода и сон, колесо баланса, женский цикл, тренировки и награды, копилки на мечты, итоги недели и месяца — и письмо себе, которое откроется 31 декабря 2027.</p>
  ${S.goals.length?`<p style="margin:0 0 14px">На твоей карте уже ${S.goals.map(g=>esc((g.em||'')+' '+g.n)).join(', ')}</p>`:''}
- <button class="pill" data-tribute="1" style="width:100%">💳 Купить за 2 590 ₽</button><p class="tag" style="margin-top:12px">Весь 2027 год. Оплата один раз — 2 590 ₽. После оплаты доступ откроется здесь же. Есть подарочный код? Отправь его боту в чат.</p></section>`;
+ <button class="pill" data-tribute="1" style="width:100%">💳 Купить за 2 590 ₽</button><p class="tag" style="margin-top:12px">Оплата один раз — 2 590 ₽, доступ навсегда. После оплаты доступ откроется здесь же. Есть подарочный код? Отправь его боту в чат.</p></section>`;
 
 let NAVD=0;const SCR={};function goTab(t){if(t===tab){scrollTo(0,0);return}SCR[tab]=scrollY;tab=t;NAVD++;history.pushState({t},'','#'+t);render(true);scrollTo(0,0)}
 function sheet(html,wide){$('#sheet').innerHTML=html;$('#sheet').classList.toggle('wide',!!wide);$('#modal').classList.add('on')}
