@@ -1082,7 +1082,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.set){const k=d.set,L={st:['👟 Шаги','шагов',1000],sp:['🏋️ Спорт','минут',5],sl:['🌙 Сон','часов',.5],rd:['📖 Чтение','страниц',1]}[k];
   sheet(`<h2>${L[0]}</h2><p class="mute">Сколько ${L[1]} ${SEL===TK?'сегодня':'в этот день'}? Введи точное число.</p><form class="add" id="setf" data-f="${k}"><input id="setv" type="number" inputmode="decimal" step="${L[2]<1?'0.5':'1'}" min="0" value="${DAY(SEL)[k]||''}" placeholder="0" style="font-size:22px"><button class="sq" aria-label="Сохранить">✓</button></form><button class="pill alt" data-close>Отмена</button>`);setTimeout(()=>$('#setv')&&$('#setv').focus(),80);e.stopImmediatePropagation();return}
  if(d.askname){askName();return}
- if(d.tribute){const u='https://web.tribute.tg/p/Pk6';if(TG&&TG.openLink)TG.openLink(u);else open(u,'_blank');return}
+ if(d.tribute){const u='https://web.tribute.tg/p/Pm0';if(TG&&TG.openLink)TG.openLink(u);else open(u,'_blank');return}
  if(d.intro){scrollTo(0,0);magicIntro({hold:false});return}
  if(b.id==='thc'){if(window.CUR)return;const i=THEMES.findIndex(t=>t[0]===document.body.dataset.th),T=THEMES[(i+1)%THEMES.length];let c=document.getElementById('curtain');if(!c){c=document.createElement('div');c.id='curtain';document.body.prepend(c)}window.CUR=1;c.className='';c.dataset.th=T[0];themeWipe(c,T[0]);return}
  if(b.id==='thb'){const cur=document.body.dataset.th;sheet(`<h2>Цвет планера</h2><div class="ths">${THEMES.map(t=>`<button data-th="${t[0]}" aria-pressed="${t[0]===cur}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div><button class="pill" data-close style="margin-top:14px">Готово</button>`);return}
@@ -1429,7 +1429,7 @@ function render(force){ensure6();
 }
 const paywall=()=>`<section class="card empty wide"><div style="font-size:44px">🥂</div><h2 style="margin:6px 0 8px">Твой 2027 начинается здесь</h2><p class="mute" style="margin:0 0 14px">Карта целей, дела на каждый день, привычки, вода и сон, колесо баланса, женский цикл, тренировки и награды, копилки на мечты, итоги недели и месяца — и письмо себе, которое откроется 31 декабря 2027.</p>
  ${S.goals.length?`<p style="margin:0 0 14px">На твоей карте уже ${S.goals.map(g=>esc((g.em||'')+' '+g.n)).join(', ')}</p>`:''}
- <button class="pill" data-tribute="1" style="width:100%">💳 Купить за 2 590 ₽</button><p class="tag" style="margin-top:12px">Оплата один раз — 2 590 ₽, доступ навсегда. После оплаты доступ откроется здесь же. Есть подарочный код? Отправь его боту в чат.</p></section>`;
+ <button class="pill" data-tribute="1" style="width:100%">💳 Купить за 1 990 ₽</button><p class="tag" style="margin-top:12px">Оплата один раз — 1 990 ₽, доступ навсегда. После оплаты доступ откроется здесь же. Есть подарочный код? Отправь его боту в чат.</p></section>`;
 
 let NAVD=0;const SCR={};function goTab(t){if(t===tab){scrollTo(0,0);return}SCR[tab]=scrollY;tab=t;NAVD++;history.pushState({t},'','#'+t);render(true);scrollTo(0,0)}
 function sheet(html,wide){$('#sheet').innerHTML=html;$('#sheet').classList.toggle('wide',!!wide);$('#modal').classList.add('on')}
